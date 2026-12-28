@@ -156,18 +156,34 @@
         });
     });
 
-    document.getElementById("nd-ai-form").addEventListener("submit", (e) => {
+    // Backend endpoint (never put any API key in this frontend file)
+    const API_ENDPOINT = "/api/chat";
+
+    document.getElementById("nd-ai-form").addEventListener("submit", async (e) => {
         e.preventDefault();
         const q = input.value.trim();
         if (!q) return;
         addMsg(q, true);
         input.value = "";
-        const low = q.toLowerCase();
-        let reply = PITCHES.why;
-        if (low.includes("course") || low.includes("learn")) reply = PITCHES.courses;
-        else if (low.includes("live") || low.includes("class")) reply = PITCHES.live;
-        else if (low.includes("portfolio") || low.includes("project")) reply = PITCHES.portfolio;
-        else if (low.includes("join") || low.includes("nexus") || low.includes("sign")) reply = PITCHES.join;
-        setTimeout(() => addMsg(reply, false), 250);
+
+        try {
+            const res = await fetch(API_ENDPOINT, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: q })
+            });
+            if (!res.ok) throw new Error("Backend unavailable");
+            const data = await res.json();
+            addMsg(data.reply, false);
+        } catch {
+            // Graceful fallback if backend is not running yet
+            const low = q.toLowerCase();
+            let reply = PITCHES.why;
+            if (low.includes("course") || low.includes("learn")) reply = PITCHES.courses;
+            else if (low.includes("live") || low.includes("class")) reply = PITCHES.live;
+            else if (low.includes("portfolio") || low.includes("project")) reply = PITCHES.portfolio;
+            else if (low.includes("join") || low.includes("nexus") || low.includes("sign")) reply = PITCHES.join;
+            addMsg(reply, false);
+        }
     });
 })();
