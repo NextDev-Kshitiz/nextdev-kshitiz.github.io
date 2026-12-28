@@ -1,122 +1,124 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>NextDev | Admin Panel</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" href="favicon.png">
+<meta name="description" content="NextDev Admin Dashboard">
+<title>NextDev | Admin Dashboard</title>
 
 <style>
-:root{
-  --black:#000;
-  --blue:#2563eb;
-  --text:#e5e7eb;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-body{
-  background:var(--black);
-  color:var(--text);
-  font-family:Segoe UI, Arial, sans-serif;
-  margin:0;
-  padding:0;
+body {
+    font-family: Arial, sans-serif;
+    background: #080b14;
+    color: white;
 }
 
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:15px 50px;
-  background:#050505;
-  border-bottom:2px solid var(--blue);
+header {
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #202638;
 }
 
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  text-decoration:none;
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #4d9fff;
 }
 
-.brand img{
-  height:40px;
+.status {
+    color: #38d996;
+    font-size: 13px;
 }
 
-.brand-text{
-  color:var(--blue);
-  font-weight:900;
-  font-size:1.5rem;
+.container {
+    padding: 45px 7%;
 }
 
-nav a{
-  color:white;
-  margin-left:25px;
-  text-decoration:none;
+h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
 }
 
-nav a:hover{
-  color:var(--blue);
+.subtitle {
+    color: #929db2;
+    margin-bottom: 35px;
 }
 
-/* ADMIN SECTION */
-.admin{
-  text-align:center;
-  padding:80px 20px;
+.notice {
+    background: #171e2d;
+    border: 1px solid #29364e;
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    color: #b7c9e8;
+    line-height: 1.6;
 }
 
-.admin h1{
-  color:var(--blue);
-  margin-bottom:20px;
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
 }
 
-input[type="password"]{
-  padding:12px 20px;
-  font-size:16px;
-  border-radius:6px;
-  border:none;
-  margin-bottom:20px;
+.card {
+    background: #111725;
+    border: 1px solid #202c40;
+    padding: 25px;
+    border-radius: 16px;
+    transition: .3s;
 }
 
-button{
-  padding:12px 30px;
-  font-size:16px;
-  border:none;
-  border-radius:6px;
-  cursor:pointer;
-  margin:10px;
-  font-weight:bold;
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #438cff;
 }
 
-.start{
-  background:green;
-  color:white;
+.card h3 {
+    color: #929db2;
+    font-size: 14px;
+    margin-bottom: 18px;
 }
 
-.stop{
-  background:red;
-  color:white;
+.card h2 {
+    font-size: 30px;
 }
 
-.toggle{
-  background:gray;
-  color:white;
+.section {
+    margin-top: 40px;
 }
 
-#error{
-  color:red;
-  margin-top:10px;
+.section h2 {
+    margin-bottom: 18px;
 }
 
-#adminControls{
-  display:none; /* hidden initially */
+.activity {
+    background: #111725;
+    padding: 20px;
+    border-radius: 14px;
+    color: #aab6ca;
+    line-height: 2;
 }
 
-/* FOOTER */
-footer{
-  background:#050505;
-  border-top:2px solid var(--blue);
-  text-align:center;
-  padding:50px 20px;
-  color:#aaa;
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #647087;
+    border-top: 1px solid #202638;
+    margin-top: 60px;
+}
+
+@media(max-width:600px) {
+    h1 { font-size: 27px; }
+    .container { padding: 30px 5%; }
 }
 </style>
 </head>
@@ -124,72 +126,86 @@ footer{
 <body>
 
 <header>
-<a href="index.html" class="brand">
-<img src="logo.png" alt="NextDev">
-<span class="brand-text">NextDev</span>
-</a>
-
-<nav>
-<a href="index.html">Home</a>
-<a href="courses.html">Courses</a>
-<a href="liveclasses.html">Live Classes</a>
-<a href="admin.html">Admin</a>
-</nav>
+    <div class="logo">NEXTDEV.</div>
+    <div class="status">● Dashboard Preview</div>
 </header>
 
-<section class="admin">
-<h1>NextDev Admin Panel</h1>
-<p>Enter admin password to open control panel</p>
+<main class="container">
 
-<input type="password" id="password" placeholder="Enter Password">
-<button onclick="login()">Login</button>
-<p id="error"></p>
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">
+        NextDev platform overview and management interface.
+    </p>
 
-<div id="adminControls">
-<button class="start" onclick="startClass()">Start Live Class</button>
-<button class="stop" onclick="stopClass()">End Live Class</button>
-<p id="status">Live class is not started yet.</p>
-<button class="toggle" onclick="toggleControls()">Hide / Unhide Controls</button>
-</div>
-</section>
+    <div class="notice">
+        This is a frontend dashboard preview.
+        No real user data, authentication or administrative
+        actions are connected.
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Total Visitors</h3>
+            <h2>--</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Members</h3>
+            <h2>--</h2>
+        </div>
+
+        <div class="card">
+            <h3>Published Posts</h3>
+            <h2>--</h2>
+        </div>
+
+        <div class="card">
+            <h3>Platform Status</h3>
+            <h2 style="color:#38d996">Online</h2>
+        </div>
+
+    </div>
+
+    <section class="section">
+        <h2>Platform Overview</h2>
+
+        <div class="activity">
+            <p>Website: NextDev</p>
+            <p>Hosting: GitHub Pages</p>
+            <p>Dashboard: Preview Mode</p>
+            <p>Backend: Not Connected</p>
+            <p>Authentication: Not Configured</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Management Modules</h2>
+
+        <div class="grid">
+            <div class="card">
+                <h3>Community</h3>
+                <p>Member management module — not connected.</p>
+            </div>
+
+            <div class="card">
+                <h3>Content</h3>
+                <p>Content management module — not connected.</p>
+            </div>
+
+            <div class="card">
+                <h3>Analytics</h3>
+                <p>Website analytics module — not connected.</p>
+            </div>
+        </div>
+    </section>
+
+</main>
 
 <footer>
-© 2026 NextDev — Founder Kshitiz Jain
+    © 2026 NextDev. All rights reserved.
 </footer>
-
-<script>
-// Correct password (plain text client-side, just for toggle)
-const correctPassword = "NextDevwithKshitiz"; // tu yahan change kar sakta
-
-function login(){
-  const pass = document.getElementById("password").value;
-  if(pass === correctPassword){
-    document.getElementById("adminControls").style.display = "block";
-    document.getElementById("error").innerText = "";
-  } else {
-    document.getElementById("error").innerText = "Wrong password";
-  }
-}
-
-function startClass(){
-  localStorage.setItem("liveclass","on");
-  document.getElementById("status").innerText = "🟢 Live class started. Students can now join.";
-}
-
-function stopClass(){
-  localStorage.setItem("liveclass","off");
-  document.getElementById("status").innerText = "🔴 Live class ended.";
-}
-
-function toggleControls(){
-  let panel = document.getElementById("adminControls");
-  if(panel.style.display === "none"){
-    panel.style.display = "block";
-  } else {
-    panel.style.display = "none";
-  }
-}
-</script>
 
 </body>
 </html>
+```
