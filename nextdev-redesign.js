@@ -170,6 +170,26 @@
     gain.gain.exponentialRampToValueAtTime(.0001, now + 1.45);
     osc.connect(filter).connect(gain).connect(audio.destination);
     osc.start(now); osc.stop(now + 1.5);
+
+    // Filtered noise layer adds a short cooling-fan / turbine air texture.
+    const length = Math.floor(audio.sampleRate * 1.5);
+    const buffer = audio.createBuffer(1, length, audio.sampleRate);
+    const channel = buffer.getChannelData(0);
+    for (let i = 0; i < length; i++) channel[i] = (Math.random() * 2 - 1) * (1 - i / length);
+    const noise = audio.createBufferSource();
+    const airFilter = audio.createBiquadFilter();
+    const airGain = audio.createGain();
+    noise.buffer = buffer;
+    airFilter.type = "bandpass";
+    airFilter.frequency.setValueAtTime(520, now);
+    airFilter.frequency.exponentialRampToValueAtTime(1850, now + .55);
+    airFilter.frequency.exponentialRampToValueAtTime(360, now + 1.4);
+    airFilter.Q.value = .7;
+    airGain.gain.setValueAtTime(.0001, now);
+    airGain.gain.exponentialRampToValueAtTime(.018, now + .22);
+    airGain.gain.exponentialRampToValueAtTime(.0001, now + 1.45);
+    noise.connect(airFilter).connect(airGain).connect(audio.destination);
+    noise.start(now); noise.stop(now + 1.5);
   };
   soundButton.addEventListener("click", async () => {
     if (!soundEnabled) {
