@@ -204,3 +204,34 @@ body.nd-page-leaving{overflow:hidden}
 .slide-pet .slide-art{background:radial-gradient(ellipse at 50% 42%,#3b315e,#0b101d 68%)!important}
 .rail-progress i{display:block;width:var(--nd-rail-progress,0%);height:100%;transition:width .12s linear}
 .rail-controls button:disabled{opacity:.35;cursor:not-allowed}
+
+
+/* CONTINUOUS SCROLL ROUTE — one coordinate system across every scene. */
+.scene{--nd-scene-progress:0;position:relative}
+.scene::after{
+  content:"";position:absolute;z-index:2;top:0;left:clamp(22px,6.3vw,100px);
+  right:clamp(22px,6.3vw,100px);height:1px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.92),rgba(71,120,255,.85) 58%,transparent);
+  transform:scaleX(var(--nd-scene-progress));transform-origin:left center;
+  box-shadow:0 0 12px rgba(71,120,255,.25);
+}
+.scene-label{
+  transform:translate3d(calc((1 - var(--nd-scene-progress)) * 12px),0,0);
+  will-change:transform;
+}
+.scene-label span:last-child{
+  opacity:calc(.55 + var(--nd-scene-progress) * .45);
+}
+.hero-headline{
+  letter-spacing:var(--nd-heading-space,-.095em)!important;
+}
+@media(max-width:680px){
+  .scene::after{left:6%;right:6%}
+  .scene-label{will-change:auto}
+  .nd-header-tools{gap:6px}
+  .nd-sound-toggle{font-size:7px;letter-spacing:.06em}
+}
+@media(prefers-reduced-motion:reduce){
+  .scene::after{transform:scaleX(1)!important;box-shadow:none}
+  .scene-label{transform:none!important;will-change:auto}
+}
