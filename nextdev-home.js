@@ -36,33 +36,52 @@
     coordinate.textContent = String(active + 1).padStart(2, "0");
   }
 
-  const motionGroups = [
-    ".scene-label",
-    ".discover-card",
-    ".intro-layout > *, .intro-bottom",
-    ".founder-layout > *",
-    ".project-slide",
-    ".lab-layout > *, .lab-row",
-    ".playground-top, .playground-tabs, .playground-stage, .playground-controls",
-    ".manifesto-overline, .manifesto h2, .manifesto-copy, .principle",
-    ".closing-content > *"
-  ];
-  motionGroups.forEach(selector => {
-    document.querySelectorAll(selector).forEach((element, index) => {
+  // Animate every meaningful visual element, not only the large section wrappers.
+  // Each section gets its own 100ms stagger so long pages never build a huge delay.
+  const motionSections = Array.from(document.querySelectorAll("main > section"));
+  const motionSelector = [
+    ".scene-label", ".eyebrow", "h1", "h2", "h3", "h4",
+    "p", "a", "button", "img", "article",
+    ".discover-card", ".founder-image-wrap", ".hero-frame",
+    ".hero-stamp", ".world-hud", ".hero-lower", ".hero-side-note",
+    ".hero-bottom", ".hero-topline", ".intro-aside", ".intro-bottom",
+    ".image-stamp", ".founder-sign", ".project-slide",
+    ".slide-top", ".slide-art", ".slide-bottom",
+    ".rail-controls", ".lab-row", ".playground-top",
+    ".playground-tabs", ".playground-stage", ".playground-controls",
+    ".manifesto-bg", ".principle", ".closing-mark",
+    ".closing-actions", ".closing-content > *"
+  ].join(",");
+  motionSections.forEach(section => {
+    const targets = Array.from(section.querySelectorAll(motionSelector));
+    // Remove nested duplicates so a child doesn't inherit two stagger delays.
+    const unique = targets.filter((element, index) => targets.indexOf(element) === index);
+    unique.forEach((element, index) => {
+      element.classList.add("motion-item");
+      element.style.setProperty("--motion-delay", (Math.min(index, 8) * 100) + "ms");
+    });
+  });
+
+  // Also animate the hero's meaningful content as the first scene.
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    const heroTargets = hero.querySelectorAll(
+      ".hero-topline,.eyebrow,.hero-headline,.hero-frame,.hero-stamp,.world-hud,.hero-lower,.hero-side-note,.hero-bottom"
+    );
+    heroTargets.forEach((element, index) => {
       element.classList.add("motion-item");
       element.style.setProperty("--motion-delay", (index * 100) + "ms");
     });
-  });
+  }
 
   const motionTargets = document.querySelectorAll(".reveal, .motion-item");
   if (!reducedMotion.matches && "IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
+        // Re-entering the viewport replays the reveal in either scroll direction.
+        entry.target.classList.toggle("visible", entry.isIntersecting);
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
     motionTargets.forEach(element => revealObserver.observe(element));
   } else {
     motionTargets.forEach(element => element.classList.add("visible"));
