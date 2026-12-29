@@ -71,8 +71,7 @@ nav a:hover::after,nav a[aria-current="location"]::after{right:0}
 .founder{background:#ededeb}
 .founder-layout{max-width:1280px;margin:auto;display:grid;grid-template-columns:.86fr 1.14fr;gap:10%;align-items:center}
 .founder-image-wrap{position:relative;max-width:480px;padding:13px 13px 42px;background:#fff;border:1px solid var(--line);box-shadow:18px 20px 0 rgba(49,92,255,.10);transform:rotate(-2deg)}
-.founder-image-wrap img{width:100%;height:clamp(340px,43vw,560px);object-fit:cover;object-position:center 25%;filter:grayscale(100%)}
-.image-index{padding:0 0 13px;font:7px var(--pixel);color:#777}
+.founder-image-wrap img{width:100%;height:clamp(340px,43vw,560px);object-fit:cover;object-position:center 25%;font:7px var(--pixel);color:#777}
 .image-stamp{position:absolute;right:-32px;bottom:22px;padding:14px 16px;background:var(--blue);color:#fff;font:700 14px/.98 var(--display);letter-spacing:-.5px;transform:rotate(5deg)}
 .eyebrow.dark{color:#565b67}
 .founder-copy h2{margin-top:26px;font-size:clamp(45px,6vw,78px)}
@@ -120,14 +119,11 @@ nav a:hover::after,nav a[aria-current="location"]::after{right:0}
 .slide-nexus .slide-art{background:radial-gradient(circle,#51348a,#12111a 65%)}
 .nexus-rings{border-color:#c4a4ff;color:#d8c8ff;box-shadow:0 0 0 16px #b89aff12,0 0 0 34px #b89aff0a,0 0 55px #8959d977}
 .slide-rain .slide-art{background:radial-gradient(circle at 50% 35%,#263c65,#101114 70%)}
-.rain-art>i{font-size:65px;color:#9ebdff;filter:drop-shadow(0 0 30px #477eea)}
-.slide-gamebar .slide-art{background:linear-gradient(145deg,#241d42,#101114)}
-.gamebar-strip{display:flex;gap:10px;padding:16px 22px;border:1px solid #c1a8ff66;border-radius:18px;background:#151022;box-shadow:0 0 45px #7953d544}
+.rain-art>i{font-size:65px;color:#9ebdff;gap:10px;padding:16px 22px;border:1px solid #c1a8ff66;border-radius:18px;background:#151022;box-shadow:0 0 45px #7953d544}
 .gamebar-strip i{width:24px;height:24px;border-radius:7px;background:#d85b68}
 .gamebar-strip i:nth-child(2){background:#598ce8}.gamebar-strip i:nth-child(3){background:#70bd9b}.gamebar-strip i:nth-child(4){background:#e2bd64}
 .slide-pet .slide-art{background:radial-gradient(circle,#315cff55,transparent 45%),#12151d}
-.pet-art>i{font-size:72px;color:#a8c4ff;filter:drop-shadow(0 0 28px #315cff)}
-.rail-controls{display:flex;align-items:center;gap:18px;margin-top:18px;color:#999;font:7px var(--pixel)}
+.pet-art>i{font-size:72px;color:#a8c4ff;align-items:center;gap:18px;margin-top:18px;color:#999;font:7px var(--pixel)}
 .rail-progress{height:2px;flex:1;background:#ffffff33}
 .rail-progress i{display:block;width:0;height:100%;background:#8daeff}
 .rail-controls button{width:38px;height:38px;border:1px solid #ffffff55;border-radius:50%;background:transparent;color:white;font-size:19px;transition:background .2s}
@@ -243,9 +239,9 @@ nav a:hover::after,nav a[aria-current="location"]::after{right:0}
 .hero-primary span{font:18px var(--display);color:var(--blue)}
 .hero-primary:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-3px)}
 .hero-primary:hover span{color:#fff}
-.hero-topline{animation:ndHeroIn .7s var(--ease) both}
-.hero-content{animation:ndHeroIn .9s .12s var(--ease) both}
-.hero-bottom{animation:ndHeroIn .7s .28s var(--ease) both}
+.hero-topline{animation:ndHeroIn .42s var(--ease) both}
+.hero-content{animation:ndHeroIn .45s .12s var(--ease) both}
+.hero-bottom{animation:ndHeroIn .42s .28s var(--ease) both}
 @keyframes ndHeroIn{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
 @media(max-width:680px){
  .hero-actions{align-items:flex-start;flex-direction:column;gap:14px}
