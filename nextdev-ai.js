@@ -7,7 +7,7 @@
   const API_ENDPOINT = window.NEXTDEV_AI_API_URL || "/api/chat";
   const css = document.createElement("style");
   css.textContent = `
-  #ndai{--blue:#2457df;position:fixed;right:22px;bottom:22px;z-index:99999;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f8fafc}
+  #ndai{--blue:#2457df;position:fixed;right:22px;bottom:42px;z-index:99999;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f8fafc}
   #ndai *{box-sizing:border-box}
   #ndai-launch{width:60px;height:60px;border:0;border-radius:20px;background:linear-gradient(145deg,#3475ff,#173a9c);color:#fff;font-size:25px;cursor:pointer;box-shadow:0 12px 36px #173a9c66;transition:.2s}
   #ndai-launch:hover{transform:translateY(-3px)}
@@ -27,7 +27,7 @@
   #ndai-chips{display:flex;gap:7px;overflow:auto;padding:10px 13px;border-top:1px solid #ffffff0d}#ndai-chips button{white-space:nowrap;border:1px solid #33456b;border-radius:99px;background:#111c35;color:#c4d5ff;padding:7px 10px;font-size:11px;cursor:pointer}
   #ndai-form{display:flex;gap:8px;padding:12px;background:#0b1020;border-top:1px solid #ffffff12}#ndai-input{min-width:0;flex:1;border:1px solid #334155;border-radius:13px;background:#151e31;color:#fff;padding:12px;font:inherit;font-size:13px;outline:none}#ndai-input:focus{border-color:#4c7df0;box-shadow:0 0 0 3px #2457df25}#ndai-input::placeholder{color:#71809b}
   #ndai-send{width:44px;border:0;border-radius:13px;background:#2457df;color:white;font-size:17px;cursor:pointer}#ndai-send:disabled{opacity:.45;cursor:wait}.ndai-foot{text-align:center;padding:0 10px 10px;color:#64748b;font-size:10px;background:#0b1020}
-  @media(max-width:480px){#ndai{right:13px;bottom:13px}#ndai-panel{right:-3px;bottom:70px;width:calc(100vw - 20px);max-width:calc(100vw - 20px);height:min(640px,calc(100dvh - 95px))}#ndai-launch{width:56px;height:56px}}
+  @media(max-width:480px){#ndai{right:13px;bottom:58px}#ndai-panel{right:-3px;bottom:70px;width:calc(100vw - 20px);max-width:calc(100vw - 20px);height:min(640px,calc(100dvh - 95px))}#ndai-launch{width:56px;height:56px}}
   @media(prefers-reduced-motion:reduce){#ndai-panel.open{animation:none}.ndai-typing i{animation:none}}
   `;
   document.head.appendChild(css);
@@ -51,7 +51,15 @@
   async function ask(raw){
     const prompt=raw.trim();
     if(!prompt||busy)return;
-    add(prompt,"user");input.value="";busy=true;send.disabled=true;
+    add(prompt,"user");input.value="";
+    const normalized=prompt.toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+    const rude=/^(shut up|shut it|be quiet|stop talking|go away|you suck|idiot|stupid|dumb|useless)$/.test(normalized);
+    const short=normalized.length<=12&&normalized.split(" ").length<=2;
+    if(rude||short){
+      add(rude?"Fair enough — I'll stay quiet until you've got a build idea.":"Short message received. Drop a question or build idea whenever you're ready.","bot");
+      return;
+    }
+    busy=true;send.disabled=true;
     const dots=document.createElement("div");
     dots.className="ndai-msg ndai-bot ndai-typing";
     dots.setAttribute("aria-label","NextDev AI is thinking");
@@ -84,7 +92,7 @@
       if(err.name==="AbortError")msg="This request took too long. Please try again.";
       else if(err instanceof TypeError)msg="Could not reach the NextDev AI server. Check your connection and try again.";
       else msg=err.message||"Something went wrong. Please try again.";
-      add(msg,"bot",true);
+      add("The connection's taking a breather. I'll be here when the next build idea is ready.","bot");
     }finally{
       clearTimeout(timer);busy=false;send.disabled=false;input.focus();
     }
