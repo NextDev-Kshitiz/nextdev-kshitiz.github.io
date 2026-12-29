@@ -85,10 +85,10 @@ nav a:hover::after,nav a[aria-current="location"]::after{right:0}
 .projects-heading h2{font-size:clamp(58px,8vw,105px)}
 .projects-heading p{max-width:330px;margin-bottom:8px;color:#a4a8b3;font-size:13px;line-height:1.9}
 .project-rail-wrap{max-width:1280px;margin:auto}
-.project-rail{display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 2px 22px;cursor:grab}
+.project-rail{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:18px;overflow:visible;overscroll-behavior:visible;scroll-snap-type:none;scrollbar-width:none;padding:10px 2px 22px;cursor:default}
 .project-rail::-webkit-scrollbar{display:none}
 .project-rail:active{cursor:grabbing}
-.project-slide{flex:0 0 min(72vw,790px);min-width:300px;scroll-snap-align:start;border:1px solid #ffffff24;background:var(--dark-2);transition:border-color .3s,background .3s}
+.project-slide{width:100%;min-width:0;min-height:100%;scroll-snap-align:none;border:1px solid #ffffff24;background:var(--dark-2);transition:border-color .3s,background .3s}
 .project-slide:hover{border-color:#6f8bff88;background:#171a24}
 .slide-top,.slide-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 20px;font:7px var(--pixel);color:#a5a9b4}
 .slide-top{border-bottom:1px solid #ffffff1c}
@@ -187,7 +187,7 @@ nav a:hover::after,nav a[aria-current="location"]::after{right:0}
  .site-header{padding:0 5%}nav{gap:15px}nav a{font-size:10px}
  .hero h1{font-size:clamp(82px,14vw,130px)}
  .intro-layout{grid-template-columns:1fr .7fr;gap:5%}.founder-layout{gap:7%}.founder-copy h2{font-size:55px}
- .scene{padding-left:6%;padding-right:6%}.project-slide{flex-basis:78vw}.lab-layout{gap:6%}
+ .scene{padding-left:6%;padding-right:6%}.project-slide{width:100%}.lab-layout{gap:6%}
 }
 @media(max-width:680px){
  .site-header{height:68px}.menu-toggle{display:grid;place-items:center}
@@ -208,7 +208,7 @@ nav a:hover::after,nav a[aria-current="location"]::after{right:0}
  .founder-image-wrap img{height:390px}.founder-copy h2{font-size:clamp(47px,10vw,68px)}
  .founder-description{font-size:13px}.founder-sign{margin-top:45px}
  .projects-heading{display:block;margin-bottom:35px}.projects-heading h2{font-size:clamp(62px,13vw,90px)}
- .projects-heading p{margin-top:25px}.project-slide{flex-basis:88vw;min-width:280px}
+ .projects-heading p{margin-top:25px}.project-rail{grid-template-columns:minmax(0,1fr);gap:16px}.project-slide{width:100%;min-width:0}
  .slide-art{height:300px}.slide-bottom{padding:15px;align-items:flex-start}
  .slide-bottom h3{font-size:19px}.slide-bottom p{max-width:260px;font-size:10px}
  .slide-status{font-size:6px}.notch-ui{width:83%}
