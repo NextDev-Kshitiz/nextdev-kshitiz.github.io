@@ -16,7 +16,8 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="scroll-meter"><span id="scrollProgress"></span></div>
+<a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
+<div class="scroll-meter" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="scrollProgress"></span></div>
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="NextDev home"><img src="logo.png" alt=""><span>NextDev<small>INDEPENDENT TECH SPACE</small></span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fas fa-bars"></i></button>
@@ -24,7 +25,7 @@
     <a href="#discover">Discover</a><a href="#founder">The maker</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="courses.html">Learn</a><a href="nexus.html">NEXUS</a><a href="NOS.html">ULTRON</a>
   </nav>
 </header>
-<main>
+<main id="main-content">
 <section class="hero" id="home">
   <div class="hero-noise"></div><div class="hero-orb orb-one" data-parallax="0.12"></div><div class="hero-orb orb-two" data-parallax="0.2"></div>
   <div class="hero-topline"><span>✦ NEXTDEV / INDEPENDENT DIGITAL STUDIO</span><span>IDEAS INTO REALITY. <i>↗</i></span></div>
@@ -35,7 +36,7 @@
     <div class="hero-lower"><p>Learn new skills. Explore technology.<br>Craft ideas into real projects.<br>Your next idea starts with one decision.</p><a href="#discover" class="scroll-cue"><span>EXPLORE NEXTDEV</span><b>↓</b></a></div>
   </div>
   <div class="hero-side-note">LEARN&nbsp; / &nbsp;EXPERIMENT&nbsp; / &nbsp;CREATE</div>
-  <div class="hero-bottom"><span>Ｎ / Ｄ</span><span>SYSTEM ONLINE / NEXTDEV STUDIO</span><span>01 — 08</span></div>
+  <div class="hero-bottom"><span>Ｎ / Ｄ</span><span>SYSTEM ONLINE / NEXTDEV STUDIO</span><span>01 — 06</span></div>
 </section>
 <div class="marquee" aria-label="NextDev topics"><div class="marquee-track"><span>THINK DIFFERENTLY <i>✳</i> BUILD FEARLESSLY <i>✳</i> STAY CURIOUS <i>✳</i> MAKE IT REAL <i>✳</i> THINK DIFFERENTLY <i>✳</i> BUILD FEARLESSLY <i>✳</i> STAY CURIOUS <i>✳</i> MAKE IT REAL <i>✳</i></span></div></div>
 <section class="intro scene" id="discover">
@@ -49,7 +50,7 @@
 <section class="founder scene" id="founder">
   <div class="scene-label reveal"><span>02 / THE MAKER</span><span>PEOPLE BEFORE PIXELS</span></div>
   <div class="founder-layout">
-    <div class="founder-image-wrap reveal"><div class="image-index">PORTRAIT / KJ-001</div><img src="founder.png" alt="Kshitiz Jain, founder of NextDev"><span class="image-stamp">MAKE<br>THINGS<br>MATTER.</span></div>
+    <div class="founder-image-wrap reveal"><div class="image-index">PORTRAIT / KJ-001</div><img src="founder.png" alt="Kshitiz Jain, founder of NextDev" loading="lazy" decoding="async"><span class="image-stamp">MAKE<br>THINGS<br>MATTER.</span></div>
     <div class="founder-copy reveal"><p class="eyebrow dark"><i></i> THE PERSON BEHIND NEXTDEV</p><h2>Ideas are easy.<br><em>Building is the fun part.</em></h2><p class="founder-description">I'm Kshitiz — a student, developer and curious mind learning by making. NextDev is where that curiosity takes shape: one experiment, one project and one lesson at a time.</p><a href="Portfolio.html" class="under-link">GET TO KNOW THE FOUNDER <i>↗</i></a><div class="founder-sign">KJ<span> / NEXTDEV</span></div></div>
   </div>
 </section>
@@ -57,7 +58,7 @@
   <div class="scene-label reveal"><span>03 / BUILT IN THE LAB</span><span>SELECTED EXPERIMENTS</span></div>
   <div class="projects-heading reveal"><h2>Curiosity,<br>made <em>visible.</em></h2><p>A collection of personal builds, interfaces and experiments. Each one starts with a question: what if this could work?</p></div>
   <div class="project-rail-wrap">
-    <div class="project-rail" id="projectRail">
+    <div class="project-rail" id="projectRail" tabindex="0" role="region" aria-label="Featured NextDev projects">
       <article class="project-slide slide-notch"><div class="slide-top"><span>01 / DESKTOP EXPERIENCE</span><span>SP / 001</span></div><div class="slide-art"><div class="notch-ui"><div class="notch-pill"><i></i><span>SPIDEY NOTCH</span><b>•••</b></div><div class="notch-info"><span>DESKTOP / WINDOWS</span><strong>One interface.<br>Many possibilities.</strong><small>MEDIA · SYSTEM · NOTIFICATIONS</small></div></div><div class="art-orbit"></div></div><div class="slide-bottom"><div><h3>SPIDEY NOTCH</h3><p>A custom Windows desktop experience inspired by the Dynamic Island idea.</p></div><span class="slide-status">PERSONAL PROJECT</span></div></article>
       <article class="project-slide slide-media"><div class="slide-top"><span>02 / WEB EXPERIMENT</span><span>SP / 002</span></div><div class="slide-art"><div class="media-art"><i class="fas fa-play"></i><b>SPIDEY—MEDIA</b><small>YOUR MEDIA. YOUR NETWORK.</small></div><div class="media-lines"></div></div><div class="slide-bottom"><div><h3>SPIDEY-MEDIA</h3><p>A local-network media streaming experiment built for a personal setup.</p></div><span class="slide-status">BUILT</span></div></article>
       <article class="project-slide slide-ultron"><div class="slide-top"><span>03 / ENGINEERING</span><span>SP / 003</span></div><div class="slide-art"><div class="ultron-art"><div class="ultron-rings"><i class="fas fa-microchip"></i></div><b>ULTRON</b><small>ENGINEERING / SOFTWARE</small></div></div><div class="slide-bottom"><div><h3>ULTRON</h3><p>A technology project exploring software, systems and engineering.</p></div><a href="NOS.html" class="slide-open" aria-label="Explore ULTRON">↗</a></div></article>
@@ -66,7 +67,7 @@
       <article class="project-slide slide-gamebar"><div class="slide-top"><span>06 / UI EXPERIMENT</span><span>SP / 006</span></div><div class="slide-art"><div class="gamebar-art"><div class="gamebar-strip"><i></i><i></i><i></i><i></i></div><b>SPIDEY GAME BAR</b><small>A QUICK CONTROL SURFACE</small></div></div><div class="slide-bottom"><div><h3>SPIDEY GAME BAR</h3><p>A compact desktop control-strip concept with a bold visual identity.</p></div><span class="slide-status">EXPERIMENT</span></div></article>
       <article class="project-slide slide-pet"><div class="slide-top"><span>07 / DESKTOP COMPANION</span><span>SP / 007</span></div><div class="slide-art"><div class="pet-art"><i class="fas fa-robot"></i><b>SPIDEY PET</b><small>A COMPANION IN THE CORNER OF YOUR SCREEN</small></div></div><div class="slide-bottom"><div><h3>SPIDEY PET</h3><p>A planned desktop companion concept with a custom interface and personality.</p></div><span class="slide-status planned">PLANNED</span></div></article>
   </div>
-  <div class="rail-controls"><span>DRAG OR SCROLL SIDEWAYS TO EXPLORE</span><div class="rail-progress"><i id="railProgress"></i></div><span id="railCount">01 / 07</span><button id="railNext" aria-label="Next project">→</button></div>
+  <div class="rail-controls"><span>DRAG OR SCROLL SIDEWAYS TO EXPLORE</span><div class="rail-progress"><i id="railProgress"></i></div><span id="railCount" aria-live="polite">01 / 07</span><button id="railNext" aria-label="Next project">→</button></div>
 </div>
 </section>
 <section class="lab scene" id="lab">
