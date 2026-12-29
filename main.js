@@ -138,6 +138,42 @@ if (railNext && rail) {
 }
 
 // Gentle decorative parallax only; normal page scrolling remains untouched.
+// MODE-inspired scroll choreography: native scroll timelines where supported,
+// lightweight IntersectionObserver fallback elsewhere.
+const scrollMotionSelector = [
+  ".hero-topline", ".hero-content .eyebrow", ".hero h1", ".world-hud",
+  ".hero-lower > *", ".hero-bottom", ".marquee-track",
+  ".scene-label", ".intro-layout > *", ".intro-bottom",
+  ".founder-image-wrap", ".founder-copy > *",
+  ".projects-heading > *", ".project-slide", ".rail-controls",
+  ".lab-heading > *", ".lab-row > *", ".manifesto-overline",
+  ".manifesto h2", ".manifesto-copy", ".principle",
+  ".closing-mark", ".closing-content > *", ".footer-main > *", ".footer-bottom > *"
+].join(",");
+const scrollMotionItems = [...document.querySelectorAll(scrollMotionSelector)];
+const scrollMotionParents = new Map();
+scrollMotionItems.forEach(item => {
+  item.classList.add("nd-scroll-item");
+  const parent = item.parentElement;
+  const index = scrollMotionParents.get(parent) || 0;
+  item.style.setProperty("--nd-motion-delay", (index % 5) * 100 + "ms");
+  scrollMotionParents.set(parent, index + 1);
+});
+const supportsViewMotion = window.CSS && CSS.supports && CSS.supports("animation-timeline: view()");
+if (!supportsViewMotion && "IntersectionObserver" in window) {
+  const scrollMotionObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("nd-scroll-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+  scrollMotionItems.forEach(item => scrollMotionObserver.observe(item));
+} else if (!supportsViewMotion) {
+  scrollMotionItems.forEach(item => item.classList.add("nd-scroll-visible"));
+}
+
 const parallaxItems = [...document.querySelectorAll("[data-parallax]")];
 let parallaxQueued = false;
 function updateParallax() {
