@@ -646,3 +646,25 @@ nav a::after{background:var(--blue)}
   .founder-image-wrap img{transition:none}
   .founder-image-wrap:hover img{filter:grayscale(78%) contrast(.96)}
 }
+
+
+/* Scroll reveals: motion and hover states coexist. */
+.motion-item{
+  opacity:0;
+  translate:0 22px;
+  transition:opacity .62s var(--nd-ease),translate .62s var(--nd-ease);
+  transition-delay:var(--motion-delay,0ms);
+}
+.motion-item.visible{opacity:1;translate:0 0}
+.discover-card.motion-item{
+  transition:opacity .62s var(--nd-ease),translate .62s var(--nd-ease),background .25s var(--nd-ease);
+}
+.project-slide.motion-item{
+  transition:opacity .62s var(--nd-ease),translate .62s var(--nd-ease),transform 280ms var(--nd-ease),border-color 280ms,background 280ms;
+}
+.lab-row.motion-item{
+  transition:opacity .62s var(--nd-ease),translate .62s var(--nd-ease),padding .25s,color .25s;
+}
+@media(prefers-reduced-motion:reduce){
+  .motion-item,.motion-item.visible{opacity:1;translate:none;transition:none!important}
+}
