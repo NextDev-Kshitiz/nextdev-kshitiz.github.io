@@ -1,281 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>NextDev | Courses</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<link rel="icon" type="image/png" href="favicon.png">
-
-<style>
-
-:root{
---black:#000000;
---persian:#1c39bb;
---blue:#2563eb;
---white:#ffffff;
---text:#e5e7eb;
-}
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Segoe UI, Arial, sans-serif;
-}
-
-body{
-background:var(--black);
-color:var(--text);
-}
-
-/* NAVBAR */
-
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:15px 50px;
-background:#050505;
-border-bottom:2px solid var(--blue);
-}
-
-.brand{
-display:flex;
-align-items:center;
-gap:12px;
-text-decoration:none;
-}
-
-.brand img{
-height:40px;
-}
-
-.brand-text{
-font-size:1.6rem;
-font-weight:900;
-letter-spacing:3px;
-color:var(--blue);
-}
-
-nav a{
-color:white;
-margin-left:25px;
-text-decoration:none;
-font-weight:500;
-}
-
-/* HERO */
-
-.hero{
-text-align:center;
-padding:90px 20px;
-background:linear-gradient(135deg,#000000,#020617);
-}
-
-.hero h1{
-font-size:3rem;
-color:var(--blue);
-}
-
-.hero p{
-margin-top:15px;
-font-size:1.1rem;
-}
-
-/* COURSES */
-
-section{
-padding:70px 50px;
-}
-
-section h2{
-text-align:center;
-color:var(--blue);
-margin-bottom:50px;
-font-size:2.2rem;
-}
-
-.courses{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:30px;
-}
-
-.course-card{
-background:#020617;
-border-radius:10px;
-overflow:hidden;
-transition:0.4s;
-border:1px solid #111;
-}
-
-.course-card:hover{
-transform:translateY(-10px);
-box-shadow:0 0 20px rgba(37,99,235,.4);
-}
-
-.course-card img{
-width:100%;
-height:200px;
-object-fit:cover;
-}
-
-.course-content{
-padding:20px;
-}
-
-.course-content h3{
-color:var(--blue);
-margin-bottom:10px;
-}
-
-.course-content p{
-line-height:1.6;
-font-size:0.95rem;
-}
-
-/* FOOTER */
-
-footer{
-text-align:center;
-padding:25px;
-background:#050505;
-border-top:2px solid var(--blue);
-margin-top:40px;
-}
-
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="subpages.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="Free, beginner-friendly learning paths from NextDev. Understand technology from the ground up, one idea at a time.">
+  <title>Learn — NextDev</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="subpages.css">
+  <link rel="stylesheet" href="courses.css">
 </head>
+<body class="learn-page">
+  <a class="learn-skip" href="#main">Skip to learning paths</a>
+  <div class="learn-progress" aria-hidden="true"><span id="learnProgress"></span></div>
 
-<body>
+  <header class="learn-header">
+    <a class="learn-brand" href="index.html" aria-label="NextDev home">
+      <img src="logo.png" alt="">
+      <span>NextDev<small>INDEPENDENT TECH SPACE</small></span>
+    </a>
+    <button class="learn-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="learnNav">☰</button>
+    <nav class="learn-nav" id="learnNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="#paths" aria-current="page">Learn</a>
+      <a href="liveclasses.html">Live Classes</a>
+      <a href="nexus.html">NEXUS</a>
+      <a class="learn-nav-cta" href="#start">Start here <span>↗</span></a>
+    </nav>
+  </header>
 
-<header>
+  <main id="main">
+    <section class="learn-hero">
+      <div class="learn-hero-grid" aria-hidden="true"></div>
+      <div class="learn-hero-orbit" aria-hidden="true"><span></span><i></i><b></b></div>
+      <div class="learn-hero-inner">
+        <div class="learn-kicker"><span class="status-dot"></span> NEXTDEV / OPEN LEARNING SPACE <span class="kicker-line"></span> ND—LEARN / 001</div>
+        <p class="learn-overline">NO SHORTCUTS. JUST UNDERSTANDING.</p>
+        <h1>Start with<br><em>why.</em></h1>
+        <div class="learn-hero-bottom">
+          <p>Technology makes more sense when you understand what is happening underneath. Explore the basics, ask better questions and build your knowledge one clear idea at a time.</p>
+          <a class="learn-circle-link" href="#paths" aria-label="Explore learning paths"><span>EXPLORE<br>THE PATHS</span><b>↓</b></a>
+        </div>
+        <div class="learn-hero-foot"><span>01 — LEARN</span><span>BEGINNER FRIENDLY / SELF PACED</span><span>ALWAYS CURIOUS ↗</span></div>
+      </div>
+    </section>
 
-<a href="index.html" class="brand">
-<img src="logo.png" alt="NextDev">
-<span class="brand-text">NextDev</span>
-</a>
+    <section class="learn-intro" id="start">
+      <div class="learn-section-tag"><span>01 / THE IDEA</span><span>LEARNING, WITHOUT THE NOISE</span></div>
+      <div class="learn-intro-layout">
+        <h2>Not just what<br>to click. <em>Why it works.</em></h2>
+        <div class="learn-intro-copy">
+          <span class="learn-asterisk">✳</span>
+          <p>This is a space to learn the fundamentals before jumping into complicated tools. Lessons are designed to make ideas feel familiar—with everyday examples, simple explanations, notes and practice.</p>
+          <p class="learn-note">No paid tiers. No pressure. Start wherever your curiosity takes you.</p>
+        </div>
+      </div>
+      <div class="learn-principles">
+        <div><b>01</b><span>UNDERSTAND<br>THE IDEA</span></div>
+        <div><b>02</b><span>CONNECT IT<br>TO REAL LIFE</span></div>
+        <div><b>03</b><span>PRACTISE<br>WHAT YOU LEARN</span></div>
+      </div>
+    </section>
 
-<nav>
-<a href="index.html">Home</a>
-<a href="courses.html">Courses</a>
-<a href="liveclasses.html">Live Classes</a>
-<a href="admin.html">
-<img src="logo-phy.png" style="height:35px; margin-left:20px; cursor:pointer;">
-</a>
-</nav>
+    <section class="learn-paths" id="paths">
+      <div class="learn-section-tag"><span>02 / CHOOSE A DIRECTION</span><span>FOUNDATIONS FIRST</span></div>
+      <div class="learn-path-heading">
+        <div><p class="learn-overline">YOUR FIRST STEP STARTS HERE</p><h2>Explore the<br><em>building blocks.</em></h2></div>
+        <p>Pick a subject. You don't need experience or special equipment to begin—just a little curiosity.</p>
+      </div>
 
-</header>
+      <div class="learn-tools">
+        <label class="learn-search"><span aria-hidden="true">⌕</span><input id="pathSearch" type="search" placeholder="Search a topic…" aria-label="Search learning paths"><kbd>/</kbd></label>
+        <div class="learn-filters" role="group" aria-label="Filter learning paths">
+          <button class="is-active" type="button" data-filter="all" aria-pressed="true">All paths <span>06</span></button>
+          <button type="button" data-filter="digital" aria-pressed="false">Digital basics</button>
+          <button type="button" data-filter="build" aria-pressed="false">Build & code</button>
+          <button type="button" data-filter="think" aria-pressed="false">Think & create</button>
+        </div>
+      </div>
 
+      <div class="learn-card-grid" id="pathGrid">
+        <a class="learn-card card-cyan" href="#path-digital" data-category="digital" data-search="digital foundations computer internet files browser safety basics">
+          <div class="learn-card-top"><span>PATH / 01</span><span class="learn-card-symbol">⌘</span></div>
+          <div class="learn-card-art art-digital" aria-hidden="true"><i></i><i></i><i></i><b>01</b></div>
+          <div class="learn-card-copy"><span class="learn-card-label">DIGITAL BASICS</span><h3>Digital<br>Foundations</h3><p>Understand computers, the internet, browsers, files and how to use the digital world confidently.</p><span class="learn-card-bottom">START WITH THE BASICS <b>↗</b></span></div>
+        </a>
 
-<section class="hero">
+        <a class="learn-card card-blue" href="#path-web" data-category="build" data-search="web development html css javascript websites internet browser">
+          <div class="learn-card-top"><span>PATH / 02</span><span class="learn-card-symbol">⌁</span></div>
+          <div class="learn-card-art art-web" aria-hidden="true"><div class="browser-art"><i></i><i></i><i></i><b>&lt;/&gt;</b></div></div>
+          <div class="learn-card-copy"><span class="learn-card-label">BUILD & CODE</span><h3>How the Web<br>Works</h3><p>Discover what happens behind a website, from HTML structure to CSS styling and JavaScript.</p><span class="learn-card-bottom">EXPLORE THE WEB <b>↗</b></span></div>
+        </a>
 
-<h1>NextDev Courses</h1>
+        <a class="learn-card card-violet" href="#path-logic" data-category="build" data-search="programming coding logic algorithms problem solving python">
+          <div class="learn-card-top"><span>PATH / 03</span><span class="learn-card-symbol">∑</span></div>
+          <div class="learn-card-art art-logic" aria-hidden="true"><span>IF</span><i>→</i><span>THEN</span><i>→</i><span>DO</span></div>
+          <div class="learn-card-copy"><span class="learn-card-label">BUILD & CODE</span><h3>Logic &<br>Programming</h3><p>Learn how to break a problem into steps and understand the thinking behind code.</p><span class="learn-card-bottom">TRAIN YOUR LOGIC <b>↗</b></span></div>
+        </a>
 
-<p>Learn modern technology skills and build your future with NextDev.</p>
+        <a class="learn-card card-lime" href="#path-ai" data-category="think" data-search="artificial intelligence ai machine learning models prompts responsible use">
+          <div class="learn-card-top"><span>PATH / 04</span><span class="learn-card-symbol">✳</span></div>
+          <div class="learn-card-art art-ai" aria-hidden="true"><div class="ai-core">AI</div><i></i><i></i><i></i></div>
+          <div class="learn-card-copy"><span class="learn-card-label">THINK & CREATE</span><h3>AI, Explained<br>Simply</h3><p>Learn what AI is, what it can and cannot do, and how to use it thoughtfully.</p><span class="learn-card-bottom">UNDERSTAND AI <b>↗</b></span></div>
+        </a>
 
-</section>
+        <a class="learn-card card-orange" href="#path-office" data-category="digital" data-search="productivity documents spreadsheets presentations research office word excel slides">
+          <div class="learn-card-top"><span>PATH / 05</span><span class="learn-card-symbol">▤</span></div>
+          <div class="learn-card-art art-office" aria-hidden="true"><span>DOC</span><span>DATA</span><span>IDEA</span></div>
+          <div class="learn-card-copy"><span class="learn-card-label">DIGITAL BASICS</span><h3>Everyday<br>Productivity</h3><p>Make useful documents, organise information, work with data and present ideas clearly.</p><span class="learn-card-bottom">WORK SMARTER <b>↗</b></span></div>
+        </a>
 
+        <a class="learn-card card-pink" href="#path-creative" data-category="think" data-search="creative technology design media digital creativity visual thinking">
+          <div class="learn-card-top"><span>PATH / 06</span><span class="learn-card-symbol">✳</span></div>
+          <div class="learn-card-art art-creative" aria-hidden="true"><div></div><div></div><div></div><b>MAKE</b></div>
+          <div class="learn-card-copy"><span class="learn-card-label">THINK & CREATE</span><h3>Creative<br>Technology</h3><p>Explore how design, digital tools and imagination come together to make things.</p><span class="learn-card-bottom">MAKE SOMETHING <b>↗</b></span></div>
+        </a>
+      </div>
+      <p class="learn-empty" id="noResults" hidden>No matching path yet. Try another topic.</p>
+      <div class="learn-path-foot"><span>06 LEARNING DIRECTIONS</span><span>BUILT FOR THE CURIOUS</span><span>SCROLL TO EXPLORE ↓</span></div>
+    </section>
 
-<section>
+    <section class="learn-syllabus">
+      <div class="learn-section-tag"><span>03 / HOW WE LEARN</span><span>SMALL STEPS. STRONG FOUNDATIONS.</span></div>
+      <div class="learn-syllabus-layout">
+        <h2>One idea.<br><em>Made clear.</em></h2>
+        <div class="learn-syllabus-list">
+          <article><span>01</span><div><h3>Start with a simple explanation</h3><p>Understand the core idea in plain language, without unnecessary jargon.</p></div><b>↗</b></article>
+          <article><span>02</span><div><h3>See it in everyday life</h3><p>Connect the concept to familiar situations, objects and experiences.</p></div><b>↗</b></article>
+          <article><span>03</span><div><h3>Keep useful notes</h3><p>Collect key points, definitions and examples you can revisit later.</p></div><b>↗</b></article>
+          <article><span>04</span><div><h3>Try a small challenge</h3><p>Use a question or mini task to check whether the idea makes sense.</p></div><b>↗</b></article>
+        </div>
+      </div>
+    </section>
 
-<h2>Our Technology Courses</h2>
+    <section class="learn-roadmap">
+      <div class="learn-section-tag"><span>04 / PICK UP THE THREAD</span><span>YOUR LEARNING ROUTE</span></div>
+      <div class="learn-roadmap-head"><h2>Curiosity is a<br><em>good starting point.</em></h2><p>You don't have to learn everything at once. Choose one path, take your time and let one idea lead to the next.</p></div>
+      <div class="learn-route">
+        <div class="route-line" aria-hidden="true"></div>
+        <a href="#path-digital"><span>01</span><b>GET COMFORTABLE</b><small>Digital foundations</small></a>
+        <a href="#path-web"><span>02</span><b>UNDERSTAND THE WEB</b><small>How websites work</small></a>
+        <a href="#path-logic"><span>03</span><b>THINK IN STEPS</b><small>Logic & programming</small></a>
+        <a href="#path-ai"><span>04</span><b>EXPLORE WHAT'S NEXT</b><small>AI & creative tech</small></a>
+      </div>
+    </section>
 
-<div class="courses">
+    <section class="learn-details">
+      <div class="learn-section-tag"><span>05 / PATH NOTES</span><span>WHAT EACH PATH COVERS</span></div>
+      <div class="learn-detail-grid">
+        <article id="path-digital"><span>PATH 01 / DIGITAL BASICS</span><h3>Digital Foundations</h3><p>Get familiar with the tools and ideas you use every day.</p><ul><li>What a computer actually does</li><li>Hardware, software and operating systems</li><li>Internet, browsers and search</li><li>Files, folders and digital safety</li></ul></article>
+        <article id="path-web"><span>PATH 02 / BUILD & CODE</span><h3>How the Web Works</h3><p>Understand the pieces that make a website appear on your screen.</p><ul><li>Websites, servers and browsers</li><li>HTML: structure and meaning</li><li>CSS: layout and visual design</li><li>JavaScript: behaviour and interaction</li></ul></article>
+        <article id="path-logic"><span>PATH 03 / BUILD & CODE</span><h3>Logic & Programming</h3><p>Build the problem-solving mindset that makes coding easier.</p><ul><li>Inputs, outputs and instructions</li><li>Conditions and repetition</li><li>Algorithms and flowcharts</li><li>Debugging and breaking down problems</li></ul></article>
+        <article id="path-ai"><span>PATH 04 / THINK & CREATE</span><h3>AI, Explained Simply</h3><p>Learn the basics while keeping a thoughtful, realistic view of AI.</p><ul><li>What AI and machine learning mean</li><li>Patterns, data and model outputs</li><li>Useful prompts and clear instructions</li><li>Limits, checking facts and responsible use</li></ul></article>
+        <article id="path-office"><span>PATH 05 / DIGITAL BASICS</span><h3>Everyday Productivity</h3><p>Use everyday digital tools to organise and communicate ideas.</p><ul><li>Documents and clear formatting</li><li>Spreadsheets, cells and formulas</li><li>Presentations and visual structure</li><li>Research and organised notes</li></ul></article>
+        <article id="path-creative"><span>PATH 06 / THINK & CREATE</span><h3>Creative Technology</h3><p>Explore the creative side of building with digital tools.</p><ul><li>Design principles and visual hierarchy</li><li>Images, audio and digital media</li><li>Creative problem-solving</li><li>Turning an idea into a small project</li></ul></article>
+      </div>
+    </section>
 
+    <section class="learn-final">
+      <div class="learn-final-mark" aria-hidden="true">N/D</div>
+      <p class="learn-overline">THE NEXT IDEA IS YOURS</p>
+      <h2>Stay curious.<br><em>Keep building.</em></h2>
+      <p>Start with one question. You never know where it can take you.</p>
+      <a href="#paths">CHOOSE YOUR FIRST PATH <span>↗</span></a>
+    </section>
+  </main>
 
-<div class="course-card">
-<img src="https://images.unsplash.com/photo-1677442136019-21780ecad995">
-<div class="course-content">
-<h3>Artificial Intelligence</h3>
-<p>
-Learn the fundamentals of Artificial Intelligence and explore powerful tools like
-ChatGPT, Gemini and other AI systems. Understand how AI works and how to use it
-for productivity, coding and problem solving.
-</p>
-</div>
-</div>
-
-
-<div class="course-card">
-<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
-<div class="course-content">
-<h3>Web Development</h3>
-<p>
-Learn to build modern websites using HTML, CSS and JavaScript.
-Students will create real websites and understand how the internet works,
-including hosting and domain setup.
-</p>
-</div>
-</div>
-
-
-<div class="course-card">
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbyZJPPLUaaUDFZ7g-Ble0RUuYQmtIBsclgQ&s">
-<div class="course-content">
-<h3>Programming & Coding</h3>
-<p>
-Develop strong programming logic and learn coding concepts used in
-software development. This course helps beginners understand how
-software and applications are built.
-</p>
-</div>
-</div>
-
-
-<div class="course-card">
-<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfSX394gm-wBl0-aWpej4S2HoqoSjtu9F_og&s">
-<div class="course-content">
-<h3>MS Office & Productivity</h3>
-<p>
-Master Microsoft Office tools including Word, Excel and PowerPoint.
-Learn how to create documents, analyze data and build presentations
-for school, business and professional use.
-</p>
-</div>
-</div>
-
-
-<div class="course-card">
-<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
-<div class="course-content">
-<h3>Prompt Engineering</h3>
-<p>
-Learn how to communicate effectively with AI tools using prompts.
-Students will learn advanced prompt techniques to generate content,
-code, ideas and solutions with AI.
-</p>
-</div>
-</div>
-
-
-<div class="course-card">
-<img src="https://images.unsplash.com/photo-1504639725590-34d0984388bd">
-<div class="course-content">
-<h3>Tech Career Skills</h3>
-<p>
-This course teaches practical digital skills including productivity tools,
-online collaboration, problem solving and career-ready tech knowledge.
-</p>
-</div>
-</div>
-
-
-</div>
-
-</section>
-
-
-<footer>
-
-© 2026 NextDev — Learn • Build • Innovate
-
-</footer>
-
+  <footer class="learn-footer">
+    <a class="learn-footer-brand" href="index.html">NextDev<span> / LEARN</span></a>
+    <p>Learn • Explore • Understand</p>
+    <a href="index.html">BACK TO NEXTDEV ↗</a>
+    <small>© 2026 NextDev. Built for curious minds.</small>
+  </footer>
+  <script src="courses.js" defer></script>
 </body>
 </html>
