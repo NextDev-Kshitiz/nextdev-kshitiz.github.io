@@ -235,3 +235,7 @@ body.nd-page-leaving{overflow:hidden}
   .scene::after{transform:scaleX(1)!important;box-shadow:none}
   .scene-label{transform:none!important;will-change:auto}
 }
+
+/* Loading and overlay stacking corrections. */
+.nd-boot-fill{display:block}
+#ndai{z-index:9000!important}
