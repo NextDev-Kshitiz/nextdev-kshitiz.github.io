@@ -45,3 +45,22 @@ Create an original, high-end, technical and experimental digital experience for 
 2. Add redesign as a separate CSS/JS layer and preserve existing HTML content and chatbot.
 3. Verify links, script loading, responsive behavior, reduced-motion behavior and JavaScript syntax.
 4. Review the resulting deployment before proposing merge to main.
+
+
+## Implementation status — 2026-12-29
+
+### Implemented on `redesign/nextdev-cinematic-v1`
+- Added a continuous scene-progress coordinate to every content scene. Each scene's top rule and scene label now respond directly to scroll position and reverse naturally on upward scrolling.
+- Connected the hero headline tracking to the same document scroll coordinate.
+- Added a visible block-level loader fill so the real resource-progress value is actually rendered.
+- Lowered the chat widget beneath the preloader and page-transition layers so it does not appear over the system initialisation screen.
+- Kept the chat panel open-state rule (`#ndai-panel.open{display:flex}`) in the existing AI stylesheet.
+- Preserved the existing project content, founder link, navigation destinations, playground, and AI chat endpoint.
+
+### Still required before merging to `main`
+- Real browser review at desktop, tablet, and narrow mobile widths.
+- Confirm scroll route, project rail drag/next controls, navigation menu, page transitions, sound opt-in/off, and preloader skip/failsafe in a live browser.
+- Test the chatbot launcher and a real response against the deployed Worker endpoint.
+- Check console/network errors and confirm all local image/font assets load.
+- Confirm performance on a low-memory device and verify reduced-motion behavior.
+- Review the GitHub Pages preview before merging. The redesign branch is intentionally not merged or deployed by this change.
