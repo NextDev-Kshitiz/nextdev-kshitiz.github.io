@@ -225,4 +225,66 @@
       if (audio && audio.state === "running") audio.suspend();
     }
   });
+
+  // Project rail controls, progress and mouse-drag navigation.
+  const projectRail = document.getElementById("projectRail");
+  if (projectRail) {
+    const projectCards = Array.from(projectRail.querySelectorAll(".project-slide"));
+    const railNext = document.getElementById("railNext");
+    const railProgress = document.getElementById("railProgress");
+    const railCount = document.getElementById("railCount");
+    let dragStart = null, dragMoved = false, suppressClickUntil = 0;
+    const syncRail = () => {
+      const max = Math.max(0, projectRail.scrollWidth - projectRail.clientWidth);
+      const progress = max ? projectRail.scrollLeft / max : 0;
+      root.style.setProperty("--nd-rail-progress", (progress * 100).toFixed(1) + "%");
+      if (railProgress) railProgress.style.width = (progress * 100).toFixed(1) + "%";
+      if (railCount && projectCards.length) {
+        const center = projectRail.scrollLeft + projectRail.clientWidth / 2;
+        let nearest = 0, distance = Infinity;
+        projectCards.forEach((card, index) => {
+          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+          const current = Math.abs(cardCenter - center);
+          if (current < distance) { distance = current; nearest = index; }
+        });
+        railCount.textContent = String(nearest + 1).padStart(2, "0") + " / " + String(projectCards.length).padStart(2, "0");
+      }
+      if (railNext) railNext.disabled = max < 8 || projectRail.scrollLeft >= max - 8;
+    };
+    if (railNext) railNext.addEventListener("click", () => {
+      const first = projectCards[0];
+      if (!first) return;
+      projectRail.scrollBy({ left: first.getBoundingClientRect().width + 16, behavior: reduceMotion ? "auto" : "smooth" });
+    });
+    projectRail.addEventListener("scroll", syncRail, { passive: true });
+    window.addEventListener("resize", syncRail, { passive: true });
+    projectRail.addEventListener("pointerdown", event => {
+      if (event.pointerType !== "mouse" || projectRail.scrollWidth <= projectRail.clientWidth + 4) return;
+      dragStart = { x: event.clientX, scroll: projectRail.scrollLeft, id: event.pointerId };
+      dragMoved = false;
+    });
+    projectRail.addEventListener("pointermove", event => {
+      if (!dragStart || event.pointerId !== dragStart.id) return;
+      const delta = event.clientX - dragStart.x;
+      if (Math.abs(delta) > 5) dragMoved = true;
+      if (dragMoved) projectRail.scrollLeft = dragStart.scroll - delta;
+    });
+    const endDrag = event => {
+      if (!dragStart || (event.pointerId !== undefined && event.pointerId !== dragStart.id)) return;
+      if (dragMoved) suppressClickUntil = Date.now() + 220;
+      dragStart = null;
+      syncRail();
+    };
+    projectRail.addEventListener("pointerup", endDrag);
+    projectRail.addEventListener("pointercancel", endDrag);
+    window.addEventListener("pointerup", endDrag);
+    projectRail.addEventListener("click", event => {
+      if (Date.now() < suppressClickUntil) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    }, true);
+    syncRail();
+  }
+
 })();
