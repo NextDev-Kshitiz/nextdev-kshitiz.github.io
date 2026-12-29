@@ -57,7 +57,7 @@ motionItems.forEach((item, index) => {
   const siblings = [...item.parentElement.children].filter(child =>
     child.matches(".project-slide, .lab-row, .principle")
   );
-  item.style.setProperty("--motion-delay", (siblings.indexOf(item) % 4) * 90 + "ms");
+  item.style.setProperty("--motion-delay", (siblings.indexOf(item) % 4) * 100 + "ms");
 });
 if ("IntersectionObserver" in window) {
   const motionObserver = new IntersectionObserver((entries, observer) => {
@@ -130,3 +130,78 @@ updateParallax();
 
 // Enable the NextDev block-world visual theme on the homepage.
 document.body.classList.add("nextdev-blockworld");
+
+
+/* ===== NEXTDEV GSAP SCROLLTRIGGER ENHANCEMENT =====
+   Load GSAP only on capable desktop devices. If the CDN is unavailable,
+   or the device is small/low-power, the CSS + IntersectionObserver version
+   above remains fully functional. */
+(function initNextDevScrollEnhancement() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const smallScreen = window.matchMedia("(max-width: 760px)").matches;
+  const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+                   (navigator.deviceMemory && navigator.deviceMemory <= 4);
+  if (reducedMotion || smallScreen || lowPower) return;
+
+  const loadScript = src => new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.appendChild(script);
+  });
+
+  Promise.resolve()
+    .then(() => loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"))
+    .then(() => loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"))
+    .then(() => {
+      if (!window.gsap || !window.ScrollTrigger) return;
+      const gsap = window.gsap;
+      gsap.registerPlugin(window.ScrollTrigger);
+
+      const heroContent = document.querySelector(".hero-content");
+      const hero = document.querySelector(".hero");
+      if (heroContent && hero) {
+        gsap.fromTo(heroContent,
+          { y: 0, opacity: 1 },
+          {
+            y: -54,
+            opacity: 0.35,
+            ease: "none",
+            scrollTrigger: {
+              trigger: hero,
+              start: "top top",
+              end: "bottom top",
+              scrub: 0.8,
+              invalidateOnRefresh: true
+            }
+          }
+        );
+      }
+
+      /* As each new learning row arrives, gently compress the rows above it. */
+      const stackRows = [...document.querySelectorAll(".lab-row")];
+      stackRows.forEach((row, index) => {
+        if (index === 0) return;
+        const previousRows = stackRows.slice(0, index);
+        gsap.to(previousRows, {
+          scale: 0.965 - Math.min(index, 3) * 0.006,
+          y: -4 * index,
+          ease: "none",
+          scrollTrigger: {
+            trigger: row,
+            start: "top 72%",
+            end: "top 34%",
+            scrub: 0.7,
+            invalidateOnRefresh: true
+          }
+        });
+      });
+
+      window.addEventListener("load", () => window.ScrollTrigger.refresh(), { once: true });
+    })
+    .catch(() => {
+      /* Static/CSS/IntersectionObserver fallback intentionally stays active. */
+    });
+})();
