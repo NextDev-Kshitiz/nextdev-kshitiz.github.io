@@ -77,6 +77,16 @@
     root.style.setProperty("--nd-rotation", (progress * 220).toFixed(2) + "deg");
     root.style.setProperty("--nd-shell-a", (progress * 35).toFixed(2) + "deg");
     root.style.setProperty("--nd-shell-b", (progress * -45).toFixed(2) + "deg");
+    root.style.setProperty("--nd-head-y", (progress * -46).toFixed(2) + "px");
+    root.style.setProperty("--nd-head-x", (progress * -12).toFixed(2) + "px");
+    root.style.setProperty("--nd-head-scale", (1 - progress * .035).toFixed(4));
+    root.style.setProperty("--nd-heading-space", (-.095 + progress * .012).toFixed(4) + "em");
+    root.style.setProperty("--nd-engine-y", (progress * 24).toFixed(2) + "px");
+    document.querySelectorAll(".project-slide").forEach(card => {
+      const rect = card.getBoundingClientRect();
+      const local = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
+      card.style.setProperty("--nd-depth", ((local - .5) * -3).toFixed(2) + "deg");
+    });
     const meter = document.querySelector(".scroll-meter");
     if (meter) meter.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
     queued = false;
