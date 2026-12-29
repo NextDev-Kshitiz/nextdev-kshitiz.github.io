@@ -570,3 +570,114 @@ nav a[aria-current="location"]::after {
     will-change: auto !important;
   }
 }
+
+/* ===== NEXTDEV CINEMATIC CHOREOGRAPHY V2 ===== */
+/* Independent scroll-linked motion for individual layers — no palette or layout changes. */
+@keyframes ndSceneHeading {
+  0% { translate: -7vw 5vh; scale: .94; }
+  45%, 70% { translate: 0 0; scale: 1; }
+  100% { translate: 3vw -3vh; scale: .98; }
+}
+@keyframes ndSceneAside {
+  0% { translate: 5vw 8vh; rotate: 5deg; }
+  50%, 75% { translate: 0 0; rotate: 0deg; }
+  100% { translate: -3vw -4vh; rotate: -3deg; }
+}
+@keyframes ndOrbitSpin {
+  from { rotate: -35deg; scale: .72; }
+  to { rotate: 55deg; scale: 1.12; }
+}
+@keyframes ndStampFloat {
+  0% { translate: 24px 42px; rotate: 12deg; }
+  50% { translate: 0 0; rotate: 5deg; }
+  100% { translate: -16px -24px; rotate: -4deg; }
+}
+@keyframes ndProjectLeft {
+  0% { translate: -7vw 0; rotate: -2deg; scale: .92; }
+  55%, 75% { translate: 0 0; rotate: 0deg; scale: 1; }
+  100% { translate: 4vw -2vh; rotate: 1deg; scale: .96; }
+}
+@keyframes ndProjectRight {
+  0% { translate: 7vw 0; rotate: 2deg; scale: .92; }
+  55%, 75% { translate: 0 0; rotate: 0deg; scale: 1; }
+  100% { translate: -4vw -2vh; rotate: -1deg; scale: .96; }
+}
+@keyframes ndLayerDepth {
+  0% { translate: 0 28px; scale: .88; }
+  55%, 80% { translate: 0 0; scale: 1; }
+  100% { translate: 0 -22px; scale: 1.04; }
+}
+@keyframes ndClosingMark {
+  0% { translate: 0 12vh; rotate: -12deg; scale: .7; }
+  60%, 80% { translate: 0 0; rotate: 0deg; scale: 1; }
+  100% { translate: 0 -8vh; rotate: 9deg; scale: 1.08; }
+}
+
+/* The choreography is intentionally attached to different child layers. */
+@supports (animation-timeline: view()) {
+  .intro h2,
+  .projects-heading h2,
+  .founder-copy h2,
+  .lab-heading h2,
+  .manifesto h2,
+  .closing h2 {
+    animation: ndSceneHeading 1ms linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+  .intro-aside {
+    animation: ndSceneAside 1ms linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+  .intro-aside .asterisk,
+  .manifesto .principle:nth-child(2) {
+    animation: ndOrbitSpin 1ms linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+  .image-stamp {
+    animation: ndStampFloat 1ms linear both;
+    animation-timeline: view();
+    animation-range: cover 0% exit 100%;
+  }
+  .project-slide:nth-child(odd) .slide-top,
+  .project-slide:nth-child(odd) .slide-bottom {
+    animation: ndProjectLeft 1ms linear both;
+    animation-timeline: view(inline);
+    animation-range: entry 0% exit 100%;
+  }
+  .project-slide:nth-child(even) .slide-top,
+  .project-slide:nth-child(even) .slide-bottom {
+    animation: ndProjectRight 1ms linear both;
+    animation-timeline: view(inline);
+    animation-range: entry 0% exit 100%;
+  }
+  .lab-row > span,
+  .lab-row > div,
+  .lab-row > i {
+    animation: ndLayerDepth 1ms linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+  .principle:nth-child(1) { animation: ndProjectLeft 1ms linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  .principle:nth-child(3) { animation: ndProjectRight 1ms linear both; animation-timeline: view(); animation-range: entry 0% exit 100%; }
+  .closing-mark {
+    animation: ndClosingMark 1ms linear both;
+    animation-timeline: view();
+    animation-range: cover 0% exit 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro h2, .projects-heading h2, .founder-copy h2, .lab-heading h2,
+  .manifesto h2, .closing h2, .intro-aside, .intro-aside .asterisk,
+  .image-stamp, .project-slide .slide-top, .project-slide .slide-bottom,
+  .lab-row > span, .lab-row > div, .lab-row > i, .principle, .closing-mark {
+    animation: none !important;
+    translate: none !important;
+    rotate: none !important;
+    scale: none !important;
+  }
+}
+
