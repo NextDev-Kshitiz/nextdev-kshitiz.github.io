@@ -217,3 +217,85 @@ nav a:hover{color:#fff;background:#426d3d;border-color:#8ebc68;transform:transla
 @media(prefers-reduced-motion:reduce){
  .hero-orb,.motion-item,.project-slide.motion-item.visible:hover,.lab-row:hover,.button-light:hover,.button-outline:hover{transition:none!important;transform:none!important}
 }
+
+
+/* ===== NEXTDEV SCROLL MOTION SYSTEM V2 ===== */
+/* Keep the existing Blockworld palette, typography and geometry unchanged. */
+@keyframes ndScrollViewMotion {
+  0% {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  22% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+/* Sticky ancestors must not create a new scroll container. */
+body {
+  overflow-x: clip;
+}
+.lab,
+.lab-list {
+  overflow: clip;
+}
+
+/* The learning rows become a restrained vertical card stack. */
+.lab-row {
+  position: sticky;
+  transform-origin: center top;
+  box-shadow: 0 5px 0 rgba(32, 43, 28, .10);
+}
+.lab-row:nth-child(1) { top: 86px; z-index: 1; transform: scale(1); }
+.lab-row:nth-child(2) { top: 98px; z-index: 2; transform: scale(.985); }
+.lab-row:nth-child(3) { top: 110px; z-index: 3; transform: scale(.970); }
+.lab-row:nth-child(4) { top: 122px; z-index: 4; transform: scale(.955); }
+
+/* Native scroll-driven entry + exit motion. The fallback remains the
+   existing IntersectionObserver reveal when view timelines are unsupported. */
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .reveal,
+  .motion-item {
+    animation: ndScrollViewMotion linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+}
+
+/* Existing JS stagger is 100ms per item; preserve it on capable browsers. */
+.motion-item {
+  transition-property: opacity, transform, box-shadow, border-color;
+}
+
+@media (max-width: 760px) {
+  .lab-row:nth-child(n) {
+    top: auto;
+    transform: none;
+    position: relative;
+  }
+  .lab,
+  .lab-list {
+    overflow: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .motion-item,
+  .lab-row:nth-child(n) {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    position: static;
+    transition: none !important;
+  }
+}
