@@ -126,7 +126,7 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 window.addEventListener("resize", updateParallax);
 updateParallax();
-\n\n
+
 
 /* ===== NEXTDEV GSAP SCROLLTRIGGER ENHANCEMENT =====
    Load GSAP only on capable desktop devices. If the CDN is unavailable,
