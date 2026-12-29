@@ -253,7 +253,7 @@
   const playground = $("#codePlayground");
   if (playground) {
     const blockBox = $("#playBlocks", playground);
-    const blocks = $(".playground-block", playground);
+    const blocks = $$(".playground-block", playground);
     if (blockBox && blocks.length) {
       const marker = document.createElement("span");
       marker.className = "nd-play-pointer";
