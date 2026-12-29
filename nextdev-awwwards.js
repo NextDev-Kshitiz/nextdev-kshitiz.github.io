@@ -33,7 +33,7 @@
     preloader.inert = true;
     window.setTimeout(() => {
       if (heroHeadline) heroHeadline.classList.add("nd-headline-visible");
-    }, skipped || reduce ? 0 : 120);
+    }, skipped || reduce ? 0 : 40);
   };
   if (preloader) {
     const skip = $("[data-boot-skip]", preloader);
@@ -46,7 +46,7 @@
       preloader.inert = true;
       if (heroHeadline) heroHeadline.classList.add("nd-headline-visible");
     } else {
-      const duration = 650;
+      const duration = 470;
       preloader.classList.add("nd-boot-revealed");
       const tick = time => {
         if (bootClosed) return;
@@ -70,7 +70,7 @@
         if (raf) cancelAnimationFrame(raf);
         closeBoot(true);
       });
-      window.setTimeout(() => closeBoot(false), 850);
+      window.setTimeout(() => closeBoot(false), 720);
     }
   } else if (heroHeadline) {
     heroHeadline.classList.add("nd-headline-visible");
