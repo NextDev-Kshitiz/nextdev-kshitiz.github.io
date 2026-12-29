@@ -73,6 +73,9 @@
     const max = Math.max(1, root.scrollHeight - window.innerHeight);
     const progress = Math.min(1, Math.max(0, window.scrollY / max));
     root.style.setProperty("--nd-scroll", progress.toFixed(4));
+    root.style.setProperty("--nd-rotation", (progress * 220).toFixed(2) + "deg");
+    root.style.setProperty("--nd-shell-a", (progress * 35).toFixed(2) + "deg");
+    root.style.setProperty("--nd-shell-b", (progress * -45).toFixed(2) + "deg");
     const meter = document.querySelector(".scroll-meter");
     if (meter) meter.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
     queued = false;
@@ -95,7 +98,16 @@
     body.appendChild(cursor);
     let x = -100, y = -100, raf = 0;
     window.addEventListener("pointermove", event => {
-      x = event.clientX; y = event.clientY;
+      const target = event.target.closest("a,button,[role='button']");
+      if (target) {
+        const rect = target.getBoundingClientRect();
+        x = event.clientX + (rect.left + rect.width / 2 - event.clientX) * .16;
+        y = event.clientY + (rect.top + rect.height / 2 - event.clientY) * .16;
+        cursor.classList.add("is-hover");
+      } else {
+        x = event.clientX; y = event.clientY;
+        cursor.classList.remove("is-hover");
+      }
       if (raf) return;
       raf = requestAnimationFrame(() => {
         cursor.style.transform = "translate3d(" + (x - 17) + "px," + (y - 17) + "px,0)";
