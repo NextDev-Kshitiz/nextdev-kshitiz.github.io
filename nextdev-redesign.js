@@ -91,6 +91,8 @@
       const end = -rect.height + window.innerHeight * 0.14;
       const sceneProgress = Math.min(1, Math.max(0, (start - rect.top) / Math.max(1, start - end)));
       scene.style.setProperty("--nd-scene-progress", sceneProgress.toFixed(4));
+      scene.style.setProperty("--nd-scene-shift", ((1 - sceneProgress) * 12).toFixed(2) + "px");
+      scene.style.setProperty("--nd-scene-opacity", (0.55 + sceneProgress * 0.45).toFixed(3));
     });
     document.querySelectorAll(".project-slide").forEach(card => {
       const rect = card.getBoundingClientRect();
