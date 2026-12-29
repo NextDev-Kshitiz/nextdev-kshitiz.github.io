@@ -68,22 +68,27 @@ Create an original, high-end, technical and experimental digital experience for 
 
 ## Courses / learning experience — 2026-12-29
 
-### Implemented on `redesign/nextdev-cinematic-v1`
-- Connected all six learning-path cards and the four-step roadmap to a reusable lesson page.
-- Added `lesson.html`, `lesson.css`, and `lesson.js`.
-- Added six first lessons: Digital Foundations, How the Web Works, Logic & Programming, AI Explained Simply, Everyday Productivity, and Creative Technology.
-- Each lesson includes a plain-language explanation, an everyday analogy, quick-reference notes, a real-world connection, and a short self-check quiz with feedback.
-- Kept the courses experience free of paid tiers and promotional pressure.
-- Added responsive lesson layout and reduced-motion styling.
+### Corrected implementation on `redesign/nextdev-cinematic-v1`
+- Restored the original NextDev Field Notes content from the existing `main` branch instead of replacing it with generic generated learning paths.
+- Preserved the four existing tracks and their ten original expandable lessons:
+  - Web Development — How websites work
+  - Programming Logic — Think like a programmer
+  - AI Literacy — Understand AI tools
+  - Digital Workflow — Work with digital tools
+- Added a fifth, practical DBMS track based on the user's established LibreOffice Base teaching work.
+- DBMS lessons cover database/table/field/record basics, data types and primary keys, foreign keys and relationships, queries/forms/reports, and a Sports Academy Management System practice build.
+- Added a matching Sports Academy database build challenge to the practice section.
+- Kept the original warm-paper editorial layout, typography, navigation and existing expand-to-read lesson interaction.
+- Removed the placeholder six-path catalogue, generated sample lesson page, and unused scaffold assets. No paid tiers or promotional funnel.
 
 ### Code-level checks completed
-- Confirmed all six lesson routes are linked from the course cards; roadmap routes are linked too.
-- Confirmed the referenced lesson files and existing navigation pages are present on this branch.
-- Parsed both `courses.js` and `lesson.js` successfully for JavaScript syntax.
-- Checked CSS brace balance and verified the reduced-motion rule is present.
+- Confirmed five course tracks and fifteen expandable lessons are present.
+- Confirmed all four original tracks and their original lesson content remain.
+- Confirmed DBMS and Sports Academy content is present.
+- Confirmed no references remain to the removed lesson scaffold files.
+- Main branch remains untouched; all changes are isolated to `redesign/nextdev-cinematic-v1`.
 
-### Still required
-- Browser visual QA at desktop, tablet and narrow mobile sizes.
-- Test live interactions, keyboard navigation, mobile menu, quiz feedback and all route URLs in a browser.
-- Confirm local assets load in the deployed preview.
-- Do not merge to `main` until the browser review is complete.
+### Still required before merging to `main`
+- Browser review at desktop, tablet and narrow mobile widths.
+- Check expandable lessons, navigation, keyboard access, and local assets in a browser.
+- Review the GitHub Pages preview before merging.
