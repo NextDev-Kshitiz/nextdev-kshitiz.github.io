@@ -216,11 +216,11 @@ body.nd-page-leaving{overflow:hidden}
   box-shadow:0 0 12px rgba(71,120,255,.25);
 }
 .scene-label{
-  transform:translate3d(calc((1 - var(--nd-scene-progress)) * 12px),0,0);
+  transform:translate3d(var(--nd-scene-shift,12px),0,0);
   will-change:transform;
 }
 .scene-label span:last-child{
-  opacity:calc(.55 + var(--nd-scene-progress) * .45);
+  opacity:var(--nd-scene-opacity,.55);
 }
 .hero-headline{
   letter-spacing:var(--nd-heading-space,-.095em)!important;
