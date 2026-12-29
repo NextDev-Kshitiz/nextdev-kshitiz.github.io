@@ -10,6 +10,7 @@
   const preloader = document.querySelector(".nd-preloader");
   const progressFill = document.querySelector(".nd-boot-fill");
   const progressText = document.querySelector("[data-boot-percent]");
+  const progressTrack = document.querySelector(".nd-boot-track");
   const statusText = document.querySelector("[data-boot-status]");
   const skipBoot = document.querySelector("[data-boot-skip]");
   if (preloader) {
@@ -22,10 +23,12 @@
       const value = Math.min(99, Math.round(imagePart * 55 + (windowLoaded ? 30 : 0) + (fontsReady ? 15 : 0)));
       root.style.setProperty("--nd-boot-progress", value + "%");
       if (progressText) progressText.textContent = String(value).padStart(2, "0") + "%";
+      if (progressTrack) progressTrack.setAttribute("aria-valuenow", String(value));
       if (statusText) statusText.textContent = !windowLoaded ? "LOADING ASSETS" : !fontsReady ? "CALIBRATING TYPE" : "SYSTEM CHECK";
       if (windowLoaded && fontsReady && loadedImages >= images.length) {
         root.style.setProperty("--nd-boot-progress", "100%");
         if (progressText) progressText.textContent = "100%";
+        if (progressTrack) progressTrack.setAttribute("aria-valuenow", "100");
         if (statusText) statusText.textContent = "SYSTEM READY";
         requestAnimationFrame(() => requestAnimationFrame(() => preloader.classList.add("is-done")));
       }
