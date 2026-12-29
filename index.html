@@ -72,7 +72,7 @@ html{scroll-behavior:smooth;background:var(--paper)}body{background:var(--paper)
   <div class="hero-topline"><span>✦ NEXTDEV / INDEPENDENT DIGITAL STUDIO</span><span>IDEAS INTO REALITY. <i>↗</i></span></div>
   <div class="hero-content">
     <p class="eyebrow"><i></i> INDEPENDENT TECH. BUILT WITH CURIOSITY.</p>
-    <h1 class="hero-headline"><span class="headline-mask"><span>Look closer.</span></span><span class="headline-mask"><em>Think bigger.</em></span></h1><div class="hero-frame"><img src="founder.png" alt="Kshitiz Jain, founder of NextDev" fetchpriority="high" decoding="async"></div><div class="hero-stamp" aria-label="KJ / NEXTDEV"><b>KJ</b><span>/ NEXTDEV</span></div>
+    <h1 class="hero-headline"><span class="headline-mask"><span>Look closer.</span></span><span class="headline-mask"><span><em>Think bigger.</em></span></span></h1><div class="hero-frame"><img src="founder.png" alt="Kshitiz Jain, founder of NextDev" fetchpriority="high" decoding="async"></div><div class="hero-stamp" aria-label="KJ / NEXTDEV"><b>KJ</b><span>/ NEXTDEV</span></div>
     <div class="world-hud"><span>DESIGN + CODE</span><span>CURIOSITY: ALWAYS ON</span><span>STATUS: BUILDING</span></div>
     <div class="hero-lower"><p>Learn new skills. Explore technology.<br>Craft ideas into real projects.<br>Your next idea starts with one decision.</p><div class="hero-actions"><a href="#projects" class="hero-primary">VIEW THE BUILDS <span>↗</span></a><a href="#discover" class="scroll-cue"><span>EXPLORE NEXTDEV</span><b>↓</b></a></div></div>
   </div>
@@ -91,7 +91,7 @@ html{scroll-behavior:smooth;background:var(--paper)}body{background:var(--paper)
 <section class="founder scene" id="founder">
   <div class="scene-label reveal"><span>02 / THE MAKER</span><span>PEOPLE BEFORE PIXELS</span></div>
   <div class="founder-layout">
-    <div class="founder-image-wrap reveal"><div class="image-index">PORTRAIT / KJ-001</div><img src="Founder.png" alt="Kshitiz Jain, founder of NextDev" loading="lazy" decoding="async"><span class="image-stamp">MAKE<br>THINGS<br>MATTER.</span></div>
+    <div class="founder-image-wrap reveal"><div class="image-index">PORTRAIT / KJ-001</div><img src="founder.png" alt="Kshitiz Jain, founder of NextDev" loading="lazy" decoding="async"><span class="image-stamp">MAKE<br>THINGS<br>MATTER.</span></div>
     <div class="founder-copy reveal"><p class="eyebrow dark"><i></i> THE PERSON BEHIND NEXTDEV</p><h2>Ideas are easy.<br><em>Building is the fun part.</em></h2><p class="founder-description">I'm Kshitiz — a student, developer and curious mind learning by making. NextDev is where that curiosity takes shape: one experiment, one project and one lesson at a time.</p><a href="Portfolio.html" class="under-link">GET TO KNOW THE FOUNDER <i>↗</i></a><div class="founder-sign">KJ<span> / NEXTDEV</span></div></div>
   </div>
 </section>
@@ -133,7 +133,7 @@ html{scroll-behavior:smooth;background:var(--paper)}body{background:var(--paper)
  const sections=["discover","founder","projects","lab","approach","connect"].map(id=>document.getElementById(id)).filter(Boolean);
  const track=document.getElementById("mechanicalMarquee"),glyphs=" /_#+01";let lastY=scrollY,velocity=0,drift=.45,x=0,raf=0;
  const update=()=>{const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.max(0,Math.min(1,scrollY/max)):0;velocity=scrollY-lastY;lastY=scrollY;let active=0,best=Infinity;sections.forEach((s,i)=>{const d=Math.abs(s.getBoundingClientRect().top-innerHeight*.28);if(d<best){best=d;active=i}});fill.style.transform="scaleY("+p+")";coord.textContent=String(active).padStart(2,"0")};
- const ticker=()=>{if(reduce.matches)return;const target=Math.max(-18,Math.min(18,velocity*.22));drift+=(target-drift)*.08;if(Math.abs(velocity)<.15)drift+=(.45-drift)*.08;x-=(Math.abs(drift)+.45)*(velocity<-.15?-1:1);if(track)track.style.transform="translate3d("+x+"px,0,0)";velocity*=.86;raf=requestAnimationFrame(ticker)};
+ const ticker=()=>{if(reduce.matches)return;const target=Math.max(-18,Math.min(18,velocity*.22));drift+=(target-drift)*.08;if(Math.abs(velocity)<.15)drift+=(.45-drift)*.08;x-=Math.abs(drift)*(velocity<-.15?-1:1);if(track)track.style.transform="translate3d("+x+"px,0,0)";velocity*=.86;raf=requestAnimationFrame(ticker)};
  const scramble=el=>{if(el.dataset.locked==="1"||reduce.matches)return;el.dataset.locked="1";const final=el.dataset.glyph||el.textContent.trim(),chars=final.split(""),start=performance.now();const step=now=>{const locked=Math.min(chars.length,Math.floor((now-start)/70)+1);el.textContent=chars.map((c,i)=>i<locked?c:glyphs[Math.floor(Math.random()*glyphs.length)]).join("");if(locked<chars.length)requestAnimationFrame(step);else el.textContent=final};requestAnimationFrame(step)};
  document.querySelectorAll(".glyph-lock").forEach(el=>el.addEventListener("mouseenter",()=>scramble(el),{once:true}));
  if(reduce.matches){document.querySelectorAll(".headline-mask>span,.hero-frame,.hero-frame img,.hero-stamp").forEach(el=>{el.style.animation="none";el.style.transform="none";el.style.opacity="1";el.style.clipPath="inset(0)"});if(track)track.style.transform="none"}
