@@ -447,3 +447,37 @@ nav a:focus-visible::after {
     transform: none !important;
   }
 }
+
+
+/* ===== FINAL ACCESSIBILITY + NAVIGATION FINISH ===== */
+.skip-link {
+  position: fixed;
+  z-index: 3000;
+  top: 10px;
+  left: 10px;
+  padding: 12px 16px;
+  transform: translateY(-160%);
+  background: #fff;
+  color: #101114;
+  border: 2px solid var(--blue);
+  font: 10px "Silkscreen", sans-serif;
+  transition: transform .18s ease;
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+nav a[aria-current="location"] {
+  color: var(--blue);
+}
+nav a[aria-current="location"]::after {
+  right: 0;
+}
+.project-rail:focus-visible {
+  outline: 2px solid #819bff;
+  outline-offset: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .skip-link {
+    transition: none;
+  }
+}
