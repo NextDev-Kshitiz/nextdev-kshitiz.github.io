@@ -48,10 +48,47 @@
   const close=()=>{panel.classList.remove("open");launch.setAttribute("aria-expanded","false")};
   function add(text,role,error=false){const el=document.createElement("div");el.className="ndai-msg "+(role==="user"?"ndai-user":"ndai-bot")+(error?" ndai-error":"");el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
   function reset(){messages.replaceChildren();const w=document.createElement("div");w.className="ndai-welcome";w.innerHTML='<div class="ndai-kicker">FRESH SESSION</div><h3>What shall we create?</h3><p>No conversation history is stored.</p>';messages.appendChild(w);add("Fresh session ready. Ask me anything.","bot");input.focus()}
-  async function ask(raw){const prompt=raw.trim();if(!prompt||busy)return;add(prompt,"user");input.value="";busy=true;send.disabled=true;const dots=document.createElement("div");dots.className="ndai-msg ndai-bot ndai-typing";dots.setAttribute("aria-label","NextDev AI is thinking");dots.innerHTML="<i></i><i></i><i></i>";messages.appendChild(dots);messages.scrollTop=messages.scrollHeight;const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),45000);
-    try{const response=await fetch(API_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:prompt}),signal:controller.signal});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"AI service is temporarily unavailable.");if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("The AI returned an empty response.");dots.remove();add(data.reply.trim(),"bot")}
-    catch(err){dots.remove();const msg=err.name==="AbortError"?"The request timed out. Please try again.":(err.message||"Could not connect to NextDev AI.");add(msg+" If this continues, the AI backend may not be deployed or connected yet.","bot",true)}
-    finally{clearTimeout(timer);busy=false;send.disabled=false;input.focus()}}
+  async function ask(raw){
+    const prompt=raw.trim();
+    if(!prompt||busy)return;
+    add(prompt,"user");input.value="";busy=true;send.disabled=true;
+    const dots=document.createElement("div");
+    dots.className="ndai-msg ndai-bot ndai-typing";
+    dots.setAttribute("aria-label","NextDev AI is thinking");
+    dots.innerHTML="<i></i><i></i><i></i>";
+    messages.appendChild(dots);messages.scrollTop=messages.scrollHeight;
+    const controller=new AbortController();
+    const timer=setTimeout(()=>controller.abort(),40000);
+    try{
+      const response=await fetch(API_ENDPOINT,{
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({message:prompt}),
+        signal:controller.signal
+      });
+      const contentType=response.headers.get("content-type")||"";
+      const data=contentType.includes("application/json")?await response.json():{};
+      if(!response.ok){
+        const fallback=response.status===429?"NextDev AI is busy. Wait a moment and try again."
+          :response.status===503?"NextDev AI needs an administrator to check its service configuration."
+          :response.status===504?"The AI provider took too long to respond. Please try again."
+          :response.status>=500?"The AI service is temporarily unavailable. Please try again shortly."
+          :"The request could not be completed. Please check your message and try again.";
+        throw new Error(typeof data.error==="string"&&data.error.trim()?data.error:fallback);
+      }
+      if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("The AI returned an empty response. Please try again.");
+      dots.remove();add(data.reply.trim(),"bot");
+    }catch(err){
+      dots.remove();
+      let msg;
+      if(err.name==="AbortError")msg="This request took too long. Please try again.";
+      else if(err instanceof TypeError)msg="Could not reach the NextDev AI server. Check your connection and try again.";
+      else msg=err.message||"Something went wrong. Please try again.";
+      add(msg,"bot",true);
+    }finally{
+      clearTimeout(timer);busy=false;send.disabled=false;input.focus();
+    }
+  }
   launch.addEventListener("click",()=>panel.classList.contains("open")?close():open());root.querySelector("#ndai-close").addEventListener("click",close);root.querySelector("#ndai-reset").addEventListener("click",reset);
   root.querySelector("#ndai-form").addEventListener("submit",e=>{e.preventDefault();ask(input.value)});root.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>ask(b.dataset.prompt||"")));
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open"))close()});
