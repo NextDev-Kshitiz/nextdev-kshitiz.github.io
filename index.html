@@ -182,6 +182,38 @@ html{scroll-behavior:smooth;background:var(--paper)}body{background:var(--paper)
  if(reduce.matches){document.querySelectorAll(".headline-mask>span,.hero-frame,.hero-frame img,.hero-stamp").forEach(el=>{el.style.animation="none";el.style.transform="none";el.style.opacity="1";el.style.clipPath="inset(0)"});if(track)track.style.transform="none"}
  else{const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){if(e.target.classList.contains("glyph-lock"))scramble(e.target);e.target.classList.add("visible");observer.unobserve(e.target)}}),{threshold:.35});document.querySelectorAll(".reveal,.project-slide,.lab-row,.principle,.glyph-lock").forEach(el=>observer.observe(el));raf=requestAnimationFrame(ticker)}
  addEventListener("scroll",update,{passive:true});addEventListener("resize",update,{passive:true});
+
+ const playground=document.getElementById("codePlayground");
+ if(playground){
+  const blockBox=document.getElementById("playBlocks"),caption=document.getElementById("playCaption"),status=document.getElementById("playStatus"),stepBtn=document.getElementById("playStep"),resetBtn=document.getElementById("playReset"),modeLabel=document.getElementById("playModeLabel"),explain=Array.from(document.querySelectorAll("#playExplanation li")),tabs=Array.from(document.querySelectorAll("[data-play-mode]"));
+  const original=[4,1,5,2,3],copy=a=>a.slice();let mode="loop",actions=[],stepIndex=0;
+  const descriptions={loop:["Start at the first block.","Visit one block at a time.","Stop after all five blocks."],condition:["Read the current number.","Check: is it greater than 3?","Keep it only when the condition is true."],sort:["Compare two neighbouring numbers.","Swap them if the left one is larger.","Repeat until every value is in order."]};
+  const buildActions=()=>{
+   const out=[];
+   if(mode==="loop"){for(let i=0;i<5;i++)out.push({values:copy(original),indices:[i],line:i===0?0:i===4?2:1,note:"Visiting "+original[i]+". One position completed."})}
+   if(mode==="condition"){for(let i=0;i<5;i++){const keep=original[i]>3;out.push({values:copy(original),indices:[i],line:keep?2:1,note:original[i]+(keep?" is greater than 3 — keep it.":" is not greater than 3 — skip it.")})}}
+   if(mode==="sort"){const a=copy(original);for(let end=a.length-1;end>0;end--){for(let i=0;i<end;i++){const left=a[i],right=a[i+1],swap=left>right;if(swap){a[i]=right;a[i+1]=left}out.push({values:copy(a),indices:[i,i+1],line:swap?1:0,note:swap?"Swap "+left+" and "+right+".":"Keep "+left+" and "+right+" in this order."})}}out.push({values:copy(a),indices:[],line:2,note:"All neighbouring values are in order. Sorting complete."})}
+   return out
+  };
+  const render=(action,animate)=>{
+   const before=new Map();if(animate)Array.from(blockBox.children).forEach(el=>before.set(el,el.getBoundingClientRect()));
+   action.values.forEach(value=>{const el=Array.from(blockBox.children).find(node=>Number(node.dataset.value)===value);if(el)blockBox.appendChild(el)});
+   const nodes=Array.from(blockBox.children);
+   nodes.forEach((el,index)=>{el.classList.toggle("is-active",action.indices.includes(index));el.classList.toggle("is-checked",mode==="condition"&&action.indices.includes(index)&&Number(el.dataset.value)>3)});
+   if(animate&&!reduce.matches){nodes.forEach(el=>{const old=before.get(el);if(old){const now=el.getBoundingClientRect(),dx=old.left-now.left;if(dx){el.style.transition="none";el.style.transform="translateX("+dx+"px)"}}});requestAnimationFrame(()=>nodes.forEach(el=>{el.style.transition="";el.style.transform=""}))}
+   explain.forEach((line,i)=>line.classList.toggle("is-current",i===action.line));caption.textContent=action.note;
+  };
+  const reset=()=>{
+   stepIndex=0;actions=buildActions();blockBox.innerHTML="";
+   original.forEach(value=>{const el=document.createElement("span");el.className="playground-block";el.dataset.value=value;el.textContent=value;blockBox.appendChild(el)});
+   explain.forEach((line,i)=>{line.querySelector("div").textContent=descriptions[mode][i];line.classList.toggle("is-current",i===0)});
+   modeLabel.textContent=mode.toUpperCase();caption.textContent="Ready. Press Step to watch the "+mode+" logic.";status.textContent="READY / 00 OF "+String(actions.length).padStart(2,"0");stepBtn.disabled=false;stepBtn.textContent="STEP →";blockBox.setAttribute("aria-label","Numbers: "+original.join(", "));
+  };
+  tabs.forEach(tab=>tab.addEventListener("click",()=>{mode=tab.dataset.playMode;tabs.forEach(item=>item.setAttribute("aria-pressed",String(item===tab)));reset()}));
+  stepBtn.addEventListener("click",()=>{if(stepIndex>=actions.length)return;const action=actions[stepIndex];render(action,true);stepIndex++;status.textContent=(stepIndex===actions.length?"DONE":"STEP")+" / "+String(stepIndex).padStart(2,"0")+" OF "+String(actions.length).padStart(2,"0");blockBox.setAttribute("aria-label","Numbers: "+Array.from(blockBox.children).map(el=>el.textContent).join(", "));if(stepIndex===actions.length){stepBtn.disabled=true;stepBtn.textContent="COMPLETE ✓"}});
+  resetBtn.addEventListener("click",reset);reset();
+ }
+
  const menu=document.getElementById("menuToggle"),nav=document.getElementById("mainNav");if(menu&&nav){menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.innerHTML=open?'<i class="fas fa-times"></i>':'<i class="fas fa-bars"></i>'});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.innerHTML='<i class="fas fa-bars"></i>'}))}
  update();if(reduce.matches)cancelAnimationFrame(raf);
 })();
