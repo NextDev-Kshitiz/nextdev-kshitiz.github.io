@@ -18,12 +18,35 @@ if (menuToggle && mainNav) {
   }));
 }
 
+
+// Keep section navigation in sync without hijacking normal page scrolling.
+const sectionLinks = [...document.querySelectorAll('#mainNav a[href^="#"]')];
+const navTargets = sectionLinks
+  .map(link => ({ link, section: document.querySelector(link.getAttribute("href")) }))
+  .filter(item => item.section);
+if ("IntersectionObserver" in window && navTargets.length) {
+  const activeSections = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navTargets.forEach(({ link, section }) => {
+        const active = section === entry.target;
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    });
+  }, { rootMargin: "-22% 0px -62% 0px", threshold: 0 });
+  navTargets.forEach(({ section }) => activeSections.observe(section));
+}
+
 const progress = document.getElementById("scrollProgress");
 let scrollQueued = false;
 function updatePageProgress() {
   if (progress) {
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + "%";
+    const percent = max > 0 ? Math.min(100, Math.max(0, window.scrollY / max * 100)) : 0;
+    progress.style.width = percent + "%";
+    const meter = progress.parentElement;
+    if (meter) meter.setAttribute("aria-valuenow", String(Math.round(percent)));
   }
   scrollQueued = false;
 }
@@ -96,6 +119,17 @@ if (rail) {
   window.addEventListener("resize", updateRail);
   updateRail();
 }
+if (rail) {
+  rail.addEventListener("keydown", event => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    const slide = rail.querySelector(".project-slide");
+    if (!slide) return;
+    event.preventDefault();
+    const direction = event.key === "ArrowRight" ? 1 : -1;
+    rail.scrollBy({ left: direction * (slide.getBoundingClientRect().width + 18), behavior: "smooth" });
+  });
+}
+
 if (railNext && rail) {
   railNext.addEventListener("click", () => {
     const slide = rail.querySelector(".project-slide");
@@ -126,78 +160,3 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 window.addEventListener("resize", updateParallax);
 updateParallax();
-
-
-/* ===== NEXTDEV GSAP SCROLLTRIGGER ENHANCEMENT =====
-   Load GSAP only on capable desktop devices. If the CDN is unavailable,
-   or the device is small/low-power, the CSS + IntersectionObserver version
-   above remains fully functional. */
-(function initNextDevScrollEnhancement() {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const smallScreen = window.matchMedia("(max-width: 760px)").matches;
-  const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
-                   (navigator.deviceMemory && navigator.deviceMemory <= 4);
-  if (reducedMotion || smallScreen || lowPower) return;
-
-  const loadScript = src => new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-    script.src = src;
-    script.async = true;
-    script.onload = resolve;
-    script.onerror = reject;
-    document.head.appendChild(script);
-  });
-
-  Promise.resolve()
-    .then(() => loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"))
-    .then(() => loadScript("https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"))
-    .then(() => {
-      if (!window.gsap || !window.ScrollTrigger) return;
-      const gsap = window.gsap;
-      gsap.registerPlugin(window.ScrollTrigger);
-
-      const heroContent = document.querySelector(".hero-content");
-      const hero = document.querySelector(".hero");
-      if (heroContent && hero) {
-        gsap.fromTo(heroContent,
-          { y: 0, opacity: 1 },
-          {
-            y: -54,
-            opacity: 0.35,
-            ease: "none",
-            scrollTrigger: {
-              trigger: hero,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.8,
-              invalidateOnRefresh: true
-            }
-          }
-        );
-      }
-
-      /* As each new learning row arrives, gently compress the rows above it. */
-      const stackRows = [...document.querySelectorAll(".lab-row")];
-      stackRows.forEach((row, index) => {
-        if (index === 0) return;
-        const previousRows = stackRows.slice(0, index);
-        gsap.to(previousRows, {
-          scale: 0.965 - Math.min(index, 3) * 0.006,
-          y: -4 * index,
-          ease: "none",
-          scrollTrigger: {
-            trigger: row,
-            start: "top 72%",
-            end: "top 34%",
-            scrub: 0.7,
-            invalidateOnRefresh: true
-          }
-        });
-      });
-
-      window.addEventListener("load", () => window.ScrollTrigger.refresh(), { once: true });
-    })
-    .catch(() => {
-      /* Static/CSS/IntersectionObserver fallback intentionally stays active. */
-    });
-})();
