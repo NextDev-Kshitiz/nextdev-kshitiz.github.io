@@ -20,3 +20,5 @@
   @media(max-width:480px){#ndai{right:13px;bottom:58px}#ndai-panel{right:-3px;bottom:70px;width:calc(100vw - 20px);max-width:calc(100vw - 20px);height:min(640px,calc(100dvh - 95px))}#ndai-launch{width:56px;height:56px}}
   @media(prefers-reduced-motion:reduce){#ndai-panel.open{animation:none}.ndai-typing i{animation:none}}
   
+/* Reveal the chat panel after the launcher is clicked. */
+#ndai-panel.open{display:flex}
