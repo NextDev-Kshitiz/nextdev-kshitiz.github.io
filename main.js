@@ -200,6 +200,7 @@ function ndQueueScrollMotion() {
 }
 window.addEventListener("scroll", ndQueueScrollMotion, { passive: true });
 window.addEventListener("resize", ndQueueScrollMotion, { passive: true });
+if (rail) rail.addEventListener("scroll", ndQueueScrollMotion, { passive: true });
 ndReducedMotion.addEventListener?.("change", ndQueueScrollMotion);
 ndRenderScrollMotion();
 
