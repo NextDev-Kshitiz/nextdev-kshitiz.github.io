@@ -1,0 +1,54 @@
+
+:root{--nd-ink:#101114;--nd-blue:#315cff;--nd-paper:#f5f5f3;--nd-line:rgba(16,17,20,.14);--nd-muted:#686b72}
+*{box-sizing:border-box}
+body{margin:0;background:#0b0c10;color:#f5f5f5;font-family:"DM Sans","Segoe UI",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;z-index:1000;min-height:76px;padding:12px clamp(20px,6vw,90px);display:flex;align-items:center;justify-content:space-between;gap:24px;background:rgba(10,11,15,.92);border-bottom:1px solid #ffffff1c;backdrop-filter:blur(18px)}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:38px;height:38px;object-fit:contain}
+.brand-text,.brand-name{font:700 23px "Space Grotesk",sans-serif;letter-spacing:-1px;color:#fff}
+nav{display:flex;align-items:center;gap:clamp(12px,2vw,28px)}
+nav a{margin:0;padding:9px 0;color:#c4c7d0;font-size:11px;font-weight:700;transition:color .2s}
+nav a:hover{color:#8da5ff}
+.hero,.main{position:relative;isolation:isolate;overflow:hidden;text-align:left;padding:clamp(76px,10vw,130px) clamp(22px,8vw,120px);background:radial-gradient(circle at 80% 20%,#315cff35,transparent 35%),linear-gradient(135deg,#11131b,#090a0e)}
+.hero::after,.main::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(to bottom,black,transparent)}
+.hero h1,.main h1{max-width:1000px;margin:0;color:#fff;font:700 clamp(48px,8vw,94px)/.98 "Space Grotesk",sans-serif;letter-spacing:-.07em}
+.hero h1{color:#fff}
+.hero p,.main p{max-width:650px;margin:24px 0 0;color:#b7bbc7;font-size:15px;line-height:1.9}
+section{padding:clamp(55px,7vw,95px) clamp(22px,7vw,100px)}
+section h2{margin:0 0 36px;text-align:left;color:#fff;font:700 clamp(30px,4vw,48px)/1.05 "Space Grotesk",sans-serif;letter-spacing:-.05em}
+.courses{max-width:1400px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.course-card{overflow:hidden;border:1px solid #ffffff20;border-radius:14px;background:#141720;transition:transform .25s,border-color .25s,box-shadow .25s}
+.course-card:hover{transform:translateY(-5px);border-color:#6684ff;box-shadow:0 18px 50px #0005}
+.course-card img{width:100%;height:190px;object-fit:cover;filter:saturate(.8)}
+.course-content{padding:22px}
+.course-content h3{margin:0 0 10px;color:#fff;font:700 21px "Space Grotesk",sans-serif}
+.course-content p{margin:0;color:#aeb3c0;font-size:13px;line-height:1.8}
+.join-btn,.btn-secondary,.form-submit{border:1px solid #315cff;border-radius:6px;background:#315cff;color:#fff;padding:14px 20px;font-weight:700;transition:background .2s,transform .2s}
+.join-btn:hover,.btn-secondary:hover,.form-submit:hover{background:#2347d5;transform:translateY(-2px)}
+.join-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+#status{margin:18px 0;color:#aeb7d0;font-size:13px}
+#meet{min-height:500px;height: min(70vh,720px);margin:30px auto 0;overflow:hidden;border:1px solid #ffffff20;border-radius:12px;background:#11131a}
+.footer,.site-footer,footer{margin:0;padding:35px clamp(22px,7vw,100px);background:#07080b;border-top:1px solid #ffffff1c;color:#aeb3c0}
+.footer-container{max-width:1300px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:35px;padding:25px 0}
+.footer-box h3{margin:0 0 14px;color:#fff;font:700 18px "Space Grotesk",sans-serif}
+.footer-box p,.footer-box a{color:#9da3b2;font-size:12px;line-height:1.8}
+.footer-box a{display:block;margin:7px 0}
+.footer-box a:hover{color:#fff}
+.footer-bottom{text-align:center;padding:18px 0 0;border-top:1px solid #ffffff1a;color:#747b8c;font-size:10px}
+.container{max-width:1300px;margin:auto}
+.notice{border:1px solid #315cff55;border-radius:10px;background:#315cff14;color:#c8d3ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{border:1px solid #ffffff20;border-radius:12px;background:#141720}
+.card h3{color:#9ca8cc}
+.subtitle{color:#9da3b2}
+.activity{border:1px solid #ffffff18;border-radius:12px;background:#141720}
+@media(max-width:700px){
+ header{align-items:flex-start;flex-direction:column;padding:14px 20px;gap:10px}
+ nav{width:100%;overflow-x:auto;gap:18px;padding-bottom:3px}
+ nav a{white-space:nowrap}
+ .hero,.main{padding:75px 22px}
+ section{padding:58px 22px}
+ #meet{height:62vh;min-height:380px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
