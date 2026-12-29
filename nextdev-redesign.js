@@ -20,11 +20,11 @@
     const updateBoot = () => {
       const imagePart = images.length ? loadedImages / images.length : 1;
       const value = Math.min(99, Math.round(imagePart * 55 + (windowLoaded ? 30 : 0) + (fontsReady ? 15 : 0)));
-      if (progressFill) progressFill.style.width = value + "%";
+      root.style.setProperty("--nd-boot-progress", value + "%");
       if (progressText) progressText.textContent = String(value).padStart(2, "0") + "%";
       if (statusText) statusText.textContent = !windowLoaded ? "LOADING ASSETS" : !fontsReady ? "CALIBRATING TYPE" : "SYSTEM CHECK";
       if (windowLoaded && fontsReady && loadedImages >= images.length) {
-        if (progressFill) progressFill.style.width = "100%";
+        root.style.setProperty("--nd-boot-progress", "100%");
         if (progressText) progressText.textContent = "100%";
         if (statusText) statusText.textContent = "SYSTEM READY";
         requestAnimationFrame(() => requestAnimationFrame(() => preloader.classList.add("is-done")));
@@ -48,9 +48,7 @@
     const engine = document.createElement("div");
     engine.className = "nd-hero-engine";
     engine.setAttribute("aria-hidden", "true");
-    const blades = Array.from({ length: 9 }, (_, index) =>
-      '<i class="nd-engine-blade" style="transform:rotate(' + (index * 40) + 'deg)"></i>'
-    ).join("");
+    const blades = Array.from({ length: 9 }, () => '<i class="nd-engine-blade"></i>').join("");
     engine.innerHTML = '<div class="nd-engine-shell"></div><div class="nd-engine-rotor">' + blades +
       '<div class="nd-engine-hub"></div></div><div class="nd-engine-cross"></div>' +
       '<div class="nd-engine-label">AERO / CORE 001<b>FLOW STATE — NOMINAL</b></div>';
@@ -110,7 +108,8 @@
       }
       if (raf) return;
       raf = requestAnimationFrame(() => {
-        cursor.style.transform = "translate3d(" + (x - 17) + "px," + (y - 17) + "px,0)";
+        root.style.setProperty("--nd-cursor-x", (x - 17) + "px");
+        root.style.setProperty("--nd-cursor-y", (y - 17) + "px");
         cursor.classList.add("is-visible");
         raf = 0;
       });
