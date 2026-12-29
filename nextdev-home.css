@@ -429,3 +429,220 @@ nav a::after{height:1px;background:var(--blue)}
   .project-slide:hover,.button-light:hover,.button-outline:hover{transform:none}
   #ndai-launch:hover{transform:none}
 }
+
+
+/* QUIET AFTERGLOW — a softer, more personal art direction */
+:root{
+  --paper:#eeece6;
+  --black:#17191d;
+  --ink:#17191d;
+  --blue:#7185b4;
+  --line:#d1cec5;
+  --surface:#f5f3ed;
+  --surface-2:#e5e2da;
+  --editorial:"Instrument Serif",Georgia,serif;
+  --mono:"DM Mono",monospace;
+  --nd-ease:cubic-bezier(.2,.75,.2,1);
+}
+html,body{background:var(--paper);color:var(--ink)}
+::selection{background:#7185b4;color:#fff}
+.site-header{background:rgba(238,236,230,.94);border-color:#d1cec5}
+.brand small{color:#89867e}
+nav a{color:#77756f}
+nav a:hover,nav a[aria-current="location"]{color:var(--ink)}
+nav a::after{background:var(--blue)}
+.scroll-meter{background:#17191d12}
+.scroll-meter span{background:var(--blue)}
+
+/* A quiet opening: less product launch, more personal art book. */
+.hero{
+  min-height:max(740px,calc(100svh - 78px));
+  background:#17191d;color:#eeece6;
+  padding-top:34px;
+}
+.hero::before{
+  background:linear-gradient(90deg,transparent 49.95%,#ffffff0b 50%,transparent 50.05%);
+  mask-image:linear-gradient(to bottom,#000 0%,transparent 78%);
+}
+.hero-topline,.hero-bottom{color:#85858a}
+.hero-topline span:last-child,.hero-topline i{color:#9ba9c8}
+.eyebrow{color:#a4a3a0}
+.eyebrow i{background:#9ba9c8}
+.hero-headline{
+  max-width:990px;
+  font-size:clamp(76px,11.4vw,158px);
+  line-height:.82;
+  letter-spacing:-.105em;
+}
+.hero-headline em{
+  color:#aab6d0!important;
+  font-family:var(--editorial);
+  font-size:1.08em;
+  font-weight:400;
+  letter-spacing:-.065em;
+}
+.hero-frame{
+  right:clamp(34px,10vw,150px);
+  width:clamp(205px,22vw,320px);
+  height:clamp(300px,37vw,470px);
+  border:1px solid #ffffff35;
+  box-shadow:12px 12px 0 #7185b433;
+  background:#2b2c30;
+}
+.hero-frame img{
+  filter:grayscale(100%) contrast(.92) brightness(.83);
+  object-position:center 24%;
+}
+.hero-stamp{
+  background:#7185b4;color:#fff;
+  box-shadow:5px 5px 0 #eeece61a;
+}
+.world-hud{color:#999a9d}
+.world-hud span:not(:last-child)::after{color:#aab6d0}
+.hero-lower>p{color:#c0bfbb;line-height:2.05}
+.hero-primary{background:#eeece6;border-color:#eeece6;color:#17191d}
+.hero-primary span{color:#7185b4}
+.hero-primary:hover{background:#aab6d0;border-color:#aab6d0;color:#17191d}
+.scroll-cue{color:#aaa9a5}
+.scroll-cue b{border-color:#ffffff38;color:#aab6d0}
+.hero-side-note{color:#777a83}
+.hero-bottom span:first-child{color:#aab6d0}
+
+/* The blue becomes a faded ink, used like a pencil mark. */
+.marquee{background:#dcd9d1;color:#55565b;border-top:1px solid #cbc8c0;border-bottom:1px solid #cbc8c0}
+.marquee-track{font:8px var(--mono);letter-spacing:.18em}
+.marquee-track i{color:#7185b4}
+
+/* Open space, paper texture and quieter section titles. */
+.scene{padding-top:clamp(90px,10vw,148px);padding-bottom:clamp(90px,10vw,148px)}
+.scene-label{color:#77766f}
+.scene-label span:last-child{color:#a09d94}
+.intro{background:#f5f3ed}
+.discover-cards{background:#eeece6;border-color:#d1cec5}
+.discover-card{background:transparent}
+.discover-card:hover,.discover-card:focus-visible{background:#e7e4dc}
+.discover-number{color:#c4c0b7}
+.discover-arrow{color:#7185b4}
+.intro h2,.projects-heading h2,.founder-copy h2,.lab-heading h2{letter-spacing:-.095em}
+.intro h2 span,.founder-copy h2 em,.lab-heading h2 em{color:#7185b4}
+.asterisk{color:#7185b4;font-size:42px}
+.intro-aside p,.founder-description{color:#77736c}
+.under-link{border-color:#c4c0b7}
+.intro-bottom{border-top:1px solid var(--line);color:#89867e}
+
+/* Portrait as a printed photograph, not a profile card. */
+.founder{background:#e6e3db}
+.founder-image-wrap{
+  background:#f4f1e9;border-color:#d1cec5;
+  box-shadow:14px 16px 0 #7185b41c;
+  transform:rotate(-1.8deg);
+}
+.founder-image-wrap img{filter:grayscale(78%) contrast(.96);transition:filter .5s ease}
+.founder-image-wrap:hover img{filter:grayscale(25%) contrast(.98)}
+.image-stamp{background:#7185b4}
+.founder-sign{color:#26272a}
+.founder-sign span{color:#858178}
+
+/* Project gallery: tactile frames and subdued, consistent artwork. */
+.projects{background:#191b20;color:#eeece6}
+.projects .scene-label{color:#aaa8a1}
+.projects-heading h2 em{color:#aab6d0}
+.projects-heading p{color:#aaa8a1}
+.project-slide{background:#202228;border-color:#ffffff1c}
+.project-slide:hover{border-color:#8796b7;background:#24262d}
+.slide-top,.slide-bottom{color:#b8b5ad}
+.slide-top{border-color:#ffffff20}
+.slide-bottom{border-color:#ffffff20}
+.slide-bottom p{color:#aaa8a1}
+.slide-status{color:#bdbab2;border-color:#ffffff35}
+.slide-status.planned{color:#c8bda5;border-color:#8c8068}
+.slide-open{color:#d5d9e4;border-color:#ffffff45}
+.slide-notch .slide-art{background:#c9cbd0}
+.slide-media .slide-art{background:#d7d2c9}
+.slide-ultron .slide-art{background:#c7c9c7}
+.slide-nexus .slide-art{background:#c9ccd4}
+.slide-rain .slide-art{background:#cbd1d0}
+.slide-gamebar .slide-art{background:#d5ccc7}
+.slide-pet .slide-art{background:#d2cfd6}
+.notch-ui{filter:saturate(.6)}
+.media-art b,.ultron-art b,.nexus-art b,.rain-art b,.gamebar-art b,.pet-art b{color:#22252b}
+.media-art small,.ultron-art small,.nexus-art small,.rain-art small,.gamebar-art small,.pet-art small{color:#676a70}
+.rail-controls{color:#a6a39b}
+.rail-progress{background:#ffffff25}
+.rail-progress i{background:#aab6d0}
+.rail-controls button{border-color:#ffffff45}
+.rail-controls button:hover{background:#7185b4;border-color:#7185b4}
+
+/* The lab feels like a notebook left open on a desk. */
+.lab{background:#f5f3ed}
+.lab-row{border-color:#d1cec5}
+.lab-row>span,.lab-row>i{color:#7185b4}
+.lab-row small{color:#858178}
+.lab-row:hover{color:#7185b4}
+.code-playground{background:#202228;border:1px solid #35373d}
+.playground-kicker i{background:#aab6d0}
+.playground-tab:hover,.playground-tab[aria-pressed="true"],.playground-action.primary{background:#7185b4;border-color:#7185b4}
+.playground-block.is-active{background:#7185b4;border-color:#7185b4}
+.playground-explain li.is-current{border-color:#aab6d0}
+.playground-explain li.is-current span{color:#aab6d0}
+
+/* A muted blue page break instead of a loud manifesto banner. */
+.manifesto{background:#d8dce5;color:#202228}
+.manifesto .scene-label{color:#666b77}
+.manifesto .scene-label span:first-child{color:#343943}
+.manifesto-bg{opacity:.09;background:repeating-radial-gradient(circle at 78% 48%,transparent 0 78px,#4f5e7d 79px 80px,transparent 81px 150px)}
+.manifesto-overline,.principle span{color:#6e7481}
+.manifesto h2 em{color:#65789f}
+.manifesto-copy{color:#555b67}
+.principles{border-color:#aeb4c0}
+.principle b{color:#303540}
+.principle p{color:#5c626d}
+
+/* Ending frame: leave the page with a little room to breathe. */
+.closing{background:#17191d;color:#eeece6}
+.closing .scene-label{color:#92939a}
+.closing .scene-label span:first-child{color:#aab6d0}
+.closing h2 em{color:#aab6d0}
+.closing-content>p:not(.eyebrow){color:#b7b5b0}
+.closing-mark{color:#ffffff09}
+.closing-mark span{color:#7185b4}
+.button-light{background:#eeece6;color:#17191d;box-shadow:5px 5px 0 #7185b4}
+.button-outline{border-color:#ffffff45;color:#eeece6}
+.button-light:hover{background:#aab6d0}
+.button-outline:hover{border-color:#aab6d0;color:#aab6d0}
+.site-footer{background:#111317}
+.footer-logo span,.footer-links b{color:#aab6d0}
+.footer-main>div:first-child p{color:#aaa8a1}
+.footer-bottom{color:#85858a;border-color:#ffffff25}
+.footer-bottom a:hover{color:#aab6d0}
+
+/* Chat remains functional, but belongs to the same visual world. */
+#ndai{--blue:#7185b4}
+#ndai-launch{background:#7185b4;border:1px solid #d9deea;color:#fff;box-shadow:0 8px 24px #0003}
+#ndai-launch:hover{background:#596d9c}
+#ndai-panel{background:#191b20;border-color:#454750}
+#ndai-head{background:#22252b}
+.ndai-mark,#ndai-send{background:#7185b4!important}
+#ndai-input:focus{border-color:#aab6d0!important}
+#ndai-chips button{border-color:#555b69;color:#d4d9e4}
+
+/* Small screens keep the composition intentional, not cramped. */
+@media(max-width:900px){
+  .hero-frame{right:6%;width:29vw;height:39vw}
+}
+@media(max-width:680px){
+  .hero{min-height:790px;padding-bottom:72px}
+  .hero-headline{font-size:clamp(58px,12.2vw,84px);line-height:.88}
+  .hero-frame{top:310px;right:7%;width:38vw;height:51vw;max-height:330px}
+  .hero-stamp{top:clamp(505px,66vh,620px)}
+  .hero-lower{margin-top:220px}
+  .scene{padding-top:78px;padding-bottom:78px}
+  .discover-card{background:transparent}
+  .founder-image-wrap{box-shadow:9px 10px 0 #7185b41c}
+  .slide-art{filter:saturate(.78)}
+  .code-playground{margin-top:58px}
+}
+@media(prefers-reduced-motion:reduce){
+  .founder-image-wrap img{transition:none}
+  .founder-image-wrap:hover img{filter:grayscale(78%) contrast(.96)}
+}
