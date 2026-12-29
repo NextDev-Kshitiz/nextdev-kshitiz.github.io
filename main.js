@@ -138,41 +138,70 @@ if (railNext && rail) {
 }
 
 // Gentle decorative parallax only; normal page scrolling remains untouched.
-// MODE-inspired scroll choreography: native scroll timelines where supported,
-// lightweight IntersectionObserver fallback elsewhere.
-const scrollMotionSelector = [
+// NEXTDEV cinematic motion engine — deterministic scroll-linked transforms.
+// Each visual layer has its own direction, distance and rotation; no animation library.
+const ndMotionSelector = [
   ".hero-topline", ".hero-content .eyebrow", ".hero h1", ".world-hud",
-  ".hero-lower > *", ".hero-bottom", ".marquee-track",
-  ".scene-label", ".intro-layout > *", ".intro-bottom",
-  ".founder-image-wrap", ".founder-copy > *",
-  ".projects-heading > *", ".project-slide", ".rail-controls",
-  ".lab-heading > *", ".lab-row > *", ".manifesto-overline",
-  ".manifesto h2", ".manifesto-copy", ".principle",
-  ".closing-mark", ".closing-content > *", ".footer-main > *", ".footer-bottom > *"
+  ".hero-lower > p", ".scroll-cue", ".hero-side-note", ".hero-bottom",
+  ".hero-orb", ".marquee-track",
+  ".scene-label > span:first-child", ".scene-label > span:last-child",
+  ".intro h2", ".intro-aside", ".intro-aside .asterisk", ".intro-bottom",
+  ".founder-image-wrap", ".founder-image-wrap img", ".image-stamp",
+  ".founder-copy .eyebrow", ".founder-copy h2", ".founder-description",
+  ".founder-copy .under-link", ".founder-sign",
+  ".projects-heading h2", ".projects-heading p",
+  ".project-slide .slide-top", ".project-slide .slide-art",
+  ".project-slide .slide-art > div", ".project-slide .slide-bottom",
+  ".rail-controls", ".lab-heading h2",
+  ".lab-row > span", ".lab-row > div", ".lab-row > i",
+  ".manifesto-overline", ".manifesto h2", ".manifesto-copy",
+  ".principle:nth-child(1)", ".principle:nth-child(2)", ".principle:nth-child(3)",
+  ".closing-mark", ".closing-content .eyebrow", ".closing-content h2",
+  ".closing-content > p:not(.eyebrow)", ".closing-actions",
+  ".footer-main > div", ".footer-bottom > *"
 ].join(",");
-const scrollMotionItems = [...document.querySelectorAll(scrollMotionSelector)];
-const scrollMotionParents = new Map();
-scrollMotionItems.forEach(item => {
-  item.classList.add("nd-scroll-item");
-  const parent = item.parentElement;
-  const index = scrollMotionParents.get(parent) || 0;
-  item.style.setProperty("--nd-motion-delay", (index % 5) * 100 + "ms");
-  scrollMotionParents.set(parent, index + 1);
-});
-const supportsViewMotion = window.CSS && CSS.supports && CSS.supports("animation-timeline: view()");
-if (!supportsViewMotion && "IntersectionObserver" in window) {
-  const scrollMotionObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("nd-scroll-visible");
-        observer.unobserve(entry.target);
-      }
+const ndMotionItems = [...document.querySelectorAll(ndMotionSelector)];
+const ndReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let ndMotionQueued = false;
+function ndRenderScrollMotion() {
+  if (ndReducedMotion.matches) {
+    ndMotionItems.forEach(el => {
+      el.style.removeProperty("translate");
+      el.style.removeProperty("rotate");
+      el.style.removeProperty("scale");
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
-  scrollMotionItems.forEach(item => scrollMotionObserver.observe(item));
-} else if (!supportsViewMotion) {
-  scrollMotionItems.forEach(item => item.classList.add("nd-scroll-visible"));
+    ndMotionQueued = false;
+    return;
+  }
+  const vh = Math.max(window.innerHeight, 1);
+  ndMotionItems.forEach((el, index) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.bottom < -vh * .2 || rect.top > vh * 1.2) return;
+    const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+    const direction = index % 2 === 0 ? 1 : -1;
+    const group = el.matches(".hero-orb,.manifesto h2,.closing-mark,.project-slide .slide-art > div") ? 1.35 : 1;
+    const distanceX = (10 + (index % 4) * 7) * group * direction;
+    const distanceY = (18 + (index % 5) * 8) * group;
+    const x = (0.5 - progress) * distanceX * 2;
+    const y = (0.5 - progress) * distanceY * 2;
+    const rotation = (0.5 - progress) * ((index % 3) - 1) * 5 * group * 2;
+    const scale = 1 + (1 - Math.abs(progress - .5) * 2) * ((index % 4) * .006 + .008);
+    el.style.translate = x.toFixed(1) + "px " + y.toFixed(1) + "px";
+    el.style.rotate = rotation.toFixed(2) + "deg";
+    el.style.scale = scale.toFixed(3);
+    el.classList.add("nd-motion-ready");
+  });
+  ndMotionQueued = false;
 }
+function ndQueueScrollMotion() {
+  if (ndMotionQueued) return;
+  ndMotionQueued = true;
+  requestAnimationFrame(ndRenderScrollMotion);
+}
+window.addEventListener("scroll", ndQueueScrollMotion, { passive: true });
+window.addEventListener("resize", ndQueueScrollMotion, { passive: true });
+ndReducedMotion.addEventListener?.("change", ndQueueScrollMotion);
+ndRenderScrollMotion();
 
 const parallaxItems = [...document.querySelectorAll("[data-parallax]")];
 let parallaxQueued = false;
