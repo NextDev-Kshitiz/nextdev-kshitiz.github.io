@@ -98,10 +98,6 @@
     heading.replaceChildren(fragment);
   };
   $$("h1,h2").forEach(makeLineMask);
-  if (heroHeadline && !reduce) {
-    // Hero's existing headline masks retain their exact structure and text.
-    heroHeadline.classList.remove("nd-headline-visible");
-  }
 
   /* One observer owns all heading entrances and the six-part section index. */
   const sectionIds = ["discover", "founder", "projects", "lab", "approach", "connect"];
@@ -145,7 +141,7 @@
     backgroundMark.textContent = "N / D";
     hero.insertBefore(backgroundMark, hero.firstChild);
   }
-  const founderImage = $(".founder-image-wrap img");
+  const founderImages = $(".founder-image-wrap img,.hero-frame img");
   const parallaxNodes = $$("[data-parallax]");
   const updateParallax = () => {
     if (reduce) return;
@@ -154,12 +150,12 @@
       const p = Math.max(-1, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height) - .5));
       backgroundMark.style.transform = "translate3d(0," + (-p * 24).toFixed(2) + "px,0)";
     }
-    if (founderImage) {
+    founderImages.forEach(founderImage => {
       const frame = founderImage.parentElement.getBoundingClientRect();
       const p = Math.max(0, Math.min(1, (window.innerHeight - frame.top) / (window.innerHeight + frame.height)));
       const scale = 1.06 - p * .06;
       founderImage.style.transform = "scale(" + scale.toFixed(4) + ")";
-    }
+    });
     parallaxNodes.forEach(node => {
       const rect = node.getBoundingClientRect();
       const p = Math.max(-1, Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight + rect.height) - .5));
@@ -184,7 +180,7 @@
     const sync = () => {
       const max = Math.max(1, rail.scrollWidth - rail.clientWidth);
       const p = Math.max(0, Math.min(1, rail.scrollLeft / max));
-      if (progress) progress.style.width = (p * 100).toFixed(2) + "%";
+      if (progress) progress.style.transform = "scaleX(" + p.toFixed(4) + ")";
       const center = rail.scrollLeft + rail.clientWidth * .5;
       let nearest = 0, distance = Infinity;
       cards.forEach((card, i) => {
@@ -247,17 +243,18 @@
   /* Keep the widget deterministic; add a smoothly gliding index marker. */
   const playground = $("#codePlayground");
   if (playground) {
-    const index = $(".playground-index", playground);
-    const blocks = $$(".playground-block", playground);
-    if (index && blocks.length) {
+    const blockBox = $("#playBlocks", playground);
+    const blocks = $(".playground-block", playground);
+    if (blockBox && blocks.length) {
       const marker = document.createElement("span");
       marker.className = "nd-play-pointer";
       marker.setAttribute("aria-hidden", "true");
-      index.appendChild(marker);
+      blockBox.appendChild(marker);
       const updatePointer = () => {
         const active = blocks.findIndex(block => block.classList.contains("is-active"));
         const target = active < 0 ? 0 : active;
-        marker.style.setProperty("--nd-pointer-x", (target * 28) + "px");
+        const block = blocks[target];
+        marker.style.setProperty("--nd-pointer-x", (block.offsetLeft + block.offsetWidth / 2 - 11) + "px");
       };
       const observer = new MutationObserver(updatePointer);
       blocks.forEach(block => observer.observe(block, { attributes: true, attributeFilter: ["class"] }));
@@ -278,12 +275,15 @@
     ["SPIDEY GAME BAR", "SPIDEY GAME BAR / A QUICK CONTROL SURFACE"],
     ["SPIDEY PET", "SPIDEY PET / A COMPANION"]
   ];
-  const projectMeta = $$(".slide-art small");
-  projectMeta.forEach(node => {
-    const text = node.textContent.trim();
-    const match = eyebrowFixes.find(([name]) => text.startsWith(name));
-    if (match && !text.includes(" / ")) node.textContent = match[1];
-  });
+  const projectMeta = [
+    [".slide-media .media-art small", eyebrowFixes[0][1]],
+    [".slide-ultron .ultron-art small", eyebrowFixes[1][1]],
+    [".slide-nexus .nexus-art small", eyebrowFixes[2][1]],
+    [".slide-rain .rain-art small", eyebrowFixes[3][1]],
+    [".slide-gamebar .gamebar-art small", eyebrowFixes[4][1]],
+    [".slide-pet .pet-art small", eyebrowFixes[5][1]]
+  ];
+  projectMeta.forEach(([selector, label]) => { const node = $(selector); if (node) node.textContent = label; });
 
   if (reduce) {
     $$(".nd-title-mask").forEach(mask => mask.classList.add("is-visible"));
