@@ -136,3 +136,25 @@ a:not(.discover-card),button{ -webkit-tap-highlight-color:transparent}
 .founder-image-wrap:hover .nd-portrait-clip{transform:scale(1.03)}
 .hero-frame:hover{transform:scale(1.03)}
 .project-slide:hover{transform:translate3d(0,-4px,0) skewY(var(--nd-velocity-skew,0deg))!important}
+
+
+/* SINGLE PAGE SCROLLBAR — keep the viewport scrollbar; hide nested track chrome. */
+html{
+  overflow-x:clip;
+  scrollbar-gutter:stable;
+}
+body{
+  overflow-x:clip;
+}
+body *{
+  scrollbar-width:none;
+}
+body *::-webkit-scrollbar{
+  width:0!important;
+  height:0!important;
+  display:none!important;
+}
+.project-rail{
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+}
