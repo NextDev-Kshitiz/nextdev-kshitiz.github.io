@@ -574,18 +574,18 @@ nav a[aria-current="location"]::after {
 /* ===== NEXTDEV CINEMATIC CHOREOGRAPHY V2 ===== */
 /* Independent scroll-linked motion for individual layers — no palette or layout changes. */
 @keyframes ndSceneHeading {
-  0% { translate: -7vw 5vh; scale: .94; }
-  45%, 70% { translate: 0 0; scale: 1; }
-  100% { translate: 3vw -3vh; scale: .98; }
+  0% { opacity: .25; translate: -7vw 5vh; scale: .94; }
+  45%, 70% { opacity: 1; translate: 0 0; scale: 1; }
+  100% { opacity: .8; translate: 3vw -3vh; scale: .98; }
 }
 @keyframes ndSceneAside {
-  0% { translate: 5vw 8vh; rotate: 5deg; }
-  50%, 75% { translate: 0 0; rotate: 0deg; }
-  100% { translate: -3vw -4vh; rotate: -3deg; }
+  0% { opacity: .25; translate: 5vw 8vh; rotate: 5deg; }
+  50%, 75% { opacity: 1; translate: 0 0; rotate: 0deg; }
+  100% { opacity: .8; translate: -3vw -4vh; rotate: -3deg; }
 }
 @keyframes ndOrbitSpin {
-  from { rotate: -35deg; scale: .72; }
-  to { rotate: 55deg; scale: 1.12; }
+  from { opacity: .35; rotate: -35deg; scale: .72; }
+  to { opacity: 1; rotate: 55deg; scale: 1.12; }
 }
 @keyframes ndStampFloat {
   0% { translate: 24px 42px; rotate: 12deg; }
@@ -593,24 +593,24 @@ nav a[aria-current="location"]::after {
   100% { translate: -16px -24px; rotate: -4deg; }
 }
 @keyframes ndProjectLeft {
-  0% { translate: -7vw 0; rotate: -2deg; scale: .92; }
-  55%, 75% { translate: 0 0; rotate: 0deg; scale: 1; }
-  100% { translate: 4vw -2vh; rotate: 1deg; scale: .96; }
+  0% { opacity: .3; translate: -7vw 0; rotate: -2deg; scale: .92; }
+  55%, 75% { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+  100% { opacity: .85; translate: 4vw -2vh; rotate: 1deg; scale: .96; }
 }
 @keyframes ndProjectRight {
-  0% { translate: 7vw 0; rotate: 2deg; scale: .92; }
-  55%, 75% { translate: 0 0; rotate: 0deg; scale: 1; }
-  100% { translate: -4vw -2vh; rotate: -1deg; scale: .96; }
+  0% { opacity: .3; translate: 7vw 0; rotate: 2deg; scale: .92; }
+  55%, 75% { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+  100% { opacity: .85; translate: -4vw -2vh; rotate: -1deg; scale: .96; }
 }
 @keyframes ndLayerDepth {
-  0% { translate: 0 28px; scale: .88; }
-  55%, 80% { translate: 0 0; scale: 1; }
-  100% { translate: 0 -22px; scale: 1.04; }
+  0% { opacity: .3; translate: 0 28px; scale: .88; }
+  55%, 80% { opacity: 1; translate: 0 0; scale: 1; }
+  100% { opacity: .85; translate: 0 -22px; scale: 1.04; }
 }
 @keyframes ndClosingMark {
-  0% { translate: 0 12vh; rotate: -12deg; scale: .7; }
-  60%, 80% { translate: 0 0; rotate: 0deg; scale: 1; }
-  100% { translate: 0 -8vh; rotate: 9deg; scale: 1.08; }
+  0% { opacity: .25; translate: 0 12vh; rotate: -12deg; scale: .7; }
+  60%, 80% { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+  100% { opacity: .85; translate: 0 -8vh; rotate: 9deg; scale: 1.08; }
 }
 
 /* The choreography is intentionally attached to different child layers. */
