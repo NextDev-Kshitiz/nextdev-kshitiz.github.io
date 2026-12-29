@@ -1,180 +1,295 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b12">
-  <meta name="description" content="Free, beginner-friendly learning paths from NextDev. Understand technology from the ground up, one idea at a time.">
-  <title>Learn — NextDev</title>
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="subpages.css">
-  <link rel="stylesheet" href="courses.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeece6">
+<meta name="description" content="Beginner-friendly technology lessons and field notes from NextDev. Learn the foundations, then build.">
+<title>Learn — NextDev Field Notes</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eeece6;--surface:#f7f5ef;--ink:#17191d;--muted:#77736c;--line:#d1cec5;--blue:#315cff;--mono:"DM Mono",monospace;--display:"Space Grotesk",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}button,a{-webkit-tap-highlight-color:transparent}
+.topbar{height:76px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,90px);background:#eeece6ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font:700 21px var(--display);letter-spacing:-1px}.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:700 12px var(--mono)}
+.brand small{display:block;color:var(--muted);font:8px var(--mono);letter-spacing:.12em}
+nav{display:flex;gap:25px;align-items:center}nav a{font:10px var(--mono);letter-spacing:.08em;color:#68655f}nav a:hover,nav a[aria-current=page]{color:var(--blue)}
+main{max-width:1440px;margin:auto;padding:0 clamp(20px,6vw,90px)}
+.hero{padding:clamp(75px,11vw,145px) 0 75px;border-bottom:1px solid var(--line)}
+.kicker,.eyebrow,.index,.tag,.meta{font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.kicker:before{content:"";display:inline-block;width:7px;height:7px;margin-right:10px;background:var(--blue)}
+.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:end}
+h1{max-width:900px;margin:24px 0 0;font:700 clamp(58px,10vw,136px)/.88 var(--display);letter-spacing:-.095em}
+h1 em{font:italic 400 1.02em "Instrument Serif",serif;color:var(--blue);letter-spacing:-.06em}
+.hero-note{max-width:390px;margin:0 0 10px;color:#68655f;font-size:14px;line-height:1.9}
+.hero-meta{display:flex;gap:28px;flex-wrap:wrap;margin-top:50px;padding-top:18px;border-top:1px solid var(--line)}
+.hero-meta span{font:9px var(--mono);letter-spacing:.1em;color:var(--muted)}
+.section{padding:76px 0;border-bottom:1px solid var(--line)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:30px}
+.section-head h2{margin:8px 0 0;font:600 clamp(32px,5vw,58px)/.98 var(--display);letter-spacing:-.07em}
+.section-head h2 em{font:italic 400 1.05em "Instrument Serif",serif;color:var(--blue)}
+.section-head p{max-width:360px;color:var(--muted);font-size:12px}
+.track-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.track{background:var(--surface);border:1px solid var(--line);padding:clamp(20px,3vw,34px);min-width:0}
+.track-top{display:flex;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.track h3{margin:18px 0 7px;font:600 26px var(--display);letter-spacing:-.05em}
+.track>p{max-width:520px;color:#68655f;font-size:13px}
+.lesson{margin-top:20px;border-top:1px solid var(--line)}
+.lesson summary{padding:14px 0;cursor:pointer;display:flex;justify-content:space-between;gap:16px;list-style:none;font-size:13px;font-weight:700}
+.lesson summary::-webkit-details-marker{display:none}.lesson summary:after{content:"+";font:18px var(--mono);color:var(--blue)}.lesson[open] summary:after{content:"−"}
+.lesson-body{padding:0 0 18px;color:#5f5c56;font-size:12px}
+.lesson-body h4{margin:14px 0 6px;color:var(--ink);font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.lesson-body ul{padding-left:18px}.lesson-body li{margin:5px 0}
+pre{overflow:auto;padding:14px;background:#17191d;color:#e9e7df;font:11px/1.8 var(--mono);white-space:pre-wrap}
+.note{margin-top:12px;padding:13px 15px;border-left:2px solid var(--blue);background:#315cff0b;color:#55524d}
+.practice{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.practice article{padding:22px;background:#e5e2da;border:1px solid var(--line)}
+.practice b{display:block;margin:10px 0 5px;font:600 16px var(--display)}
+.practice p{margin:0;color:var(--muted);font-size:12px}
+.method{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line)}
+.method div{padding:22px;border-right:1px solid var(--line)}.method div:last-child{border:0}
+.method b{display:block;margin:12px 0 4px;font:600 15px var(--display)}.method p{margin:0;color:var(--muted);font-size:11px}
+.footer{display:flex;justify-content:space-between;gap:20px;padding:28px 0 42px;color:var(--muted);font:9px var(--mono);letter-spacing:.08em}
+.footer a{color:var(--ink)}.footer a:hover{color:var(--blue)}
+@media(max-width:760px){.topbar{height:auto;min-height:70px;align-items:flex-start;padding-top:14px;padding-bottom:14px;gap:14px;flex-direction:column}nav{width:100%;gap:18px;overflow-x:auto;padding-bottom:2px}nav a{white-space:nowrap}.hero-grid{grid-template-columns:1fr}.hero-note{max-width:560px}.track-grid{grid-template-columns:1fr}.practice{grid-template-columns:1fr}.method{grid-template-columns:repeat(2,1fr)}.method div:nth-child(2){border-right:0}.method div:nth-child(-n+2){border-bottom:1px solid var(--line)}.section-head{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){h1{font-size:54px}.method{grid-template-columns:1fr}.method div{border-right:0;border-bottom:1px solid var(--line)}.method div:last-child{border:0}.footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
 </head>
-<body class="learn-page">
-  <a class="learn-skip" href="#main">Skip to learning paths</a>
-  <div class="learn-progress" aria-hidden="true"><span id="learnProgress"></span></div>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">N/D</span><span>NextDev<small>INDEPENDENT TECH SPACE</small></span></a>
+  <nav aria-label="Main navigation"><a href="index.html">HOME</a><a href="courses.html" aria-current="page">FIELD NOTES</a><a href="liveclasses.html">LIVE CLASSES</a><a href="Portfolio.html">FOUNDER</a></nav>
+</header>
+<main>
+  <section class="hero" id="top">
+    <div class="kicker">NEXTDEV / LEARNING ARCHIVE / 001</div>
+    <div class="hero-grid">
+      <h1>Understand first.<br><em>Build next.</em></h1>
+      <p class="hero-note">Technology is easier when you understand what is happening underneath. These short field notes start with the basics, explain the idea in plain language, and finish with something small to try.</p>
+    </div>
+    <div class="hero-meta"><span>05 LEARNING TRACKS</span><span>BEGINNER FRIENDLY</span><span>READ / TRY / REPEAT</span><span>NO PAYWALL</span></div>
+  </section>
 
-  <header class="learn-header">
-    <a class="learn-brand" href="index.html" aria-label="NextDev home">
-      <img src="logo.png" alt="">
-      <span>NextDev<small>INDEPENDENT TECH SPACE</small></span>
-    </a>
-    <button class="learn-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="learnNav">☰</button>
-    <nav class="learn-nav" id="learnNav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="#paths" aria-current="page">Learn</a>
-      <a href="liveclasses.html">Live Classes</a>
-      <a href="nexus.html">NEXUS</a>
-      <a class="learn-nav-cta" href="#start">Start here <span>↗</span></a>
-    </nav>
-  </header>
+  <section class="section" id="tracks">
+    <div class="section-head"><div><div class="eyebrow">01 / THE FOUNDATIONS</div><h2>Pick a starting <em>point.</em></h2></div><p>Go in order if you are new. Open a lesson to read the notes, then complete its tiny practice task.</p></div>
+    <div class="track-grid">
+      <article class="track">
+        <div class="track-top"><span class="index">TRACK / 01</span><span class="tag">WEB DEVELOPMENT</span></div>
+        <h3>How websites work</h3>
+        <p>A website is a set of files your browser reads and turns into the page you see.</p>
+        <details class="lesson" open>
+          <summary>Lesson 01 — HTML gives the page structure</summary>
+          <div class="lesson-body">
+            <p>HTML means HyperText Markup Language. It describes what each part of a page is: a heading, paragraph, image, link or button.</p>
+            <h4>Notebook example</h4>
+            <pre><code>&lt;h1&gt;My first page&lt;/h1&gt;
+&lt;p&gt;I am learning how the web works.&lt;/p&gt;
+&lt;a href="https://example.com"&gt;Open a link&lt;/a&gt;</code></pre>
+            <div class="note"><b>Remember:</b> HTML is the structure, not the visual styling.</div>
+            <h4>Try it</h4><p>Create a page with one heading, two paragraphs and one link. Change the words and see what happens.</p>
+          </div>
+        </details>
+        <details class="lesson">
+          <summary>Lesson 02 — CSS controls appearance</summary>
+          <div class="lesson-body">
+            <p>CSS means Cascading Style Sheets. It controls colour, spacing, layout, borders and responsive behaviour.</p>
+            <pre><code>h1 {
+  color: royalblue;
+  font-size: 2rem;
+}</code></pre>
+            <div class="note"><b>Remember:</b> A selector chooses an element; declarations tell the browser what to change.</div>
+            <h4>Try it</h4><p>Change the heading colour, size and alignment. Then add padding to a card.</p>
+          </div>
+        </details>
+        <details class="lesson">
+          <summary>Lesson 03 — JavaScript adds behaviour</summary>
+          <div class="lesson-body">
+            <p>JavaScript lets a page react: buttons can respond to clicks, forms can validate input and content can update.</p>
+            <pre><code>const button = document.querySelector("button");
+button.addEventListener("click", () => {
+  alert("It works!");
+});</code></pre>
+            <div class="note"><b>Remember:</b> HTML = structure, CSS = presentation, JavaScript = behaviour.</div>
+            <h4>Try it</h4><p>Add a button and make its click change a paragraph on the page.</p>
+          </div>
+        </details>
+      </article>
 
-  <main id="main">
-    <section class="learn-hero">
-      <div class="learn-hero-grid" aria-hidden="true"></div>
-      <div class="learn-hero-orbit" aria-hidden="true"><span></span><i></i><b></b></div>
-      <div class="learn-hero-inner">
-        <div class="learn-kicker"><span class="status-dot"></span> NEXTDEV / OPEN LEARNING SPACE <span class="kicker-line"></span> ND—LEARN / 001</div>
-        <p class="learn-overline">NO SHORTCUTS. JUST UNDERSTANDING.</p>
-        <h1>Start with<br><em>why.</em></h1>
-        <div class="learn-hero-bottom">
-          <p>Technology makes more sense when you understand what is happening underneath. Explore the basics, ask better questions and build your knowledge one clear idea at a time.</p>
-          <a class="learn-circle-link" href="#paths" aria-label="Explore learning paths"><span>EXPLORE<br>THE PATHS</span><b>↓</b></a>
-        </div>
-        <div class="learn-hero-foot"><span>01 — LEARN</span><span>BEGINNER FRIENDLY / SELF PACED</span><span>ALWAYS CURIOUS ↗</span></div>
-      </div>
-    </section>
+      <article class="track">
+        <div class="track-top"><span class="index">TRACK / 02</span><span class="tag">PROGRAMMING LOGIC</span></div>
+        <h3>Think like a programmer</h3>
+        <p>Before writing code, break a problem into small steps that a computer can follow.</p>
+        <details class="lesson" open>
+          <summary>Lesson 01 — Variables store information</summary>
+          <div class="lesson-body">
+            <p>A variable is a named place to keep a value. Give it a useful name so the code is easier to understand.</p>
+            <pre><code>let score = 10;
+score = score + 5;
+console.log(score); // 15</code></pre>
+            <div class="note"><b>Remember:</b> <code>let</code> can be reassigned; <code>const</code> is for a binding you do not reassign.</div>
+            <h4>Try it</h4><p>Store two numbers, add them, and display the result.</p>
+          </div>
+        </details>
+        <details class="lesson">
+          <summary>Lesson 02 — Conditions make decisions</summary>
+          <div class="lesson-body">
+            <p>A condition checks whether something is true or false. The program chooses a path based on the result.</p>
+            <pre><code>const marks = 72;
+if (marks >= 33) {
+  console.log("Pass");
+} else {
+  console.log("Keep practising");
+}</code></pre>
+            <h4>Try it</h4><p>Change the marks value and test both paths.</p>
+          </div>
+        </details>
+        <details class="lesson">
+          <summary>Lesson 03 — Loops repeat work</summary>
+          <div class="lesson-body">
+            <p>A loop repeats instructions. It is useful when the same operation must happen for many values.</p>
+            <pre><code>for (let number = 1; number <= 5; number++) {
+  console.log(number);
+}</code></pre>
+            <h4>Try it</h4><p>Make the loop count from 5 down to 1.</p>
+          </div>
+        </details>
+      </article>
 
-    <section class="learn-intro" id="start">
-      <div class="learn-section-tag"><span>01 / THE IDEA</span><span>LEARNING, WITHOUT THE NOISE</span></div>
-      <div class="learn-intro-layout">
-        <h2>Not just what<br>to click. <em>Why it works.</em></h2>
-        <div class="learn-intro-copy">
-          <span class="learn-asterisk">✳</span>
-          <p>This is a space to learn the fundamentals before jumping into complicated tools. Lessons are designed to make ideas feel familiar—with everyday examples, simple explanations, notes and practice.</p>
-          <p class="learn-note">No paid tiers. No pressure. Start wherever your curiosity takes you.</p>
-        </div>
-      </div>
-      <div class="learn-principles">
-        <div><b>01</b><span>UNDERSTAND<br>THE IDEA</span></div>
-        <div><b>02</b><span>CONNECT IT<br>TO REAL LIFE</span></div>
-        <div><b>03</b><span>PRACTISE<br>WHAT YOU LEARN</span></div>
-      </div>
-    </section>
+      <article class="track">
+        <div class="track-top"><span class="index">TRACK / 03</span><span class="tag">AI LITERACY</span></div>
+        <h3>Understand AI tools</h3>
+        <p>Learn what AI can help with, where it can be wrong, and how to check its output.</p>
+        <details class="lesson" open>
+          <summary>Lesson 01 — AI is a tool, not an oracle</summary>
+          <div class="lesson-body">
+            <p>Many AI systems generate answers by learning patterns from training data. A confident answer is not automatically a correct answer.</p>
+            <ul><li>Use AI to brainstorm or explain a difficult idea.</li><li>Check facts with trusted sources or your textbook.</li><li>Never paste passwords or private information into a prompt.</li></ul>
+            <div class="note"><b>Remember:</b> You are responsible for checking the answer before using it.</div>
+            <h4>Try it</h4><p>Ask an AI tool to explain a science concept, then verify two important statements using your textbook.</p>
+          </div>
+        </details>
+        <details class="lesson">
+          <summary>Lesson 02 — Give clear instructions</summary>
+          <div class="lesson-body">
+            <p>A useful prompt explains the task, context, level and output format. Add constraints when they matter.</p>
+            <pre><code>Explain photosynthesis for a beginner.
+Use a simple analogy, then give 3 key points.
+Do not skip the scientific terms.</code></pre>
+            <h4>Try it</h4><p>Rewrite a vague request into a clear task with a target audience and format.</p>
+          </div>
+        </details>
+      </article>
 
-    <section class="learn-paths" id="paths">
-      <div class="learn-section-tag"><span>02 / CHOOSE A DIRECTION</span><span>FOUNDATIONS FIRST</span></div>
-      <div class="learn-path-heading">
-        <div><p class="learn-overline">YOUR FIRST STEP STARTS HERE</p><h2>Explore the<br><em>building blocks.</em></h2></div>
-        <p>Pick a subject. You don't need experience or special equipment to begin—just a little curiosity.</p>
-      </div>
+      <article class="track">
+        <div class="track-top"><span class="index">TRACK / 04</span><span class="tag">DIGITAL WORKFLOW</span></div>
+        <h3>Work with digital tools</h3>
+        <p>Organise information, communicate clearly and make everyday schoolwork easier to manage.</p>
+        <details class="lesson" open>
+          <summary>Lesson 01 — Documents, sheets and slides</summary>
+          <div class="lesson-body">
+            <ul><li><b>Documents:</b> write and format information in a clear order.</li><li><b>Spreadsheets:</b> arrange data in rows and columns, then use formulas.</li><li><b>Slides:</b> communicate one main idea per slide with readable text.</li></ul>
+            <div class="note"><b>Remember:</b> Choose the tool based on the job, not because it has the most features.</div>
+            <h4>Try it</h4><p>Make a five-row study tracker in a spreadsheet and calculate the total completed tasks.</p>
+          </div>
+        </details>
+        <details class="lesson">
+          <summary>Lesson 02 — Files and folders</summary>
+          <div class="lesson-body">
+            <p>Use meaningful file names, group related work into folders and keep a separate backup of important projects.</p>
+            <pre><code>NextDev/
+  notes/
+  projects/
+  images/
+  README.txt</code></pre>
+            <h4>Try it</h4><p>Create a folder for one subject and organise notes, images and practice files inside it.</p>
+          </div>
+        </details>
+      </article>
+      
+      <article class="track">
+        <div class="track-top"><span class="index">TRACK / 05</span><span class="tag">DATABASE MANAGEMENT</span></div>
+        <h3>Understand databases with LibreOffice Base</h3>
+        <p>Learn how information is stored, connected and retrieved. Then build a small working database instead of memorising terms.</p>
+        <details class="lesson" open>
+          <summary>Lesson 01 — What is a database?</summary>
+          <div class="lesson-body">
+            <p>A database is an organised collection of related information. A school might keep student details, class lists and examination results in a database so that information can be found and updated reliably.</p>
+            <h4>Three important words</h4>
+            <ul><li><b>Table:</b> stores information about one kind of thing, such as Students.</li><li><b>Field:</b> one property, such as StudentName or Class.</li><li><b>Record:</b> one complete row about one student.</li></ul>
+            <div class="note"><b>Remember:</b> A field is a column; a record is a row. A table is made from fields and records.</div>
+            <h4>Try it</h4><p>On paper, draw a Students table with StudentID, StudentName, Class and Section. Add three imaginary student records.</p>
+          </div>
+        </details>
+        <details class="lesson">
+          <summary>Lesson 02 — Data types and primary keys</summary>
+          <div class="lesson-body">
+            <p>A data type tells the database what kind of value a field should store. A student's name is text, an admission date is a date, and a fee amount is a number or currency value.</p>
+            <p>A primary key uniquely identifies each record in a table. Two students may share the same name, but their StudentID values should be different.</p>
+            <pre><code>Students
+StudentID | StudentName | Class
+101       | Aarav       | 10
+102       | Meera       | 10
+103       | Kabir       | 9</code></pre>
+            <div class="note"><b>Remember:</b> A primary key must be unique and should not be empty.</div>
+            <h4>Try it</h4><p>Explain why StudentName is a poor primary key and why StudentID is safer.</p>
+          </div>
+        </details>
+        <details class="lesson">
+          <summary>Lesson 03 — Foreign keys and relationships</summary>
+          <div class="lesson-body">
+            <p>When information is split into related tables, a foreign key connects a record in one table to a record in another. For example, a Results table can store StudentID to show which student earned each result.</p>
+            <p>A one-to-many relationship means one record in the first table can be connected to many records in the second table. One student can have many result records, while each result belongs to one student.</p>
+            <div class="note"><b>Remember:</b> The primary key identifies a record in its own table. A foreign key refers to a key in another table.</div>
+            <h4>Try it</h4><p>Draw Students and Results tables. Connect StudentID from Students to StudentID in Results. Write one example of a student with two exam results.</p>
+          </div>
+        </details>
+        <details class="lesson">
+          <summary>Lesson 04 — Queries, forms and reports</summary>
+          <div class="lesson-body">
+            <ul><li><b>Query:</b> asks the database for selected information, such as all students in Class 10.</li><li><b>Form:</b> gives a convenient screen for entering or viewing records.</li><li><b>Report:</b> arranges information for reading or printing, such as a result sheet.</li></ul>
+            <div class="note"><b>Remember:</b> Tables store data; queries find or calculate selected data; forms help people work with it; reports present it.</div>
+            <h4>Try it</h4><p>Write one question a query could answer, one task a form could make easier and one report a school might print.</p>
+          </div>
+        </details>
+        <details class="lesson">
+          <summary>Lesson 05 — Build a Sports Academy database</summary>
+          <div class="lesson-body">
+            <p>Combine the ideas in a small Sports Academy Management System. Start with Students and Results tables. Give each student a StudentID, and give every result its own ResultID. Store StudentID in Results so one student can have multiple results.</p>
+            <h4>Build sequence</h4>
+            <ol><li>Create Students with StudentID, StudentName, Class and Section.</li><li>Create Results with ResultID, StudentID, Subject and Marks.</li><li>Set the primary keys and create the relationship using StudentID.</li><li>Enter sample records, then make a query to find a student's results.</li><li>Create a simple form for entry and a report for viewing results.</li></ol>
+            <div class="note"><b>Remember:</b> Plan tables and relationships before entering lots of data. A clear structure prevents repeated and inconsistent information.</div>
+            <h4>Try it</h4><p>Sketch both tables and mark the primary key and foreign key. Explain why ResultID and StudentID are not the same thing.</p>
+          </div>
+        </details>
+      </article>
+    </div>
+  </section>
 
-      <div class="learn-tools">
-        <label class="learn-search"><span aria-hidden="true">⌕</span><input id="pathSearch" type="search" placeholder="Search a topic…" aria-label="Search learning paths"><kbd>/</kbd></label>
-        <div class="learn-filters" role="group" aria-label="Filter learning paths">
-          <button class="is-active" type="button" data-filter="all" aria-pressed="true">All paths <span>06</span></button>
-          <button type="button" data-filter="digital" aria-pressed="false">Digital basics</button>
-          <button type="button" data-filter="build" aria-pressed="false">Build & code</button>
-          <button type="button" data-filter="think" aria-pressed="false">Think & create</button>
-        </div>
-      </div>
+  <section class="section" id="practice">
+    <div class="section-head"><div><div class="eyebrow">02 / APPLY THE IDEA</div><h2>Small builds. <em>Real learning.</em></h2></div><p>Do not rush to advanced frameworks. Finish these small exercises first.</p></div>
+    <div class="practice">
+      <article><span class="index">BUILD / 01</span><b>Personal introduction</b><p>Create a one-page HTML profile with a heading, paragraph, image and link.</p></article>
+      <article><span class="index">BUILD / 02</span><b>Interactive button</b><p>Use JavaScript to change a message when someone presses a button.</p></article>
+      <article><span class="index">BUILD / 03</span><b>Study tracker</b><p>Make a simple table or spreadsheet to record subjects and completed tasks.</p></article>
+      <article><span class="index">BUILD / 04</span><b>Sports academy database</b><p>Create Students and Results tables, connect them with StudentID, then try a query and a report.</p></article>
+    </div>
+  </section>
 
-      <div class="learn-card-grid" id="pathGrid">
-        <a class="learn-card card-cyan" href="lesson.html?path=digital" data-category="digital" data-search="digital foundations computer internet files browser safety basics">
-          <div class="learn-card-top"><span>PATH / 01</span><span class="learn-card-symbol">⌘</span></div>
-          <div class="learn-card-art art-digital" aria-hidden="true"><i></i><i></i><i></i><b>01</b></div>
-          <div class="learn-card-copy"><span class="learn-card-label">DIGITAL BASICS</span><h3>Digital<br>Foundations</h3><p>Understand computers, the internet, browsers, files and how to use the digital world confidently.</p><span class="learn-card-bottom">START WITH THE BASICS <b>↗</b></span></div>
-        </a>
-
-        <a class="learn-card card-blue" href="lesson.html?path=web" data-category="build" data-search="web development html css javascript websites internet browser">
-          <div class="learn-card-top"><span>PATH / 02</span><span class="learn-card-symbol">⌁</span></div>
-          <div class="learn-card-art art-web" aria-hidden="true"><div class="browser-art"><i></i><i></i><i></i><b>&lt;/&gt;</b></div></div>
-          <div class="learn-card-copy"><span class="learn-card-label">BUILD & CODE</span><h3>How the Web<br>Works</h3><p>Discover what happens behind a website, from HTML structure to CSS styling and JavaScript.</p><span class="learn-card-bottom">EXPLORE THE WEB <b>↗</b></span></div>
-        </a>
-
-        <a class="learn-card card-violet" href="lesson.html?path=logic" data-category="build" data-search="programming coding logic algorithms problem solving python">
-          <div class="learn-card-top"><span>PATH / 03</span><span class="learn-card-symbol">∑</span></div>
-          <div class="learn-card-art art-logic" aria-hidden="true"><span>IF</span><i>→</i><span>THEN</span><i>→</i><span>DO</span></div>
-          <div class="learn-card-copy"><span class="learn-card-label">BUILD & CODE</span><h3>Logic &<br>Programming</h3><p>Learn how to break a problem into steps and understand the thinking behind code.</p><span class="learn-card-bottom">TRAIN YOUR LOGIC <b>↗</b></span></div>
-        </a>
-
-        <a class="learn-card card-lime" href="lesson.html?path=ai" data-category="think" data-search="artificial intelligence ai machine learning models prompts responsible use">
-          <div class="learn-card-top"><span>PATH / 04</span><span class="learn-card-symbol">✳</span></div>
-          <div class="learn-card-art art-ai" aria-hidden="true"><div class="ai-core">AI</div><i></i><i></i><i></i></div>
-          <div class="learn-card-copy"><span class="learn-card-label">THINK & CREATE</span><h3>AI, Explained<br>Simply</h3><p>Learn what AI is, what it can and cannot do, and how to use it thoughtfully.</p><span class="learn-card-bottom">UNDERSTAND AI <b>↗</b></span></div>
-        </a>
-
-        <a class="learn-card card-orange" href="lesson.html?path=office" data-category="digital" data-search="productivity documents spreadsheets presentations research office word excel slides">
-          <div class="learn-card-top"><span>PATH / 05</span><span class="learn-card-symbol">▤</span></div>
-          <div class="learn-card-art art-office" aria-hidden="true"><span>DOC</span><span>DATA</span><span>IDEA</span></div>
-          <div class="learn-card-copy"><span class="learn-card-label">DIGITAL BASICS</span><h3>Everyday<br>Productivity</h3><p>Make useful documents, organise information, work with data and present ideas clearly.</p><span class="learn-card-bottom">WORK SMARTER <b>↗</b></span></div>
-        </a>
-
-        <a class="learn-card card-pink" href="lesson.html?path=creative" data-category="think" data-search="creative technology design media digital creativity visual thinking">
-          <div class="learn-card-top"><span>PATH / 06</span><span class="learn-card-symbol">✳</span></div>
-          <div class="learn-card-art art-creative" aria-hidden="true"><div></div><div></div><div></div><b>MAKE</b></div>
-          <div class="learn-card-copy"><span class="learn-card-label">THINK & CREATE</span><h3>Creative<br>Technology</h3><p>Explore how design, digital tools and imagination come together to make things.</p><span class="learn-card-bottom">MAKE SOMETHING <b>↗</b></span></div>
-        </a>
-      </div>
-      <p class="learn-empty" id="noResults" hidden>No matching path yet. Try another topic.</p>
-      <div class="learn-path-foot"><span>06 LEARNING DIRECTIONS</span><span>BUILT FOR THE CURIOUS</span><span>SCROLL TO EXPLORE ↓</span></div>
-    </section>
-
-    <section class="learn-syllabus">
-      <div class="learn-section-tag"><span>03 / HOW WE LEARN</span><span>SMALL STEPS. STRONG FOUNDATIONS.</span></div>
-      <div class="learn-syllabus-layout">
-        <h2>One idea.<br><em>Made clear.</em></h2>
-        <div class="learn-syllabus-list">
-          <article><span>01</span><div><h3>Start with a simple explanation</h3><p>Understand the core idea in plain language, without unnecessary jargon.</p></div><b>↗</b></article>
-          <article><span>02</span><div><h3>See it in everyday life</h3><p>Connect the concept to familiar situations, objects and experiences.</p></div><b>↗</b></article>
-          <article><span>03</span><div><h3>Keep useful notes</h3><p>Collect key points, definitions and examples you can revisit later.</p></div><b>↗</b></article>
-          <article><span>04</span><div><h3>Try a small challenge</h3><p>Use a question or mini task to check whether the idea makes sense.</p></div><b>↗</b></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="learn-roadmap">
-      <div class="learn-section-tag"><span>04 / PICK UP THE THREAD</span><span>YOUR LEARNING ROUTE</span></div>
-      <div class="learn-roadmap-head"><h2>Curiosity is a<br><em>good starting point.</em></h2><p>You don't have to learn everything at once. Choose one path, take your time and let one idea lead to the next.</p></div>
-      <div class="learn-route">
-        <div class="route-line" aria-hidden="true"></div>
-        <a href="lesson.html?path=digital"><span>01</span><b>GET COMFORTABLE</b><small>Digital foundations</small></a>
-        <a href="lesson.html?path=web"><span>02</span><b>UNDERSTAND THE WEB</b><small>How websites work</small></a>
-        <a href="lesson.html?path=logic"><span>03</span><b>THINK IN STEPS</b><small>Logic & programming</small></a>
-        <a href="lesson.html?path=ai"><span>04</span><b>EXPLORE WHAT'S NEXT</b><small>AI & creative tech</small></a>
-      </div>
-    </section>
-
-    <section class="learn-details">
-      <div class="learn-section-tag"><span>05 / PATH NOTES</span><span>WHAT EACH PATH COVERS</span></div>
-      <div class="learn-detail-grid">
-        <article id="path-digital"><span>PATH 01 / DIGITAL BASICS</span><h3>Digital Foundations</h3><p>Get familiar with the tools and ideas you use every day.</p><ul><li>What a computer actually does</li><li>Hardware, software and operating systems</li><li>Internet, browsers and search</li><li>Files, folders and digital safety</li></ul></article>
-        <article id="path-web"><span>PATH 02 / BUILD & CODE</span><h3>How the Web Works</h3><p>Understand the pieces that make a website appear on your screen.</p><ul><li>Websites, servers and browsers</li><li>HTML: structure and meaning</li><li>CSS: layout and visual design</li><li>JavaScript: behaviour and interaction</li></ul></article>
-        <article id="path-logic"><span>PATH 03 / BUILD & CODE</span><h3>Logic & Programming</h3><p>Build the problem-solving mindset that makes coding easier.</p><ul><li>Inputs, outputs and instructions</li><li>Conditions and repetition</li><li>Algorithms and flowcharts</li><li>Debugging and breaking down problems</li></ul></article>
-        <article id="path-ai"><span>PATH 04 / THINK & CREATE</span><h3>AI, Explained Simply</h3><p>Learn the basics while keeping a thoughtful, realistic view of AI.</p><ul><li>What AI and machine learning mean</li><li>Patterns, data and model outputs</li><li>Useful prompts and clear instructions</li><li>Limits, checking facts and responsible use</li></ul></article>
-        <article id="path-office"><span>PATH 05 / DIGITAL BASICS</span><h3>Everyday Productivity</h3><p>Use everyday digital tools to organise and communicate ideas.</p><ul><li>Documents and clear formatting</li><li>Spreadsheets, cells and formulas</li><li>Presentations and visual structure</li><li>Research and organised notes</li></ul></article>
-        <article id="path-creative"><span>PATH 06 / THINK & CREATE</span><h3>Creative Technology</h3><p>Explore the creative side of building with digital tools.</p><ul><li>Design principles and visual hierarchy</li><li>Images, audio and digital media</li><li>Creative problem-solving</li><li>Turning an idea into a small project</li></ul></article>
-      </div>
-    </section>
-
-    <section class="learn-final">
-      <div class="learn-final-mark" aria-hidden="true">N/D</div>
-      <p class="learn-overline">THE NEXT IDEA IS YOURS</p>
-      <h2>Stay curious.<br><em>Keep building.</em></h2>
-      <p>Start with one question. You never know where it can take you.</p>
-      <a href="#paths">CHOOSE YOUR FIRST PATH <span>↗</span></a>
-    </section>
-  </main>
-
-  <footer class="learn-footer">
-    <a class="learn-footer-brand" href="index.html">NextDev<span> / LEARN</span></a>
-    <p>Learn • Explore • Understand</p>
-    <a href="index.html">BACK TO NEXTDEV ↗</a>
-    <small>© 2026 NextDev. Built for curious minds.</small>
-  </footer>
-  <script src="courses.js" defer></script>
+  <section class="section" id="method">
+    <div class="section-head"><div><div class="eyebrow">03 / THE NEXTDEV METHOD</div><h2>Read. Test. <em>Explain.</em></h2></div><p>Learning is not collecting definitions. It is being able to use an idea and explain why it works.</p></div>
+    <div class="method">
+      <div><span class="index">STEP 01</span><b>Read</b><p>Understand the short note.</p></div>
+      <div><span class="index">STEP 02</span><b>Write</b><p>Put the key idea in your notebook.</p></div>
+      <div><span class="index">STEP 03</span><b>Try</b><p>Complete the small practice task.</p></div>
+      <div><span class="index">STEP 04</span><b>Explain</b><p>Teach the idea in your own words.</p></div>
+    </div>
+  </section>
+  <footer class="footer"><span>© 2026 NEXTDEV / FIELD NOTES</span><a href="#top">BACK TO TOP ↑</a><span>LEARN / BUILD / CREATE</span></footer>
+</main>
 </body>
 </html>
