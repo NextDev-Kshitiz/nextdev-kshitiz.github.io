@@ -193,3 +193,14 @@ body.nd-page-leaving{overflow:hidden}
 }
 @media(max-width:390px){.brand{font-size:17px!important}.brand small{font-size:6px!important}.nd-sound-toggle{padding:0 6px}.hero-headline{font-size:52px!important}.hero-lower{align-items:start!important}.nd-hero-data{display:none}.footer-bottom{font-size:6px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.nd-engine-rotor{transform:none!important}.nd-transition{display:none}}
+
+/* Distinct visual environments for each build */
+.slide-notch .slide-art{background:radial-gradient(ellipse at 52% 42%,#24477e,#0b1321 68%)!important}
+.slide-media .slide-art{background:radial-gradient(ellipse at 48% 45%,#16465a,#0a111b 68%)!important}
+.slide-ultron .slide-art{background:radial-gradient(ellipse at 50% 42%,#30305e,#0b101d 68%)!important}
+.slide-nexus .slide-art{background:radial-gradient(ellipse at 50% 42%,#26366f,#0b101d 68%)!important}
+.slide-rain .slide-art{background:radial-gradient(ellipse at 50% 42%,#243e70,#0b101d 68%)!important}
+.slide-gamebar .slide-art{background:radial-gradient(ellipse at 50% 42%,#38455b,#0b101d 68%)!important}
+.slide-pet .slide-art{background:radial-gradient(ellipse at 50% 42%,#3b315e,#0b101d 68%)!important}
+.rail-progress i{display:block;width:var(--nd-rail-progress,0%);height:100%;transition:width .12s linear}
+.rail-controls button:disabled{opacity:.35;cursor:not-allowed}
