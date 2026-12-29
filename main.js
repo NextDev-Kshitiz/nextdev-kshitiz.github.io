@@ -2,86 +2,104 @@ window.NEXTDEV_AI_API_URL = "https://nextdev-ai-api.jainkshitiz310312.workers.de
 
 document.documentElement.classList.add("js");
 
-/* MOBILE NAVIGATION */
-
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
 
-menuToggle.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("open");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-    menuToggle.innerHTML = isOpen
-        ? '<i class="fas fa-times"></i>'
-        : '<i class="fas fa-bars"></i>';
-});
-
-mainNav.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        mainNav.classList.remove("open");
-        menuToggle.setAttribute("aria-expanded", "false");
-        menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
-    });
-});
-
-/* SCROLL PROGRESS */
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const open = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.innerHTML = open ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+  });
+  mainNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+  }));
+}
 
 const progress = document.getElementById("scrollProgress");
-
-let ticking = false;
-
-function updateProgress() {
-    const scrollable =
-        document.documentElement.scrollHeight - window.innerHeight;
-
-    const current = window.scrollY;
-
-    const percentage = scrollable > 0
-        ? (current / scrollable) * 100
-        : 0;
-
-    progress.style.width = percentage + "%";
-    ticking = false;
+let scrollQueued = false;
+function updatePageProgress() {
+  if (progress) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (max > 0 ? window.scrollY / max * 100 : 0) + "%";
+  }
+  scrollQueued = false;
 }
-
 window.addEventListener("scroll", () => {
-    if (!ticking) {
-        window.requestAnimationFrame(updateProgress);
-        ticking = true;
-    }
+  if (!scrollQueued) {
+    requestAnimationFrame(updatePageProgress);
+    scrollQueued = true;
+  }
 }, { passive: true });
+updatePageProgress();
 
-updateProgress();
-
-/* SCROLL REVEAL */
-
-const revealElements = document.querySelectorAll(".reveal");
-
+const revealItems = document.querySelectorAll(".reveal");
 if ("IntersectionObserver" in window) {
-
-    const observer = new IntersectionObserver((entries, obs) => {
-
-        entries.forEach(entry => {
-
-            if (entry.isIntersecting) {
-                entry.target.classList.add("visible");
-                obs.unobserve(entry.target);
-            }
-
-        });
-
-    }, {
-        threshold: 0.12
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
     });
-
-    revealElements.forEach(element => {
-        observer.observe(element);
-    });
-
+  }, { threshold: 0.13, rootMargin: "0px 0px -35px 0px" });
+  revealItems.forEach(item => revealObserver.observe(item));
 } else {
-
-    revealElements.forEach(element => {
-        element.classList.add("visible");
-    });
-
+  revealItems.forEach(item => item.classList.add("visible"));
 }
+
+const rail = document.getElementById("projectRail");
+const railProgress = document.getElementById("railProgress");
+const railCount = document.getElementById("railCount");
+const railNext = document.getElementById("railNext");
+
+function updateRail() {
+  if (!rail) return;
+  const max = rail.scrollWidth - rail.clientWidth;
+  const pct = max > 0 ? rail.scrollLeft / max * 100 : 100;
+  if (railProgress) railProgress.style.width = pct + "%";
+  if (railCount) {
+    const slides = [...rail.querySelectorAll(".project-slide")];
+    let current = 0;
+    const marker = rail.scrollLeft + rail.clientWidth * 0.25;
+    slides.forEach((slide, index) => { if (slide.offsetLeft <= marker) current = index; });
+    railCount.textContent = String(current + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+  }
+}
+if (rail) {
+  rail.addEventListener("scroll", updateRail, { passive: true });
+  window.addEventListener("resize", updateRail);
+  updateRail();
+}
+if (railNext && rail) {
+  railNext.addEventListener("click", () => {
+    const slide = rail.querySelector(".project-slide");
+    if (slide) rail.scrollBy({ left: slide.getBoundingClientRect().width + 18, behavior: "smooth" });
+  });
+}
+
+// Gentle decorative parallax only; normal page scrolling remains untouched.
+const parallaxItems = [...document.querySelectorAll("[data-parallax]")];
+let parallaxQueued = false;
+function updateParallax() {
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduced) {
+    parallaxItems.forEach(item => {
+      const speed = Number(item.dataset.parallax || 0.1);
+      const rect = item.getBoundingClientRect();
+      const offset = (rect.top + rect.height / 2 - window.innerHeight / 2) * speed;
+      item.style.transform = "translate3d(0," + (-offset).toFixed(1) + "px,0)";
+    });
+  }
+  parallaxQueued = false;
+}
+window.addEventListener("scroll", () => {
+  if (!parallaxQueued) {
+    requestAnimationFrame(updateParallax);
+    parallaxQueued = true;
+  }
+}, { passive: true });
+window.addEventListener("resize", updateParallax);
+updateParallax();
