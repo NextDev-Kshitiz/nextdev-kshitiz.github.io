@@ -718,3 +718,13 @@ html, body { background: var(--paper); color: var(--ink); }
     will-change: auto;
   }
 }
+
+
+/* ===== SCROLL MOTION CONFLICT FIX ===== */
+/* The JS engine owns these elements; prevent CSS view-timeline animations
+   from overriding its per-element translate / rotate / scale values. */
+@media (prefers-reduced-motion: no-preference) {
+  .nd-motion-ready {
+    animation: none !important;
+  }
+}
