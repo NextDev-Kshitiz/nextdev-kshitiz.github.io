@@ -1,309 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>NextDev | Live Classes</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eeece6">
+<meta name="description" content="NextDev live learning information and future session announcements.">
+<title>Live Classes — NextDev</title>
 <link rel="icon" type="image/png" href="favicon.png">
-<script src="https://meet.jit.si/external_api.js"></script>
-
-<style>
-
-:root{
---black:#000000;
---blue:#2563eb;
---white:#ffffff;
---text:#e5e7eb;
---persian:#1c39bb;
-}
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Segoe UI, Arial, sans-serif;
-}
-
-body{
-background:var(--black);
-color:var(--text);
-}
-
-/* NAVBAR */
-
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:15px 50px;
-background:#050505;
-border-bottom:2px solid var(--blue);
-}
-
-.brand{
-display:flex;
-align-items:center;
-gap:10px;
-text-decoration:none;
-}
-
-.brand img{
-height:40px;
-}
-
-.brand-text{
-color:var(--blue);
-font-weight:900;
-font-size:1.5rem;
-}
-
-nav a{
-color:white;
-margin-left:25px;
-text-decoration:none;
-}
-
-nav a:hover{
-color:var(--blue);
-}
-
-/* MAIN */
-
-.main{
-padding:70px 40px;
-text-align:center;
-}
-
-.main h1{
-color:var(--blue);
-font-size:2.5rem;
-margin-bottom:20px;
-}
-
-.main p{
-max-width:700px;
-margin:auto;
-line-height:1.6;
-margin-bottom:20px;
-}
-
-/* BUTTON */
-
-.join-btn{
-padding:14px 30px;
-font-size:16px;
-border:none;
-border-radius:6px;
-background:var(--persian);
-color:white;
-font-weight:bold;
-cursor:pointer;
-margin-top:20px;
-}
-
-.join-btn:disabled{
-background:gray;
-cursor:not-allowed;
-}
-
-/* STATUS */
-
-#status{
-margin-top:15px;
-font-size:18px;
-}
-
-/* VIDEO AREA */
-
-#meet{
-margin-top:40px;
-width:100%;
-height:600px;
-}
-
-/* FOOTER */
-
-.footer{
-background:#050505;
-border-top:2px solid var(--blue);
-margin-top:80px;
-}
-
-.footer-container{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-gap:40px;
-padding:50px;
-}
-
-.footer-box h3{
-color:var(--blue);
-margin-bottom:15px;
-}
-
-.footer-box p{
-line-height:1.6;
-color:#ccc;
-}
-
-.footer-box a{
-display:block;
-color:white;
-text-decoration:none;
-margin-bottom:8px;
-}
-
-.footer-box a:hover{
-color:var(--blue);
-}
-
-.footer-bottom{
-text-align:center;
-padding:20px;
-border-top:1px solid #222;
-font-size:14px;
-color:#aaa;
-}
-
-</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="subpages.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#eeece6;--surface:#f7f5ef;--ink:#17191d;--muted:#77736c;--line:#d1cec5;--blue:#315cff;--mono:"DM Mono",monospace;--display:"Space Grotesk",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.topbar{height:76px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,6vw,90px);background:#eeece6ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;font:700 21px var(--display);letter-spacing:-1px}.brand-mark{width:34px;height:34px;display:grid;place-items:center;background:var(--ink);color:var(--paper);font:700 12px var(--mono)}.brand small{display:block;color:var(--muted);font:8px var(--mono);letter-spacing:.12em}
+nav{display:flex;gap:25px}nav a{font:10px var(--mono);letter-spacing:.08em;color:#68655f}nav a:hover{color:var(--blue)}
+main{max-width:1440px;margin:auto;padding:0 clamp(20px,6vw,90px)}
+.hero{padding:clamp(85px,12vw,155px) 0 70px;border-bottom:1px solid var(--line)}
+.kicker,.eyebrow,.index,.meta{font:9px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.kicker:before{content:"";display:inline-block;width:7px;height:7px;margin-right:10px;background:var(--blue)}
+h1{max-width:1000px;margin:24px 0;font:700 clamp(58px,10vw,130px)/.88 var(--display);letter-spacing:-.095em}
+h1 em{font:italic 400 1.02em "Instrument Serif",serif;color:var(--blue)}
+.hero-copy{max-width:620px;color:#68655f;font-size:14px}
+.status-panel{display:grid;grid-template-columns:auto 1fr;gap:25px;align-items:center;margin:50px 0;padding:clamp(22px,4vw,42px);background:var(--surface);border:1px solid var(--line)}
+.status-mark{width:64px;height:64px;display:grid;place-items:center;border:1px solid #d5d1c8;color:var(--blue);font:22px var(--mono)}
+.status-panel h2{margin:5px 0;font:600 clamp(24px,3vw,38px) var(--display);letter-spacing:-.05em}
+.status-panel p{max-width:650px;margin:0;color:var(--muted);font-size:13px}
+.status-label{font:9px var(--mono);letter-spacing:.12em;color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:50px 0 90px}
+.card{padding:25px;background:#e5e2da;border:1px solid var(--line)}
+.card span{font:9px var(--mono);color:var(--blue)}
+.card h3{margin:14px 0 6px;font:600 20px var(--display);letter-spacing:-.04em}
+.card p{margin:0;color:#68655f;font-size:12px}
+.cta{display:inline-flex;margin-top:25px;padding:14px 18px;background:var(--ink);color:#fff;font:9px var(--mono);letter-spacing:.1em}
+.cta:hover{background:var(--blue)}
+footer{display:flex;justify-content:space-between;gap:20px;padding:25px 0 40px;border-top:1px solid var(--line);color:var(--muted);font:9px var(--mono);letter-spacing:.08em}
+@media(max-width:760px){.topbar{height:auto;min-height:70px;align-items:flex-start;flex-direction:column;padding-top:14px;padding-bottom:14px;gap:12px}nav{width:100%;gap:18px;overflow-x:auto}nav a{white-space:nowrap}.status-panel{grid-template-columns:1fr}.grid{grid-template-columns:1fr}footer{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
-
 <body>
-
-<header>
-
-<a href="index.html" class="brand">
-<img src="logo.png" alt="NextDev">
-<span class="brand-text">NextDev</span>
-</a>
-
-<nav>
-<a href="index.html">Home</a>
-<a href="courses.html">Courses</a>
-<a href="liveclasses.html">Live Classes</a>
-<a href="admin.html">
-<img src="logo-phy.png" style="height:35px; margin-left:20px; cursor:pointer;">
-</a>
-</nav>
-
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">N/D</span><span>NextDev<small>INDEPENDENT TECH SPACE</small></span></a>
+  <nav aria-label="Main navigation"><a href="index.html">HOME</a><a href="courses.html">FIELD NOTES</a><a href="liveclasses.html" aria-current="page">LIVE CLASSES</a><a href="Portfolio.html">FOUNDER</a></nav>
 </header>
-
-
-<section class="main">
-
-<h1>NextDev Live Classes</h1>
-
-<p>
-Welcome to the **NextDev Live Learning Platform**.
-Here students learn modern technology skills like
-<b>Artificial Intelligence, Coding, Web Development and MS Office</b>
-directly from <b>Founder Kshitiz Jain</b>.
-</p>
-
-<p>
-Live classes include:
-• Real-time teaching  
-• Student interaction  
-• Coding demonstrations  
-• Practical projects  
-• Doubt solving
-</p>
-
-<button id="joinBtn" class="join-btn" disabled>Join Live Class</button>
-
-<div id="status"></div>
-
-<div id="meet"></div>
-
-</section>
-
-
-<footer class="footer">
-
-<div class="footer-container">
-
-<div class="footer-box">
-<h3>NextDev</h3>
-<p>
-NextDev is a modern learning platform where students learn
-AI tools, coding, web development and MS Office with
-practical projects and real-world skills.
-</p>
-</div>
-
-<div class="footer-box">
-<h3>Quick Links</h3>
-<a href="index.html">Home</a>
-<a href="courses.html">Courses</a>
-<a href="liveclasses.html">Live Classes</a>
-<a href="admin.html">
-<img src="logo-phy.png" style="height:35px; margin-left:20px; cursor:pointer;">
-</a>
-</div>
-
-<div class="footer-box">
-<h3>Founder</h3>
-<p>Kshitiz Jain</p>
-<p>Founder of NextDev</p>
-<p>Helping students build their future with technology.</p>
-</div>
-
-</div>
-
-<div class="footer-bottom">
-© 2026 NextDev — Founder Kshitiz Jain
-</div>
-
-</footer>
-
-
-<script>
-
-const joinBtn=document.getElementById("joinBtn");
-const statusText=document.getElementById("status");
-
-function checkClass(){
-
-let live=localStorage.getItem("liveclass");
-
-if(live==="on"){
-joinBtn.disabled=false;
-statusText.innerText="🟢 Live class is running. You can join now.";
-}
-else{
-joinBtn.disabled=true;
-statusText.innerText="🔴 Live class has not started yet.";
-}
-
-}
-
-checkClass();
-
-
-joinBtn.onclick=function(){
-
-const domain="meet.jit.si";
-
-const options={
-roomName:"NextDevLiveClass",
-width:"100%",
-height:600,
-parentNode:document.querySelector("#meet"),
-userInfo:{
-displayName:"NextDev Student"
-}
-};
-
-new JitsiMeetExternalAPI(domain,options);
-
-}
-
-</script>
-
+<main>
+  <section class="hero">
+    <div class="kicker">NEXTDEV / LIVE LEARNING / 002</div>
+    <h1>Learn together.<br><em>Build with intent.</em></h1>
+    <p class="hero-copy">Live sessions are meant to turn the ideas in the learning notes into practical walkthroughs, small builds and doubt-solving. This page will show confirmed session details when a real session is scheduled.</p>
+  </section>
+  <section class="status-panel" aria-live="polite">
+    <div class="status-mark" aria-hidden="true">—</div>
+    <div><div class="status-label">SESSION STATUS / NOT ANNOUNCED</div><h2>No live class is scheduled right now.</h2><p>There is no active room or confirmed time to join. The old browser-only status switch has been removed because it could not announce a session to other visitors. Session date, topic and access details will appear here once they are genuinely configured.</p><a class="cta" href="courses.html">START WITH FIELD NOTES ↗</a></div>
+  </section>
+  <div class="eyebrow">THE INTENDED SESSION FORMAT</div>
+  <section class="grid" aria-label="Planned live learning format">
+    <article class="card"><span>01 / WALKTHROUGH</span><h3>See the idea</h3><p>Understand a concept with a practical demonstration, not only a list of definitions.</p></article>
+    <article class="card"><span>02 / BUILD</span><h3>Try it yourself</h3><p>Follow a small task and learn how to debug when the result is not what you expected.</p></article>
+    <article class="card"><span>03 / QUESTIONS</span><h3>Clear the doubts</h3><p>Review the tricky parts and write down the key takeaways for later revision.</p></article>
+  </section>
+  <footer><span>© 2026 NEXTDEV / LIVE LEARNING</span><a href="index.html">BACK TO NEXTDEV ↑</a><span>LEARN / BUILD / CREATE</span></footer>
+</main>
 </body>
 </html>
