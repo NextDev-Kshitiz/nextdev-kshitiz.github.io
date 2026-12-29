@@ -126,3 +126,7 @@ window.addEventListener("scroll", () => {
 }, { passive: true });
 window.addEventListener("resize", updateParallax);
 updateParallax();
+
+
+// Enable the NextDev block-world visual theme on the homepage.
+document.body.classList.add("nextdev-blockworld");
