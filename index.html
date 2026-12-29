@@ -19,9 +19,9 @@
 html{scroll-behavior:smooth;background:var(--paper)}body{background:var(--paper);color:var(--black)}
 .hero{background:var(--black);color:var(--paper);min-height:max(720px,calc(100svh - 82px));padding-bottom:90px}
 .hero::after,.hero-orb,.orb-one,.orb-two{display:none!important}.hero-noise{display:none!important}
-.hero-content{z-index:2;max-width:1320px;margin:clamp(88px,13vh,145px) auto 0}
+.hero-content{z-index:2;max-width:1320px;margin:clamp(125px,17vh,180px) auto 0}
 .hero-headline{position:relative;z-index:2;display:grid;gap:0;margin-top:26px;font:700 clamp(64px,11.2vw,158px)/.91 "Space Grotesk",sans-serif;letter-spacing:-.095em}
-.hero-headline em{color:var(--paper)!important;font-style:normal}.headline-mask{display:block;overflow:hidden;padding:0 0 .08em}
+.hero-headline em{color:var(--paper)!important;font-style:normal}.headline-mask{display:block;overflow:hidden;padding:0 0 .18em;margin-bottom:-.10em}
 .headline-mask>span{display:block;transform:translateY(105%);animation:aperture-line 750ms cubic-bezier(.19,1,.22,1) forwards}
 .headline-mask:nth-child(2)>span{animation-delay:90ms}
 @keyframes aperture-line{to{transform:translateY(0)}}
@@ -37,7 +37,7 @@ html{scroll-behavior:smooth;background:var(--paper)}body{background:var(--paper)
 .registration-rail{position:fixed;z-index:2100;left:0;top:0;bottom:0;width:28px;pointer-events:none;display:flex;align-items:center;justify-content:center}
 .registration-rail:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:#11131818}
 .registration-rail-fill{position:absolute;left:10px;top:0;width:2px;height:100%;background:var(--blue);transform:scaleY(0);transform-origin:top}
-.registration-coordinate{position:absolute;left:15px;top:14px;padding:3px 4px;background:var(--paper);color:var(--blue);font:9px "DM Mono",monospace}
+.registration-coordinate{position:absolute;left:15px;top:96px;padding:3px 4px;background:var(--paper);color:var(--blue);font:9px "DM Mono",monospace}
 .discover-cards{max-width:1280px;margin:0 auto 70px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .discover-card{position:relative;min-height:190px;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;border-right:1px solid var(--line);color:var(--black);background:transparent}
 .discover-card:first-child{border-left:1px solid var(--line)}
@@ -52,6 +52,8 @@ html{scroll-behavior:smooth;background:var(--paper)}body{background:var(--paper)
 .discover-card:hover .discover-arrow-in,.discover-card:focus-visible .discover-arrow-in{opacity:1;transform:translate(0,0)}
 .glyph-lock{font-family:"DM Mono",monospace!important;letter-spacing:.02em!important}
 .scene{scroll-margin-top:84px}.site-header{background:rgba(245,244,239,.94);border-color:var(--line)}
+.world-hud{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;margin-top:30px;color:#c2c7d2;font:8px "DM Mono",monospace;letter-spacing:.11em}.world-hud span{display:inline-flex;align-items:center;gap:20px;white-space:nowrap}.world-hud span:not(:last-child)::after{content:"/";color:var(--blue);font-size:11px;font-weight:700}.closing-mark{color:#ffffff18}.closing-mark span{color:#4b73ff}.site-footer{padding-bottom:104px}#ndai{bottom:42px!important}
+@media(max-width:680px){.world-hud{gap:8px 12px;margin-top:22px;font-size:7px}.world-hud span{gap:12px}.registration-coordinate{top:80px}.site-footer{padding-bottom:88px}#ndai{bottom:58px!important}}
 @media(max-width:760px){.hero{min-height:760px;padding-top:25px}.hero-content{margin-top:110px}.hero-headline{font-size:clamp(56px,12vw,92px);max-width:100%}.hero-frame{top:300px;right:7%;width:36vw;height:48vw;max-height:330px;opacity:.9}.hero-stamp{top:clamp(500px,66vh,610px);right:7%}.hero-lower{margin-top:235px;align-items:flex-start;flex-direction:column}.hero-side-note{display:none}.discover-cards{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:52px}.discover-card{min-height:145px}.discover-card:nth-child(2){border-right:0}.discover-card:nth-child(n+3){border-top:1px solid var(--line)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.headline-mask>span,.hero-frame,.hero-frame img,.hero-stamp{animation:none!important;transform:none!important;opacity:1!important;clip-path:inset(0)!important}.marquee-track{transform:none!important}.discover-number,.discover-arrow,.discover-wipe{transition:none!important}}
 </style>
@@ -128,11 +130,11 @@ html{scroll-behavior:smooth;background:var(--paper)}body{background:var(--paper)
 (() => {
  const reduce=matchMedia("(prefers-reduced-motion: reduce)");
  const rail=document.createElement("div");rail.className="registration-rail";rail.setAttribute("aria-hidden","true");
- rail.innerHTML='<span class="registration-rail-fill"></span><span class="registration-coordinate">00</span>';document.body.appendChild(rail);
+ rail.innerHTML='<span class="registration-rail-fill"></span><span class="registration-coordinate">01</span>';document.body.appendChild(rail);
  const fill=rail.querySelector(".registration-rail-fill"),coord=rail.querySelector(".registration-coordinate");
  const sections=["discover","founder","projects","lab","approach","connect"].map(id=>document.getElementById(id)).filter(Boolean);
  const track=document.getElementById("mechanicalMarquee"),glyphs=" /_#+01";let lastY=scrollY,velocity=0,drift=.45,x=0,raf=0;
- const update=()=>{const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.max(0,Math.min(1,scrollY/max)):0;velocity=scrollY-lastY;lastY=scrollY;let active=0,best=Infinity;sections.forEach((s,i)=>{const d=Math.abs(s.getBoundingClientRect().top-innerHeight*.28);if(d<best){best=d;active=i}});fill.style.transform="scaleY("+p+")";coord.textContent=String(active).padStart(2,"0")};
+ const update=()=>{const max=document.documentElement.scrollHeight-innerHeight,p=max>0?Math.max(0,Math.min(1,scrollY/max)):0;velocity=scrollY-lastY;lastY=scrollY;let active=0,best=Infinity;sections.forEach((s,i)=>{const d=Math.abs(s.getBoundingClientRect().top-innerHeight*.28);if(d<best){best=d;active=i}});fill.style.transform="scaleY("+p+")";coord.textContent=String(active+1).padStart(2,"0")};
  const ticker=()=>{if(reduce.matches)return;const target=Math.max(-18,Math.min(18,velocity*.22));drift+=(target-drift)*.08;if(Math.abs(velocity)<.15)drift+=(.45-drift)*.08;x-=Math.abs(drift)*(velocity<-.15?-1:1);if(track)track.style.transform="translate3d("+x+"px,0,0)";velocity*=.86;raf=requestAnimationFrame(ticker)};
  const scramble=el=>{if(el.dataset.locked==="1"||reduce.matches)return;el.dataset.locked="1";const final=el.dataset.glyph||el.textContent.trim(),chars=final.split(""),start=performance.now();const step=now=>{const locked=Math.min(chars.length,Math.floor((now-start)/70)+1);el.textContent=chars.map((c,i)=>i<locked?c:glyphs[Math.floor(Math.random()*glyphs.length)]).join("");if(locked<chars.length)requestAnimationFrame(step);else el.textContent=final};requestAnimationFrame(step)};
  document.querySelectorAll(".glyph-lock").forEach(el=>el.addEventListener("mouseenter",()=>scramble(el),{once:true}));
