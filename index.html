@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://nextdev-ai-api.jainkshitiz310312.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';">
-<meta name="theme-color" content="#f5f4ef">
-<meta name="description" content="NextDev — a creative technology space to learn, experiment and build.">
-<meta property="og:title" content="NextDev — Beyond the Screen">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://nextdev-ai-api.jainkshitiz310312.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="theme-color" content="#070a10">
+<meta name="description" content="NextDev — an independent engineering and experimental technology studio. Learn, experiment and build.">
+<meta property="og:title" content="NextDev — Engineered to Be Different">
 <meta property="og:description" content="Curiosity, technology and things built from scratch.">
-<title>NextDev — Beyond the Screen</title>
+<title>NextDev — Engineered to Be Different</title>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,8 +17,20 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="nextdev-home.css">
+<link rel="stylesheet" href="nextdev-redesign.css">
 </head>
 <body>
+<div class="nd-preloader" role="status" aria-live="polite" aria-label="Initialising NextDev">
+  <div class="nd-boot-grid" aria-hidden="true"></div>
+  <div class="nd-boot-panel">
+    <div class="nd-boot-top"><div class="nd-boot-brand"><span class="nd-boot-mark">N/D</span><span class="nd-boot-word">NEXTDEV<small>AEROSPACE SYSTEM INITIALISATION</small></span></div><span>ND / 001</span></div>
+    <div class="nd-boot-core" aria-hidden="true"><span class="nd-boot-orbit"></span><span class="nd-boot-coremark">N/D</span></div>
+    <div class="nd-boot-status" data-boot-status>LOADING ASSETS</div>
+    <div class="nd-boot-track" role="progressbar" aria-label="Page resources loaded" aria-valuemin="0" aria-valuemax="100"><span class="nd-boot-fill"></span></div>
+    <div class="nd-boot-meta"><span>CORE SYSTEM / ONLINE CHECK</span><strong data-boot-percent>00%</strong></div>
+    <button class="nd-boot-skip" type="button" data-boot-skip>SKIP INTRO ↗</button>
+  </div>
+</div>
 <a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
 <div class="scroll-meter" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="scrollProgress"></span></div>
 <header class="site-header">
@@ -103,5 +115,6 @@
 <footer class="site-footer"><div class="footer-main"><div><a class="footer-logo" href="index.html">NextDev<span>.</span></a><p>A student-built technology and learning project. Made with curiosity, patience and a lot of experiments.</p></div><div class="footer-links"><div><b>EXPLORE</b><a href="courses.html">Learning</a><a href="liveclasses.html">Live classes</a><a href="#projects">Projects</a><a href="Portfolio.html">Founder</a></div><div><b>ELSEWHERE</b><a href="nexus.html">NEXUS</a><a href="NOS.html">ULTRON</a><a href="https://github.com/NextDev-Kshitiz" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.instagram.com/next_devofficial/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div></div><div class="footer-bottom"><span>© 2026 NEXTDEV</span><span>LEARN / BUILD / CREATE</span><a href="#home">BACK TO TOP ↑</a></div></footer>
 <script src="nextdev-ai.js" defer></script>
 <script src="nextdev-home.js" defer></script>
+<script src="nextdev-redesign.js" defer></script>
 </body>
 </html>
