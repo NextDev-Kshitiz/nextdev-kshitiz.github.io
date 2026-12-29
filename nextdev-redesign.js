@@ -69,6 +69,7 @@
   rail.setAttribute("aria-hidden", "true");
   rail.innerHTML = '<span class="nd-light-fill"></span>';
   body.appendChild(rail);
+  const scrollScenes = Array.from(document.querySelectorAll(".scene"));
   let queued = false;
   const updateScroll = () => {
     const max = Math.max(1, root.scrollHeight - window.innerHeight);
@@ -82,6 +83,15 @@
     root.style.setProperty("--nd-head-scale", (1 - progress * .035).toFixed(4));
     root.style.setProperty("--nd-heading-space", (-.095 + progress * .012).toFixed(4) + "em");
     root.style.setProperty("--nd-engine-y", (progress * 24).toFixed(2) + "px");
+    // Every scene shares one continuous scroll coordinate. Progress reverses
+    // naturally when the visitor scrolls upward; no timed reveal is involved.
+    scrollScenes.forEach(scene => {
+      const rect = scene.getBoundingClientRect();
+      const start = window.innerHeight * 0.86;
+      const end = -rect.height + window.innerHeight * 0.14;
+      const sceneProgress = Math.min(1, Math.max(0, (start - rect.top) / Math.max(1, start - end)));
+      scene.style.setProperty("--nd-scene-progress", sceneProgress.toFixed(4));
+    });
     document.querySelectorAll(".project-slide").forEach(card => {
       const rect = card.getBoundingClientRect();
       const local = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
