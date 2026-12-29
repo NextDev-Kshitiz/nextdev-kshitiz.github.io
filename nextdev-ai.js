@@ -2,7 +2,7 @@
   "use strict";
   if (window.__NEXTDEV_AI_WIDGET__) return;
   window.__NEXTDEV_AI_WIDGET__ = true;
-  const endpoint = window.NEXTDEV_AI_API_URL || "/api/chat";
+  const endpoint = "https://nextdev-ai-api.jainkshitiz310312.workers.dev/api/chat";
   const stylesheet = document.createElement("link");
   stylesheet.rel = "stylesheet";
   stylesheet.href = "/nextdev-ai.css";
@@ -180,7 +180,10 @@
       const note = error.name === "AbortError" ? "This request took too long. Please try again."
         : error instanceof TypeError ? "Could not reach the NextDev AI server. Check your connection and try again."
         : "The connection's taking a breather. Please try again in a moment.";
-      addMessage(note, "bot");
+      const serverMessage = error instanceof Error && error.message && error.message.length <= 300
+        ? error.message
+        : note;
+      addMessage(serverMessage, "bot");
     } finally {
       window.clearTimeout(timeout);
       busy = false;
