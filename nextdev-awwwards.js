@@ -27,17 +27,23 @@
     if (skipped) {
       try { sessionStorage.setItem("nextdev-intro-seen", "1"); } catch (_) {}
     }
+    if (skipped) preloader.classList.add("nd-boot-instant");
     preloader.classList.add("is-done");
+    preloader.setAttribute("aria-hidden", "true");
+    preloader.inert = true;
     window.setTimeout(() => {
       if (heroHeadline) heroHeadline.classList.add("nd-headline-visible");
-    }, reduce ? 0 : 120);
+    }, skipped || reduce ? 0 : 120);
   };
   if (preloader) {
     const skip = $("[data-boot-skip]", preloader);
     let started = 0, raf = 0;
     const alreadySeen = (() => { try { return sessionStorage.getItem("nextdev-intro-seen") === "1"; } catch (_) { return false; } })();
     if (reduce || alreadySeen) {
+      preloader.classList.add("nd-boot-instant");
       preloader.classList.add("is-done");
+      preloader.setAttribute("aria-hidden", "true");
+      preloader.inert = true;
       if (heroHeadline) heroHeadline.classList.add("nd-headline-visible");
     } else {
       const duration = 650;
@@ -239,10 +245,6 @@
     rail.addEventListener("pointerup", endDrag);
     rail.addEventListener("pointercancel", endDrag);
     rail.addEventListener("lostpointercapture", endDrag);
-    if (next) next.addEventListener("click", () => {
-      const card = cards[0];
-      if (card) rail.scrollBy({ left: card.getBoundingClientRect().width + 20, behavior: reduce ? "auto" : "smooth" });
-    });
     window.addEventListener("resize", sync, { passive: true });
     sync();
   }
