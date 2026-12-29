@@ -22,9 +22,11 @@
   function updatePagePosition() {
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     const percent = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-    railFill.style.transform = "scaleY(" + percent + ")";
-    if (progress) progress.style.width = (percent * 100) + "%";
-    if (meter) meter.setAttribute("aria-valuenow", String(Math.round(percent * 100)));
+    const rounded = Math.round(percent * 100);
+    const snapped = String(Math.round(rounded / 5) * 5);
+    railFill.setAttribute("data-progress", snapped);
+    if (progress) progress.setAttribute("data-progress", snapped);
+    if (meter) meter.setAttribute("aria-valuenow", String(rounded));
     let active = 0;
     let closest = Infinity;
     sections.forEach((section, index) => {
@@ -34,14 +36,7 @@
     coordinate.textContent = String(active + 1).padStart(2, "0");
   }
 
-  if (reducedMotion.matches) {
-    document.querySelectorAll(".headline-mask > span, .hero-frame, .hero-frame img, .hero-stamp").forEach(element => {
-      element.style.animation = "none";
-      element.style.transform = "none";
-      element.style.opacity = "1";
-      element.style.clipPath = "inset(0)";
-    });
-  } else if ("IntersectionObserver" in window) {
+  if (!reducedMotion.matches && "IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -127,15 +122,11 @@
     }
 
     function moveBlocks(order, active) {
-      const first = blocks[0].getBoundingClientRect();
-      const style = window.getComputedStyle(blockBox);
-      const gap = parseFloat(style.columnGap) || parseFloat(style.gap) || 0;
-      const step = first.width + gap;
       blocks.forEach(block => {
         const value = Number(block.dataset.value);
         const destination = order.indexOf(value);
         const origin = values.indexOf(value);
-        block.style.transform = "translateX(" + ((destination - origin) * step) + "px)";
+        block.setAttribute("data-shift", String(destination - origin));
         block.classList.toggle("is-active", active.includes(value));
         block.classList.toggle("is-checked", mode === "condition" && active.includes(value) && value > 3);
       });
@@ -146,7 +137,7 @@
       stepIndex = 0;
       actions = makeActions();
       blocks.forEach(block => {
-        block.style.transform = "translateX(0)";
+        block.setAttribute("data-shift", "0");
         block.classList.remove("is-active", "is-checked");
       });
       explanation.forEach((item, index) => {
