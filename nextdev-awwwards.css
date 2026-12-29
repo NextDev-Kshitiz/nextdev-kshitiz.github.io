@@ -123,3 +123,16 @@ a:not(.discover-card),button{ -webkit-tap-highlight-color:transparent}
   .nd-background-mark,[data-nd-parallax],.project-slide,.playground-block.is-active{transform:none!important}
   .project-rail{scroll-snap-type:auto!important;cursor:auto!important}
 }
+
+/* State changes use the same clip/transform language, never color tweening. */
+.playground-tab{position:relative;isolation:isolate;overflow:hidden;background:transparent!important}
+.playground-tab::before{
+  content:"";position:absolute;z-index:-1;inset:0;background:#7185b4;
+  clip-path:inset(0 100% 0 0);transition:clip-path .42s var(--ease-editorial);
+}
+.playground-tab[aria-pressed="true"]::before{clip-path:inset(0 0 0 0)}
+.playground-explain li{opacity:.62;transform:translate3d(0,0,0)}
+.playground-explain li.is-current{opacity:1;transform:translate3d(5px,0,0)}
+.founder-image-wrap:hover .nd-portrait-clip{transform:scale(1.03)}
+.hero-frame:hover{transform:scale(1.03)}
+.project-slide:hover{transform:translate3d(0,-4px,0) skewY(var(--nd-velocity-skew,0deg))!important}
