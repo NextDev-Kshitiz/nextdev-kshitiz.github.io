@@ -1,0 +1,184 @@
+/* NEXTDEV / CINEMATIC ENGINEERING SYSTEM */
+(() => {
+  "use strict";
+  if (window.__NEXTDEV_CINEMATIC_V1__) return;
+  window.__NEXTDEV_CINEMATIC_V1__ = true;
+  const root = document.documentElement, body = document.body;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Preloader progress is based on real critical image, window and font milestones.
+  const preloader = document.querySelector(".nd-preloader");
+  const progressFill = document.querySelector(".nd-boot-fill");
+  const progressText = document.querySelector("[data-boot-percent]");
+  const statusText = document.querySelector("[data-boot-status]");
+  const skipBoot = document.querySelector("[data-boot-skip]");
+  if (preloader) {
+    const images = Array.from(document.images).filter(img => img.loading !== "lazy");
+    let loadedImages = images.filter(img => img.complete).length;
+    let windowLoaded = document.readyState === "complete";
+    let fontsReady = !document.fonts;
+    const updateBoot = () => {
+      const imagePart = images.length ? loadedImages / images.length : 1;
+      const value = Math.min(99, Math.round(imagePart * 55 + (windowLoaded ? 30 : 0) + (fontsReady ? 15 : 0)));
+      if (progressFill) progressFill.style.width = value + "%";
+      if (progressText) progressText.textContent = String(value).padStart(2, "0") + "%";
+      if (statusText) statusText.textContent = !windowLoaded ? "LOADING ASSETS" : !fontsReady ? "CALIBRATING TYPE" : "SYSTEM CHECK";
+      if (windowLoaded && fontsReady && loadedImages >= images.length) {
+        if (progressFill) progressFill.style.width = "100%";
+        if (progressText) progressText.textContent = "100%";
+        if (statusText) statusText.textContent = "SYSTEM READY";
+        requestAnimationFrame(() => requestAnimationFrame(() => preloader.classList.add("is-done")));
+      }
+    };
+    images.forEach(img => {
+      if (img.complete) return;
+      img.addEventListener("load", () => { loadedImages++; updateBoot(); }, { once: true });
+      img.addEventListener("error", () => { loadedImages++; updateBoot(); }, { once: true });
+    });
+    window.addEventListener("load", () => { windowLoaded = true; updateBoot(); }, { once: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fontsReady = true; updateBoot(); });
+    if (skipBoot) skipBoot.addEventListener("click", () => preloader.classList.add("is-done"));
+    updateBoot();
+    window.setTimeout(() => preloader.classList.add("is-done"), 9000);
+  }
+
+  // Original CSS-rendered aerospace/turbine-inspired hero artwork.
+  const hero = document.querySelector(".hero");
+  if (hero && !hero.querySelector(".nd-hero-engine")) {
+    const engine = document.createElement("div");
+    engine.className = "nd-hero-engine";
+    engine.setAttribute("aria-hidden", "true");
+    const blades = Array.from({ length: 9 }, (_, index) =>
+      '<i class="nd-engine-blade" style="transform:rotate(' + (index * 40) + 'deg)"></i>'
+    ).join("");
+    engine.innerHTML = '<div class="nd-engine-shell"></div><div class="nd-engine-rotor">' + blades +
+      '<div class="nd-engine-hub"></div></div><div class="nd-engine-cross"></div>' +
+      '<div class="nd-engine-label">AERO / CORE 001<b>FLOW STATE — NOMINAL</b></div>';
+    hero.appendChild(engine);
+    const data = document.createElement("div");
+    data.className = "nd-hero-data";
+    data.setAttribute("aria-hidden", "true");
+    data.innerHTML = '<span><i></i> SYSTEM / <strong>ENGINEERING</strong></span><span>MODE / <strong>EXPERIMENTAL</strong></span><span>OUTPUT / <strong>IN PROGRESS</strong></span>';
+    hero.appendChild(data);
+  }
+
+  // The side light and the hero rotor share the exact document scroll timeline.
+  const rail = document.createElement("div");
+  rail.className = "nd-light-rail";
+  rail.setAttribute("aria-hidden", "true");
+  rail.innerHTML = '<span class="nd-light-fill"></span>';
+  body.appendChild(rail);
+  let queued = false;
+  const updateScroll = () => {
+    const max = Math.max(1, root.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / max));
+    root.style.setProperty("--nd-scroll", progress.toFixed(4));
+    const meter = document.querySelector(".scroll-meter");
+    if (meter) meter.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
+    queued = false;
+  };
+  const queueScroll = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(updateScroll);
+  };
+  window.addEventListener("scroll", queueScroll, { passive: true });
+  window.addEventListener("resize", queueScroll, { passive: true });
+  updateScroll();
+
+  // Fine-pointer engineering crosshair; touch devices keep native interactions.
+  if (window.matchMedia("(pointer:fine)").matches) {
+    const cursor = document.createElement("div");
+    cursor.className = "nd-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    cursor.innerHTML = '<span class="nd-cursor-core"></span>';
+    body.appendChild(cursor);
+    let x = -100, y = -100, raf = 0;
+    window.addEventListener("pointermove", event => {
+      x = event.clientX; y = event.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        cursor.style.transform = "translate3d(" + (x - 17) + "px," + (y - 17) + "px,0)";
+        cursor.classList.add("is-visible");
+        raf = 0;
+      });
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
+  }
+
+  // Morphing transition for internal page navigation, without hijacking anchors.
+  const transition = document.createElement("div");
+  transition.className = "nd-transition";
+  transition.setAttribute("aria-hidden", "true");
+  body.appendChild(transition);
+  if (!reduceMotion) {
+    document.addEventListener("click", event => {
+      const link = event.target.closest("a[href]");
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (link.target === "_blank" || link.hasAttribute("download")) return;
+      const url = new URL(link.href, location.href);
+      if (url.origin !== location.origin || !/\.html?$/i.test(url.pathname) || url.pathname === location.pathname) return;
+      event.preventDefault();
+      body.classList.add("nd-page-leaving");
+      transition.classList.add("is-active");
+      window.setTimeout(() => { location.href = url.href; }, 460);
+    });
+  }
+  window.addEventListener("pageshow", () => {
+    body.classList.remove("nd-page-leaving");
+    transition.classList.remove("is-active");
+  });
+
+  // Optional synthetic mechanical tone. Audio is created only after visitor opt-in.
+  let audio = null, soundEnabled = false;
+  const soundButton = document.createElement("button");
+  soundButton.type = "button";
+  soundButton.className = "nd-sound-toggle";
+  soundButton.setAttribute("aria-pressed", "false");
+  soundButton.innerHTML = "<i></i>SOUND OFF";
+  const header = document.querySelector(".site-header");
+  const tools = document.createElement("div");
+  tools.className = "nd-header-tools";
+  tools.appendChild(soundButton);
+  if (header) header.appendChild(tools);
+
+  const playStartup = () => {
+    if (!soundEnabled || !audio) return;
+    const now = audio.currentTime;
+    const osc = audio.createOscillator(), filter = audio.createBiquadFilter(), gain = audio.createGain();
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(72, now);
+    osc.frequency.exponentialRampToValueAtTime(185, now + .65);
+    osc.frequency.exponentialRampToValueAtTime(58, now + 1.35);
+    filter.type = "lowpass";
+    filter.frequency.setValueAtTime(240, now);
+    filter.frequency.exponentialRampToValueAtTime(1250, now + .55);
+    filter.frequency.exponentialRampToValueAtTime(180, now + 1.4);
+    gain.gain.setValueAtTime(.0001, now);
+    gain.gain.exponentialRampToValueAtTime(.055, now + .18);
+    gain.gain.exponentialRampToValueAtTime(.0001, now + 1.45);
+    osc.connect(filter).connect(gain).connect(audio.destination);
+    osc.start(now); osc.stop(now + 1.5);
+  };
+  soundButton.addEventListener("click", async () => {
+    if (!soundEnabled) {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) throw new Error("Audio unavailable");
+        audio = audio || new AudioContext();
+        if (audio.state === "suspended") await audio.resume();
+        soundEnabled = true;
+        soundButton.setAttribute("aria-pressed", "true");
+        soundButton.innerHTML = "<i></i>SOUND ON";
+        playStartup();
+      } catch (error) {
+        soundButton.innerHTML = "<i></i>SOUND UNAVAILABLE";
+      }
+    } else {
+      soundEnabled = false;
+      soundButton.setAttribute("aria-pressed", "false");
+      soundButton.innerHTML = "<i></i>SOUND OFF";
+      if (audio && audio.state === "running") audio.suspend();
+    }
+  });
+})();
