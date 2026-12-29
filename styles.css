@@ -299,3 +299,32 @@ body {
     transition: none !important;
   }
 }
+
+
+/* ===== NEXTDEV BUTTON CONTRAST FIX ===== */
+/* Keep every section background exactly as it is. Only restyle CTA buttons. */
+.button-light {
+  background: #ffffff !important;
+  color: #111216 !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 4px 4px 0 #090e0e !important;
+}
+.button-outline {
+  background: #111216 !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 4px 4px 0 #090e0e !important;
+}
+.button-light:hover,
+.button-outline:hover {
+  background: #ffffff !important;
+  color: #111216 !important;
+  border-color: #111216 !important;
+  transform: translateY(-3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-light:hover,
+  .button-outline:hover {
+    transform: none !important;
+  }
+}
