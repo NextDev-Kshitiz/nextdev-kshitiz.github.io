@@ -36,6 +36,25 @@
     coordinate.textContent = String(active + 1).padStart(2, "0");
   }
 
+  const motionGroups = [
+    ".scene-label",
+    ".discover-card",
+    ".intro-layout > *, .intro-bottom",
+    ".founder-layout > *",
+    ".project-slide",
+    ".lab-layout > *, .lab-row",
+    ".playground-top, .playground-tabs, .playground-stage, .playground-controls",
+    ".manifesto-overline, .manifesto h2, .manifesto-copy, .principle",
+    ".closing-content > *"
+  ];
+  motionGroups.forEach(selector => {
+    document.querySelectorAll(selector).forEach((element, index) => {
+      element.classList.add("motion-item");
+      element.style.setProperty("--motion-delay", (index * 100) + "ms");
+    });
+  });
+
+  const motionTargets = document.querySelectorAll(".reveal, .motion-item");
   if (!reducedMotion.matches && "IntersectionObserver" in window) {
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
@@ -43,10 +62,10 @@
         entry.target.classList.add("visible");
         revealObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.18 });
-    document.querySelectorAll(".reveal, .project-slide, .lab-row, .principle").forEach(element => revealObserver.observe(element));
+    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    motionTargets.forEach(element => revealObserver.observe(element));
   } else {
-    document.querySelectorAll(".reveal, .project-slide, .lab-row, .principle").forEach(element => element.classList.add("visible"));
+    motionTargets.forEach(element => element.classList.add("visible"));
   }
 
   if (menu && nav) {
