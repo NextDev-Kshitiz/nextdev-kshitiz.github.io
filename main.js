@@ -50,6 +50,29 @@ if ("IntersectionObserver" in window) {
   revealItems.forEach(item => item.classList.add("visible"));
 }
 
+// Animate project cards, learning rows and principles as they enter the viewport.
+const motionItems = document.querySelectorAll(".project-slide, .lab-row, .principle");
+motionItems.forEach((item, index) => {
+  item.classList.add("motion-item");
+  const siblings = [...item.parentElement.children].filter(child =>
+    child.matches(".project-slide, .lab-row, .principle")
+  );
+  item.style.setProperty("--motion-delay", (siblings.indexOf(item) % 4) * 90 + "ms");
+});
+if ("IntersectionObserver" in window) {
+  const motionObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -25px 0px" });
+  motionItems.forEach(item => motionObserver.observe(item));
+} else {
+  motionItems.forEach(item => item.classList.add("visible"));
+}
+
 const rail = document.getElementById("projectRail");
 const railProgress = document.getElementById("railProgress");
 const railCount = document.getElementById("railCount");
