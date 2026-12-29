@@ -265,6 +265,17 @@
       };
       const observer = new MutationObserver(updatePointer);
       blocks.forEach(block => observer.observe(block, { attributes: true, attributeFilter: ["class"] }));
+      const setActiveOffset = () => {
+        const slot = blocks.length > 1 ? blocks[1].offsetLeft - blocks[0].offsetLeft : blocks[0].offsetWidth;
+        blocks.forEach(block => {
+          const shift = Number(block.dataset.shift || 0);
+          block.style.setProperty("--nd-active-x", (shift * slot) + "px");
+        });
+      };
+      const offsetObserver = new MutationObserver(setActiveOffset);
+      blocks.forEach(block => offsetObserver.observe(block, { attributes: true, attributeFilter: ["data-shift"] }));
+      window.addEventListener("resize", setActiveOffset, { passive: true });
+      setActiveOffset();
       const tabs = $$("[data-play-mode]", playground);
       tabs.forEach(tab => tab.addEventListener("click", () => {
         marker.style.setProperty("--nd-pointer-x", "0px");
