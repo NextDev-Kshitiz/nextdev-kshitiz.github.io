@@ -1,3 +1,5 @@
+window.NEXTDEV_AI_API_URL = "https://nextdev-ai-api.jainkshitiz310312.workers.dev/api/chat";
+
 document.documentElement.classList.add("js");
 
 /* MOBILE NAVIGATION */
