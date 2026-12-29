@@ -147,14 +147,14 @@
     backgroundMark.textContent = "N / D";
     hero.insertBefore(backgroundMark, hero.firstChild);
   }
-  $(".founder-image-wrap img").forEach(img => {
+  $$(".founder-image-wrap img").forEach(img => {
     if (img.parentElement.classList.contains("nd-portrait-clip")) return;
     const clip = document.createElement("span");
     clip.className = "nd-portrait-clip";
     img.parentElement.insertBefore(clip, img);
     clip.appendChild(img);
   });
-  const founderImages = $(".founder-image-wrap img,.hero-frame img");
+  const founderImages = $$(".founder-image-wrap img,.hero-frame img");
   const parallaxNodes = $$("[data-parallax]");
   const updateParallax = () => {
     if (reduce) return;
