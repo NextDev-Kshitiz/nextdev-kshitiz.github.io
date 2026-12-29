@@ -6,44 +6,7 @@
   const root = document.documentElement, body = document.body;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Preloader progress is based on real critical image, window and font milestones.
-  const preloader = document.querySelector(".nd-preloader");
-  const progressFill = document.querySelector(".nd-boot-fill");
-  const progressText = document.querySelector("[data-boot-percent]");
-  const progressTrack = document.querySelector(".nd-boot-track");
-  const statusText = document.querySelector("[data-boot-status]");
-  const skipBoot = document.querySelector("[data-boot-skip]");
-  if (preloader) {
-    const images = Array.from(document.images).filter(img => img.loading !== "lazy");
-    let loadedImages = images.filter(img => img.complete).length;
-    let windowLoaded = document.readyState === "complete";
-    let fontsReady = !document.fonts;
-    const updateBoot = () => {
-      const imagePart = images.length ? loadedImages / images.length : 1;
-      const value = Math.min(99, Math.round(imagePart * 55 + (windowLoaded ? 30 : 0) + (fontsReady ? 15 : 0)));
-      root.style.setProperty("--nd-boot-progress", value + "%");
-      if (progressText) progressText.textContent = String(value).padStart(2, "0") + "%";
-      if (progressTrack) progressTrack.setAttribute("aria-valuenow", String(value));
-      if (statusText) statusText.textContent = !windowLoaded ? "LOADING ASSETS" : !fontsReady ? "CALIBRATING TYPE" : "SYSTEM CHECK";
-      if (windowLoaded && fontsReady && loadedImages >= images.length) {
-        root.style.setProperty("--nd-boot-progress", "100%");
-        if (progressText) progressText.textContent = "100%";
-        if (progressTrack) progressTrack.setAttribute("aria-valuenow", "100");
-        if (statusText) statusText.textContent = "SYSTEM READY";
-        requestAnimationFrame(() => requestAnimationFrame(() => preloader.classList.add("is-done")));
-      }
-    };
-    images.forEach(img => {
-      if (img.complete) return;
-      img.addEventListener("load", () => { loadedImages++; updateBoot(); }, { once: true });
-      img.addEventListener("error", () => { loadedImages++; updateBoot(); }, { once: true });
-    });
-    window.addEventListener("load", () => { windowLoaded = true; updateBoot(); }, { once: true });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fontsReady = true; updateBoot(); });
-    if (skipBoot) skipBoot.addEventListener("click", () => preloader.classList.add("is-done"));
-    updateBoot();
-    window.setTimeout(() => preloader.classList.add("is-done"), 9000);
-  }
+  // Preloader lifecycle is owned by nextdev-awwwards.js.
 
   // Original CSS-rendered aerospace/turbine-inspired hero artwork.
   const hero = document.querySelector(".hero");
@@ -238,65 +201,6 @@
     }
   });
 
-  // Project rail controls, progress and mouse-drag navigation.
-  const projectRail = document.getElementById("projectRail");
-  if (projectRail) {
-    const projectCards = Array.from(projectRail.querySelectorAll(".project-slide"));
-    const railNext = document.getElementById("railNext");
-    const railProgress = document.getElementById("railProgress");
-    const railCount = document.getElementById("railCount");
-    let dragStart = null, dragMoved = false, suppressClickUntil = 0;
-    const syncRail = () => {
-      const max = Math.max(0, projectRail.scrollWidth - projectRail.clientWidth);
-      const progress = max ? projectRail.scrollLeft / max : 0;
-      root.style.setProperty("--nd-rail-progress", (progress * 100).toFixed(1) + "%");
-      if (railProgress) railProgress.style.width = (progress * 100).toFixed(1) + "%";
-      if (railCount && projectCards.length) {
-        const center = projectRail.scrollLeft + projectRail.clientWidth / 2;
-        let nearest = 0, distance = Infinity;
-        projectCards.forEach((card, index) => {
-          const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-          const current = Math.abs(cardCenter - center);
-          if (current < distance) { distance = current; nearest = index; }
-        });
-        railCount.textContent = String(nearest + 1).padStart(2, "0") + " / " + String(projectCards.length).padStart(2, "0");
-      }
-      if (railNext) railNext.disabled = max < 8 || projectRail.scrollLeft >= max - 8;
-    };
-    if (railNext) railNext.addEventListener("click", () => {
-      const first = projectCards[0];
-      if (!first) return;
-      projectRail.scrollBy({ left: first.getBoundingClientRect().width + 16, behavior: reduceMotion ? "auto" : "smooth" });
-    });
-    projectRail.addEventListener("scroll", syncRail, { passive: true });
-    window.addEventListener("resize", syncRail, { passive: true });
-    projectRail.addEventListener("pointerdown", event => {
-      if (event.pointerType !== "mouse" || projectRail.scrollWidth <= projectRail.clientWidth + 4) return;
-      dragStart = { x: event.clientX, scroll: projectRail.scrollLeft, id: event.pointerId };
-      dragMoved = false;
-    });
-    projectRail.addEventListener("pointermove", event => {
-      if (!dragStart || event.pointerId !== dragStart.id) return;
-      const delta = event.clientX - dragStart.x;
-      if (Math.abs(delta) > 5) dragMoved = true;
-      if (dragMoved) projectRail.scrollLeft = dragStart.scroll - delta;
-    });
-    const endDrag = event => {
-      if (!dragStart || (event.pointerId !== undefined && event.pointerId !== dragStart.id)) return;
-      if (dragMoved) suppressClickUntil = Date.now() + 220;
-      dragStart = null;
-      syncRail();
-    };
-    projectRail.addEventListener("pointerup", endDrag);
-    projectRail.addEventListener("pointercancel", endDrag);
-    window.addEventListener("pointerup", endDrag);
-    projectRail.addEventListener("click", event => {
-      if (Date.now() < suppressClickUntil) {
-        event.preventDefault();
-        event.stopPropagation();
-      }
-    }, true);
-    syncRail();
-  }
+  // Project rail interactions are owned by nextdev-awwwards.js.
 
 })();

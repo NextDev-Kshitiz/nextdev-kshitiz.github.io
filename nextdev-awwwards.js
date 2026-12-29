@@ -17,60 +17,72 @@
     };
   };
 
-  /* Preloader: never wait for slow remote assets; total choreography < 1.1s. */
+  /* Preloader: real resource milestones, with a short failsafe and skip control. */
   const preloader = $(".nd-preloader");
   const heroHeadline = $(".hero-headline");
   let bootClosed = false;
+  const setBootProgress = value => {
+    const safe = Math.max(0, Math.min(100, Math.round(value)));
+    const text = $("[data-boot-percent]", preloader);
+    const fill = $(".nd-boot-fill", preloader);
+    const track = $(".nd-boot-track", preloader);
+    if (text) text.textContent = String(safe).padStart(2, "0") + "%";
+    if (fill) fill.style.transform = "scaleX(" + (safe / 100) + ")";
+    if (track) track.setAttribute("aria-valuenow", String(safe));
+  };
   const closeBoot = (skipped = false) => {
     if (!preloader || bootClosed) return;
     bootClosed = true;
     if (skipped) {
       try { sessionStorage.setItem("nextdev-intro-seen", "1"); } catch (_) {}
+      preloader.classList.add("nd-boot-instant");
     }
-    if (skipped) preloader.classList.add("nd-boot-instant");
     preloader.classList.add("is-done");
     preloader.setAttribute("aria-hidden", "true");
     preloader.inert = true;
-    window.setTimeout(() => {
-      if (heroHeadline) heroHeadline.classList.add("nd-headline-visible");
-    }, skipped || reduce ? 0 : 40);
+    if (heroHeadline) heroHeadline.classList.add("nd-headline-visible");
   };
   if (preloader) {
     const skip = $("[data-boot-skip]", preloader);
-    let started = 0, raf = 0;
     const alreadySeen = (() => { try { return sessionStorage.getItem("nextdev-intro-seen") === "1"; } catch (_) { return false; } })();
     if (reduce || alreadySeen) {
-      preloader.classList.add("nd-boot-instant");
-      preloader.classList.add("is-done");
+      preloader.classList.add("nd-boot-instant", "is-done");
       preloader.setAttribute("aria-hidden", "true");
       preloader.inert = true;
       if (heroHeadline) heroHeadline.classList.add("nd-headline-visible");
     } else {
-      const duration = 470;
       preloader.classList.add("nd-boot-revealed");
-      const tick = time => {
-        if (bootClosed) return;
-        if (!started) started = time;
-        const p = Math.min(1, (time - started) / duration);
-        const eased = 1 - Math.pow(1 - p, 3);
-        const value = Math.round(eased * 100);
-        const text = $("[data-boot-percent]", preloader);
-        const fill = $(".nd-boot-fill", preloader);
-        const track = $(".nd-boot-track", preloader);
+      const criticalImages = Array.from(document.images).filter(img => img.loading !== "lazy");
+      let imageDone = criticalImages.filter(img => img.complete).length;
+      let fontsDone = !document.fonts || document.fonts.status === "loaded";
+      let windowDone = document.readyState === "complete";
+      const update = () => {
+        const imageRatio = criticalImages.length ? imageDone / criticalImages.length : 1;
+        const value = 8 + imageRatio * 52 + (fontsDone ? 24 : 0) + (windowDone ? 16 : 0);
+        setBootProgress(value);
         const status = $("[data-boot-status]", preloader);
-        if (text) text.textContent = String(value).padStart(2, "0") + "%";
-        if (fill) fill.style.transform = "scaleX(" + (value / 100) + ")";
-        if (track) track.setAttribute("aria-valuenow", String(value));
-        if (status) status.textContent = value === 100 ? "SYSTEM READY" : "LOADING ASSETS";
-        if (p < 1) raf = requestAnimationFrame(tick);
-        else window.setTimeout(() => closeBoot(false), 90);
+        if (status) status.textContent = value >= 100 ? "SYSTEM READY" : "LOADING CORE RESOURCES";
+        if (value >= 100) window.setTimeout(() => closeBoot(false), 90);
       };
-      raf = requestAnimationFrame(tick);
-      if (skip) skip.addEventListener("click", () => {
-        if (raf) cancelAnimationFrame(raf);
-        closeBoot(true);
+      criticalImages.forEach(img => {
+        if (img.complete) return;
+        const finish = () => { imageDone++; update(); };
+        img.addEventListener("load", finish, { once: true });
+        img.addEventListener("error", finish, { once: true });
       });
-      window.setTimeout(() => closeBoot(false), 720);
+      if (document.fonts && !fontsDone) document.fonts.ready.then(() => { fontsDone = true; update(); });
+      if (!windowDone) window.addEventListener("load", () => { windowDone = true; update(); }, { once: true });
+      setBootProgress(8);
+      update();
+      if (skip) skip.addEventListener("click", () => closeBoot(true));
+      window.setTimeout(() => {
+        if (!bootClosed) {
+          const status = $("[data-boot-status]", preloader);
+          if (status) status.textContent = "CONTINUING — SLOW ASSETS SKIPPED";
+          setBootProgress(96);
+          closeBoot(false);
+        }
+      }, 950);
     }
   } else if (heroHeadline) {
     heroHeadline.classList.add("nd-headline-visible");
