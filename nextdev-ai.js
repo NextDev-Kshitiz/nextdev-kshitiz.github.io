@@ -1,189 +1,58 @@
-// NextDevelopers AI — High-Converting Promo & Visitor Engagement Widget
-// Add to any page: <script src="nextdev-ai.js"></script>
-
-(function () {
-    const PITCHES = {
-        why: "NextDevelopers is where you go from watching tutorials to building real-world projects, attending live classes, and shipping your own portfolio—all with Team Revenge!",
-        courses: "Level up fast with hands-on Courses at nextdevelopers.in/courses.html—Python, Web Dev, and real project building.",
-        live: "Don't learn alone! Join our interactive Live Classes at nextdevelopers.in/liveclasses.html and get direct guidance.",
-        portfolio: "See what our developers are building at nextdevelopers.in/Portfolio.html—and get inspired to launch your own!",
-        join: "Ready to start? Jump into our developer community at nextdevelopers.in/nexus.html and create your free profile!"
-    };
-
-    const style = document.createElement("style");
-    style.textContent = `
-        @keyframes ndPulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(99,102,241,0.7); }
-            50% { box-shadow: 0 0 0 14px rgba(99,102,241,0); }
-        }
-        #nd-ai-wrap {
-            position: fixed; bottom: 22px; right: 22px; z-index: 99999;
-            font-family: system-ui, -apple-system, sans-serif;
-        }
-        #nd-ai-nudge {
-            position: absolute; bottom: 72px; right: 0; width: 240px;
-            background: rgba(15, 23, 42, 0.92); backdrop-filter: blur(12px);
-            color: #f8fafc; padding: 12px 14px; border-radius: 14px;
-            border: 1px solid rgba(99,102,241,0.5); font-size: 13px;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.45); cursor: pointer;
-            display: none; animation: ndFadeIn 0.3s ease;
-        }
-        #nd-ai-toggle {
-            width: 60px; height: 60px; border-radius: 50%; border: none;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899);
-            color: #fff; font-size: 26px; cursor: pointer;
-            animation: ndPulse 2.2s infinite;
-            display: flex; align-items: center; justify-content: center;
-        }
-        #nd-ai-box {
-            position: absolute; bottom: 76px; right: 0;
-            width: 355px; max-width: calc(100vw - 32px); height: 480px;
-            background: rgba(15, 23, 42, 0.95); backdrop-filter: blur(16px);
-            color: #f8fafc; border: 1px solid rgba(139,92,246,0.45);
-            border-radius: 18px; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-            display: none; flex-direction: column; overflow: hidden;
-        }
-        #nd-ai-header {
-            padding: 14px 16px;
-            background: linear-gradient(135deg, #2563eb, #7c3aed);
-            display: flex; justify-content: space-between; align-items: center;
-        }
-        #nd-ai-header strong { font-size: 15px; display: block; }
-        #nd-ai-header small { font-size: 11px; opacity: 0.9; }
-        #nd-ai-close { background: none; border: none; color: #fff; font-size: 20px; cursor: pointer; }
-        #nd-ai-messages {
-            flex: 1; padding: 12px; overflow-y: auto;
-            display: flex; flex-direction: column; gap: 10px; font-size: 13.5px; line-height: 1.45;
-        }
-        .nd-msg { padding: 10px 12px; border-radius: 12px; max-width: 86%; }
-        .nd-bot { background: #1e293b; align-self: flex-start; border-bottom-left-radius: 4px; border: 1px solid #334155; }
-        .nd-user { background: linear-gradient(135deg, #2563eb, #7c3aed); align-self: flex-end; border-bottom-right-radius: 4px; }
-        #nd-ai-chips {
-            padding: 8px 10px; display: flex; flex-wrap: wrap; gap: 6px;
-            border-top: 1px solid #1e293b; background: rgba(15,23,42,0.8);
-        }
-        .nd-chip {
-            padding: 5px 10px; border-radius: 999px; border: 1px solid #4f46e5;
-            background: rgba(79,70,229,0.18); color: #c7d2fe; font-size: 12px;
-            cursor: pointer; transition: 0.2s;
-        }
-        .nd-chip:hover { background: #4f46e5; color: #fff; }
-        #nd-ai-form { display: flex; padding: 10px; gap: 8px; border-top: 1px solid #334155; }
-        #nd-ai-input {
-            flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid #334155;
-            background: #1e293b; color: #fff; outline: none; font-size: 13.5px;
-        }
-        #nd-ai-send {
-            padding: 9px 14px; border-radius: 10px; border: none;
-            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
-            color: #fff; font-weight: 600; cursor: pointer;
-        }
-    `;
-    document.head.appendChild(style);
-
-    const wrap = document.createElement("div");
-    wrap.id = "nd-ai-wrap";
-    wrap.innerHTML = `
-        <div id="nd-ai-nudge">Want to build real projects &amp; level up? Ask me about <strong>NextDevelopers</strong>!</div>
-        <div id="nd-ai-box">
-            <div id="nd-ai-header">
-                <div><strong>NextDevelopers AI</strong><small>Your Guide to Coding &amp; Projects</small></div>
-                <button id="nd-ai-close">&times;</button>
-            </div>
-            <div id="nd-ai-messages">
-                <div class="nd-msg nd-bot">
-                    Hey! Welcome to <strong>NextDevelopers</strong>. Pick a topic below or ask me anything about our courses, live classes, and projects!
-                </div>
-            </div>
-            <div id="nd-ai-chips">
-                <button class="nd-chip" data-key="why">Why NextDev?</button>
-                <button class="nd-chip" data-key="courses">Courses</button>
-                <button class="nd-chip" data-key="live">Live Classes</button>
-                <button class="nd-chip" data-key="portfolio">Portfolio</button>
-                <button class="nd-chip" data-key="share">Share Site</button>
-            </div>
-            <form id="nd-ai-form">
-                <input id="nd-ai-input" type="text" placeholder="Ask about NextDevelopers..." required />
-                <button id="nd-ai-send" type="submit">Send</button>
-            </form>
-        </div>
-        <button id="nd-ai-toggle" title="NextDevelopers AI">&#9889;</button>
-    `;
-    document.body.appendChild(wrap);
-
-    const box = document.getElementById("nd-ai-box");
-    const nudge = document.getElementById("nd-ai-nudge");
-    const msgs = document.getElementById("nd-ai-messages");
-    const input = document.getElementById("nd-ai-input");
-
-    setTimeout(() => {
-        if (box.style.display !== "flex") nudge.style.display = "block";
-    }, 3000);
-
-    function openBox() {
-        nudge.style.display = "none";
-        box.style.display = "flex";
-    }
-
-    document.getElementById("nd-ai-toggle").addEventListener("click", () => {
-        box.style.display === "flex" ? (box.style.display = "none") : openBox();
-    });
-    nudge.addEventListener("click", openBox);
-    document.getElementById("nd-ai-close").addEventListener("click", () => (box.style.display = "none"));
-
-    function addMsg(text, isUser) {
-        const div = document.createElement("div");
-        div.className = `nd-msg ${isUser ? "nd-user" : "nd-bot"}`;
-        div.textContent = text;
-        msgs.appendChild(div);
-        msgs.scrollTop = msgs.scrollHeight;
-    }
-
-    document.querySelectorAll(".nd-chip").forEach((chip) => {
-        chip.addEventListener("click", async () => {
-            const key = chip.getAttribute("data-key");
-            if (key === "share") {
-                if (navigator.share) {
-                    await navigator.share({ title: "NextDevelopers", url: "https://nextdevelopers.in" });
-                } else {
-                    navigator.clipboard.writeText("https://nextdevelopers.in");
-                    addMsg("Link copied! Share https://nextdevelopers.in with your friends!", false);
-                }
-                return;
-            }
-            addMsg(chip.textContent, true);
-            setTimeout(() => addMsg(PITCHES[key], false), 200);
-        });
-    });
-
-    // Backend endpoint (never put any API key in this frontend file)
-    const API_ENDPOINT = "/api/chat";
-
-    document.getElementById("nd-ai-form").addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const q = input.value.trim();
-        if (!q) return;
-        addMsg(q, true);
-        input.value = "";
-
-        try {
-            const res = await fetch(API_ENDPOINT, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ message: q })
-            });
-            if (!res.ok) throw new Error("Backend unavailable");
-            const data = await res.json();
-            addMsg(data.reply, false);
-        } catch {
-            // Graceful fallback if backend is not running yet
-            const low = q.toLowerCase();
-            let reply = PITCHES.why;
-            if (low.includes("course") || low.includes("learn")) reply = PITCHES.courses;
-            else if (low.includes("live") || low.includes("class")) reply = PITCHES.live;
-            else if (low.includes("portfolio") || low.includes("project")) reply = PITCHES.portfolio;
-            else if (low.includes("join") || low.includes("nexus") || low.includes("sign")) reply = PITCHES.join;
-            addMsg(reply, false);
-        }
-    });
+// NextDev AI — responsive, lightweight chat widget.
+// Configure window.NEXTDEV_AI_API_URL before this file if the API is hosted separately.
+// Stateless by design: no conversation history is stored.
+(() => {
+  if (window.__NEXTDEV_AI_WIDGET__) return;
+  window.__NEXTDEV_AI_WIDGET__ = true;
+  const API_ENDPOINT = window.NEXTDEV_AI_API_URL || "/api/chat";
+  const css = document.createElement("style");
+  css.textContent = `
+  #ndai{--blue:#2457df;position:fixed;right:22px;bottom:22px;z-index:99999;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#f8fafc}
+  #ndai *{box-sizing:border-box}
+  #ndai-launch{width:60px;height:60px;border:0;border-radius:20px;background:linear-gradient(145deg,#3475ff,#173a9c);color:#fff;font-size:25px;cursor:pointer;box-shadow:0 12px 36px #173a9c66;transition:.2s}
+  #ndai-launch:hover{transform:translateY(-3px)}
+  #ndai-panel{display:none;position:absolute;right:0;bottom:74px;width:390px;max-width:calc(100vw - 28px);height:min(590px,calc(100vh - 120px));min-height:410px;overflow:hidden;flex-direction:column;border:1px solid #ffffff20;border-radius:23px;background:#0b1020;box-shadow:0 28px 90px #020617aa}
+  #ndai-panel.open{display:flex;animation:ndai-in .2s ease}
+  @keyframes ndai-in{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+  #ndai-head{display:flex;align-items:center;justify-content:space-between;padding:17px;background:radial-gradient(ellipse at 10% 0%,#2457df66,transparent 65%),#111a32;border-bottom:1px solid #ffffff14}
+  .ndai-brand{display:flex;align-items:center;gap:11px}.ndai-mark{width:41px;height:41px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,#3b82f6,#2457df);font-size:20px}
+  .ndai-name{font-size:15px;font-weight:800}.ndai-status{font-size:11px;color:#aab8d3;margin-top:3px}.ndai-dot{display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:#34d399}
+  .ndai-actions{display:flex;gap:7px}.ndai-icon{width:33px;height:33px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff0a;color:#dbeafe;font-size:17px;cursor:pointer}
+  #ndai-messages{flex:1;overflow:auto;padding:16px 14px;scroll-behavior:smooth}
+  .ndai-welcome{padding:15px;margin-bottom:14px;border:1px solid #ffffff12;border-radius:16px;background:linear-gradient(135deg,#172344,#111a2d)}
+  .ndai-kicker{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#8db0ff;margin-bottom:8px}.ndai-welcome h3{font-size:19px;line-height:1.25;margin:0 0 7px}.ndai-welcome p{font-size:12px;line-height:1.6;color:#aebbd2;margin:0}
+  .ndai-msg{max-width:88%;padding:11px 13px;margin:10px 0;border-radius:15px;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+  .ndai-bot{background:#172033;border:1px solid #ffffff10;color:#e2e8f0;border-bottom-left-radius:5px}.ndai-user{margin-left:auto;background:linear-gradient(135deg,#2457df,#315fca);color:white;border-bottom-right-radius:5px}.ndai-error{background:#321a24;border-color:#7f1d1d;color:#fecaca}
+  .ndai-typing{display:flex;gap:5px;align-items:center}.ndai-typing i{width:6px;height:6px;border-radius:50%;background:#9db0d0;animation:ndai-pulse .9s infinite alternate}.ndai-typing i:nth-child(2){animation-delay:.2s}.ndai-typing i:nth-child(3){animation-delay:.4s}@keyframes ndai-pulse{to{opacity:.3;transform:translateY(-3px)}}
+  #ndai-chips{display:flex;gap:7px;overflow:auto;padding:10px 13px;border-top:1px solid #ffffff0d}#ndai-chips button{white-space:nowrap;border:1px solid #33456b;border-radius:99px;background:#111c35;color:#c4d5ff;padding:7px 10px;font-size:11px;cursor:pointer}
+  #ndai-form{display:flex;gap:8px;padding:12px;background:#0b1020;border-top:1px solid #ffffff12}#ndai-input{min-width:0;flex:1;border:1px solid #334155;border-radius:13px;background:#151e31;color:#fff;padding:12px;font:inherit;font-size:13px;outline:none}#ndai-input:focus{border-color:#4c7df0;box-shadow:0 0 0 3px #2457df25}#ndai-input::placeholder{color:#71809b}
+  #ndai-send{width:44px;border:0;border-radius:13px;background:#2457df;color:white;font-size:17px;cursor:pointer}#ndai-send:disabled{opacity:.45;cursor:wait}.ndai-foot{text-align:center;padding:0 10px 10px;color:#64748b;font-size:10px;background:#0b1020}
+  @media(max-width:480px){#ndai{right:13px;bottom:13px}#ndai-panel{right:-3px;bottom:70px;width:calc(100vw - 20px);max-width:calc(100vw - 20px);height:min(640px,calc(100dvh - 95px))}#ndai-launch{width:56px;height:56px}}
+  @media(prefers-reduced-motion:reduce){#ndai-panel.open{animation:none}.ndai-typing i{animation:none}}
+  `;
+  document.head.appendChild(css);
+  const root=document.createElement("div");root.id="ndai";
+  root.innerHTML=`
+    <section id="ndai-panel" role="dialog" aria-label="NextDev AI chat">
+      <header id="ndai-head"><div class="ndai-brand"><div class="ndai-mark">✦</div><div><div class="ndai-name">NextDev AI</div><div class="ndai-status"><span class="ndai-dot"></span>Ready to build something?</div></div></div>
+      <div class="ndai-actions"><button class="ndai-icon" id="ndai-reset" type="button" aria-label="New chat" title="New chat">↻</button><button class="ndai-icon" id="ndai-close" type="button" aria-label="Close chat">×</button></div></header>
+      <main id="ndai-messages" aria-live="polite"><div class="ndai-welcome"><div class="ndai-kicker">NEXTDEV INTELLIGENCE</div><h3>Ideas into something real.</h3><p>Explore coding, technology, projects, and the next thing you can build.</p></div><div class="ndai-msg ndai-bot">Hey! I'm NextDev AI. What are we exploring today?</div></main>
+      <div id="ndai-chips"><button type="button" data-prompt="What is NextDev?">What is NextDev?</button><button type="button" data-prompt="Suggest a beginner-friendly coding project.">Project ideas</button><button type="button" data-prompt="Help me choose a web development learning path.">Learning path</button></div>
+      <form id="ndai-form"><input id="ndai-input" maxlength="4000" autocomplete="off" placeholder="Message NextDev AI..." aria-label="Message NextDev AI" required><button id="ndai-send" type="submit" aria-label="Send message">➤</button></form>
+      <div class="ndai-foot">Fresh session · Chat history is not saved</div>
+    </section><button id="ndai-launch" type="button" aria-label="Open NextDev AI" aria-expanded="false">✦</button>`;
+  document.body.appendChild(root);
+  const panel=root.querySelector("#ndai-panel"),launch=root.querySelector("#ndai-launch"),input=root.querySelector("#ndai-input"),messages=root.querySelector("#ndai-messages"),send=root.querySelector("#ndai-send");
+  let busy=false;
+  const open=()=>{panel.classList.add("open");launch.setAttribute("aria-expanded","true");input.focus()};
+  const close=()=>{panel.classList.remove("open");launch.setAttribute("aria-expanded","false")};
+  function add(text,role,error=false){const el=document.createElement("div");el.className="ndai-msg "+(role==="user"?"ndai-user":"ndai-bot")+(error?" ndai-error":"");el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el}
+  function reset(){messages.replaceChildren();const w=document.createElement("div");w.className="ndai-welcome";w.innerHTML='<div class="ndai-kicker">FRESH SESSION</div><h3>What shall we create?</h3><p>No conversation history is stored.</p>';messages.appendChild(w);add("Fresh session ready. Ask me anything.","bot");input.focus()}
+  async function ask(raw){const prompt=raw.trim();if(!prompt||busy)return;add(prompt,"user");input.value="";busy=true;send.disabled=true;const dots=document.createElement("div");dots.className="ndai-msg ndai-bot ndai-typing";dots.setAttribute("aria-label","NextDev AI is thinking");dots.innerHTML="<i></i><i></i><i></i>";messages.appendChild(dots);messages.scrollTop=messages.scrollHeight;const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),45000);
+    try{const response=await fetch(API_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:prompt}),signal:controller.signal});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(data.error||"AI service is temporarily unavailable.");if(typeof data.reply!=="string"||!data.reply.trim())throw new Error("The AI returned an empty response.");dots.remove();add(data.reply.trim(),"bot")}
+    catch(err){dots.remove();const msg=err.name==="AbortError"?"The request timed out. Please try again.":(err.message||"Could not connect to NextDev AI.");add(msg+" If this continues, the AI backend may not be deployed or connected yet.","bot",true)}
+    finally{clearTimeout(timer);busy=false;send.disabled=false;input.focus()}}
+  launch.addEventListener("click",()=>panel.classList.contains("open")?close():open());root.querySelector("#ndai-close").addEventListener("click",close);root.querySelector("#ndai-reset").addEventListener("click",reset);
+  root.querySelector("#ndai-form").addEventListener("submit",e=>{e.preventDefault();ask(input.value)});root.querySelectorAll("[data-prompt]").forEach(b=>b.addEventListener("click",()=>ask(b.dataset.prompt||"")));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open"))close()});
 })();
