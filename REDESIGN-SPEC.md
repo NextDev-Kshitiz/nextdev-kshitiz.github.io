@@ -64,3 +64,26 @@ Create an original, high-end, technical and experimental digital experience for 
 - Check console/network errors and confirm all local image/font assets load.
 - Confirm performance on a low-memory device and verify reduced-motion behavior.
 - Review the GitHub Pages preview before merging. The redesign branch is intentionally not merged or deployed by this change.
+
+
+## Courses / learning experience — 2026-12-29
+
+### Implemented on `redesign/nextdev-cinematic-v1`
+- Connected all six learning-path cards and the four-step roadmap to a reusable lesson page.
+- Added `lesson.html`, `lesson.css`, and `lesson.js`.
+- Added six first lessons: Digital Foundations, How the Web Works, Logic & Programming, AI Explained Simply, Everyday Productivity, and Creative Technology.
+- Each lesson includes a plain-language explanation, an everyday analogy, quick-reference notes, a real-world connection, and a short self-check quiz with feedback.
+- Kept the courses experience free of paid tiers and promotional pressure.
+- Added responsive lesson layout and reduced-motion styling.
+
+### Code-level checks completed
+- Confirmed all six lesson routes are linked from the course cards; roadmap routes are linked too.
+- Confirmed the referenced lesson files and existing navigation pages are present on this branch.
+- Parsed both `courses.js` and `lesson.js` successfully for JavaScript syntax.
+- Checked CSS brace balance and verified the reduced-motion rule is present.
+
+### Still required
+- Browser visual QA at desktop, tablet and narrow mobile sizes.
+- Test live interactions, keyboard navigation, mobile menu, quiz feedback and all route URLs in a browser.
+- Confirm local assets load in the deployed preview.
+- Do not merge to `main` until the browser review is complete.
