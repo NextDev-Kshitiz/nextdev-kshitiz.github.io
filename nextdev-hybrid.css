@@ -12,7 +12,7 @@
 .nd-f1-stage{position:sticky;top:21vh;height:56vh;max-height:540px;margin-top:18px;z-index:2;overflow:visible;transform-origin:center}
 .nd-f1-svg{transform:scale(var(--nd-f1-zoom,1)) rotate(var(--nd-f1-roll,0deg));transform-origin:center;transition:none}
 .nd-f1-car{filter:drop-shadow(0 8px 12px #11131822)}
-.nd-f1-footer{margin-top:48vh;padding-bottom:20px}
+.nd-f1-footer{position:absolute;left:0;right:0;bottom:24px;margin:0;padding-bottom:0}
 .nd-feature-card{transform-style:preserve-3d;will-change:transform;isolation:isolate}
 .nd-feature-card::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:var(--nd-card-spot,0);background:radial-gradient(260px circle at var(--nd-card-x,50%) var(--nd-card-y,50%),#2457df24,transparent 72%);transition:opacity .2s}
 .nd-feature-card>*{position:relative;z-index:1}
@@ -31,7 +31,7 @@
 @media(max-width:760px){
  .nd-f1-band{min-height:138vh;padding-top:50px}
  .nd-f1-stage{top:22vh;height:44vh;max-height:none}
- .nd-f1-footer{margin-top:34vh;flex-wrap:wrap;font-size:7px}
+ .nd-f1-footer{bottom:16px;flex-wrap:wrap;font-size:7px}
  .nd-interest-strip span{font-size:7px}
  .nd-lab-addon{grid-template-columns:1fr;gap:12px}
  .nd-lab-addon button{grid-column:1;justify-self:start}
