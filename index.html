@@ -6,9 +6,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://nextdev-ai-api.jainkshitiz310312.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="theme-color" content="#080b12">
-<meta name="description" content="NextDev is a student-built engineering and learning lab for software, systems, experiments and original projects. Learn, explore and build.">
+<meta name="description" content="NextDev is a student-built engineering and learning lab exploring software, systems, aerospace ideas and original projects. Learn, experiment and build.">
 <meta property="og:title" content="NextDev — Engineered to Be Different">
-<meta property="og:description" content="A student-built engineering and learning lab. Explore software, systems, experiments and original projects.">
+<meta property="og:description" content="A student-built engineering lab connecting software, systems thinking, aerospace curiosity and original projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nextdevelopers.in/">
 <meta name="twitter:card" content="summary_large_image">
@@ -27,6 +27,8 @@
   <link rel="stylesheet" href="nextdev-four-band.css">
 <link rel="stylesheet" href="nextdev-nd002.css">
 <link rel="stylesheet" href="nextdev-engagement.css">
+<link rel="stylesheet" href="nextdev-flightdeck.css">
+<link rel="stylesheet" href="nextdev-project-archive.css">
 </head>
 <body>
 <div class="nd-preloader" role="status" aria-live="polite" aria-label="Initialising NextDev">
@@ -46,10 +48,29 @@
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="NextDev home"><img src="logo.png" alt=""><span>NextDev<small>INDEPENDENT TECH SPACE</small></span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  <button class="nd-command-toggle" id="ndCommandToggle" type="button" aria-haspopup="dialog" aria-controls="ndCommand" aria-expanded="false"><span class="nd-command-toggle-label">COMMAND / MENU</span><span class="nd-command-toggle-mark" aria-hidden="true"><i></i><i></i></span></button>
   <nav id="mainNav" aria-label="Primary navigation">
-    <a href="#discover">Discover</a><a href="#founder">The maker</a><a href="#projects">Projects</a><a href="#lab">The lab</a><a href="#approach">Approach</a><a href="courses.html">Learn</a><a href="nexus.html">NEXUS</a><a href="NOS.html">ULTRON</a><a class="nav-admin" href="admin.html">Admin</a>
+    <a href="#discover">Discover</a><a href="#founder">The maker</a><a href="#projects">Projects</a><a href="#lab">The lab</a><a href="#approach">Approach</a><a href="courses.html">Learn</a><a href="nexus.html">NEXUS</a><a href="NOS.html">ULTRON</a>
   </nav>
 </header>
+<div class="nd-command-overlay" id="ndCommand" hidden>
+  <section class="nd-command-panel" role="dialog" aria-modal="true" aria-labelledby="ndCommandTitle" tabindex="-1">
+    <div class="nd-command-topline"><span>N/D — DESTINATION SELECTOR</span><button class="nd-command-close" type="button" data-command-close aria-label="Close command menu">×</button></div>
+    <div class="nd-command-heading"><h2 id="ndCommandTitle">Choose your<br><em>next frontier.</em></h2><p>FOUR WORLDS. ONE ENGINEERING UNIVERSE.</p></div>
+    <nav class="nd-command-grid" aria-label="NextDev worlds">
+      <a class="nd-command-link" data-command-link data-world="hangar" href="#projects"><span class="nd-command-link-number">01</span><span class="nd-command-link-copy"><strong>THE HANGAR</strong><small>Real projects, engineering decisions, build notes and working experiments.</small></span><span class="nd-command-link-arrow" aria-hidden="true">↗</span></a>
+      <a class="nd-command-link" data-command-link data-world="academy" href="courses.html"><span class="nd-command-link-number">02</span><span class="nd-command-link-copy"><strong>THE ACADEMY</strong><small>Free learning resources, structured paths and practical lessons.</small></span><span class="nd-command-link-arrow" aria-hidden="true">↗</span></a>
+      <a class="nd-command-link" data-command-link data-world="maker" href="#founder"><span class="nd-command-link-number">03</span><span class="nd-command-link-copy"><strong>THE MAKER</strong><small>The human story, engineering logbook and the vision behind NextDev.</small></span><span class="nd-command-link-arrow" aria-hidden="true">↗</span></a>
+      <a class="nd-command-link" data-command-link data-world="lab" href="#lab"><span class="nd-command-link-number">04</span><span class="nd-command-link-copy"><strong>THE LAB</strong><small>Interactive code, logic, simulations and experiments to explore.</small></span><span class="nd-command-link-arrow" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nd-command-footer"><span>FLIGHT DECK / NAVIGATION SYSTEM 001</span><a href="#connect" data-command-link>GO TO FINAL TRANSMISSION ↗</a></div>
+  </section>
+</div>
+<aside class="nd-scene-indicator" aria-label="Current page scene">
+  <span class="nd-scene-index" data-scene-index>01</span>
+  <span class="nd-scene-copy"><span class="nd-scene-label" data-scene-label>FLIGHT DECK</span><span class="nd-scene-track"><i data-scene-progress></i></span></span>
+  <a class="nd-scene-next" data-scene-next href="#discover" aria-label="Next scene: Orientation">↘</a>
+</aside>
 <main id="main-content">
 <section class="hero" id="home">
   <div class="hero-noise" aria-hidden="true"></div><div class="hero-aperture-grid" aria-hidden="true"></div>
@@ -76,7 +97,7 @@
   <div class="scene-label reveal"><span>02 / THE MAKER</span><span>PEOPLE BEFORE PIXELS</span></div>
   <div class="founder-layout">
     <div class="founder-image-wrap reveal"><div class="image-index">PORTRAIT / KJ-001</div><img src="founder.png" alt="Kshitiz Jain, founder of NextDev" loading="lazy" decoding="async"><span class="image-stamp">MAKE<br>THINGS<br>MATTER.</span></div>
-    <div class="founder-copy reveal"><p class="eyebrow dark"><i></i> THE PERSON BEHIND NEXTDEV</p><h2>Ideas are easy.<br><em>Building is the fun part.</em></h2><p class="founder-description">I'm Kshitiz — a student, developer and curious mind learning by making. NextDev is where that curiosity takes shape: one experiment, one project and one lesson at a time.</p><a href="https://kshitizjain-developer.github.io/kj-portfolio/" class="under-link" target="_blank" rel="noopener noreferrer">GET TO KNOW THE FOUNDER <i>↗</i></a><div class="founder-sign">KJ<span> / NEXTDEV</span></div></div>
+    <div class="founder-copy reveal"><p class="eyebrow dark"><i></i> THE PERSON BEHIND NEXTDEV</p><h2>Ideas are easy.<br><em>Building is the fun part.</em></h2><p class="founder-description">I'm Kshitiz — a student developer exploring how software, systems and aerospace engineering fit together. NextDev is where that curiosity becomes real: one experiment, one project and one lesson at a time.</p><a href="https://kshitizjain-developer.github.io/kj-portfolio/" class="under-link" target="_blank" rel="noopener noreferrer">GET TO KNOW THE FOUNDER <i>↗</i></a><div class="founder-sign">KJ<span> / NEXTDEV</span></div></div>
   </div>
 </section>
 <section class="projects scene" id="projects">
@@ -130,5 +151,7 @@
 <script src="nextdev-nd001.js" defer></script>
   <script src="nextdev-four-band.js" defer></script>
 <script src="nextdev-engagement.js" defer></script>
+<script src="nextdev-flightdeck.js" defer></script>
+<script src="nextdev-project-archive.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,76 @@
+/* NEXTDEV / FLIGHT DECK — command navigation + contextual scene index */
+:root{
+  --nd-fd-ink:#111318;
+  --nd-fd-paper:#f5f4ef;
+  --nd-fd-blue:#2457df;
+  --nd-fd-amber:#d97742;
+  --nd-fd-teal:#80a6a0;
+  --nd-fd-rule:#ffffff2b;
+  --nd-fd-mono:"DM Mono",monospace;
+  --nd-fd-display:"Space Grotesk",sans-serif;
+}
+.nd-command-toggle{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  min-height:42px;padding:0 15px;border:1px solid #ffffff45;background:transparent;
+  color:#f5f4ef;font:9px var(--nd-fd-mono);letter-spacing:.12em;
+  transition:background .2s,border-color .2s,color .2s;
+}
+.nd-command-toggle:hover{background:#f5f4ef;color:#111318;border-color:#f5f4ef}
+.nd-command-toggle:focus-visible,.nd-command-close:focus-visible,.nd-command-link:focus-visible,
+.nd-scene-next:focus-visible{outline:2px solid #8da8ff;outline-offset:4px}
+.nd-command-toggle-mark{display:grid;gap:4px;width:15px}
+.nd-command-toggle-mark i{display:block;height:1px;background:currentColor;transition:transform .2s}
+.nd-command-toggle[aria-expanded="true"] .nd-command-toggle-mark i:first-child{transform:translateY(2.5px) rotate(45deg)}
+.nd-command-toggle[aria-expanded="true"] .nd-command-toggle-mark i:last-child{transform:translateY(-2.5px) rotate(-45deg)}
+.nd-command-overlay[hidden]{display:none}
+.nd-command-overlay{position:fixed;inset:0;z-index:5000;display:grid;place-items:center;padding:clamp(14px,3vw,42px);background:#080b12f5;color:var(--nd-fd-paper);opacity:0;transition:opacity .22s ease}
+.nd-command-overlay.is-open{opacity:1}
+.nd-command-panel{position:relative;width:min(1180px,100%);max-height:min(850px,92svh);overflow:auto;padding:clamp(22px,5vw,64px);border:1px solid #ffffff35;background:#111722}
+.nd-command-panel:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:var(--nd-fd-blue)}
+.nd-command-topline{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid var(--nd-fd-rule);font:9px var(--nd-fd-mono);letter-spacing:.13em;color:#aab5c7}
+.nd-command-close{width:42px;height:42px;border:1px solid #ffffff50;background:transparent;color:#fff;font:22px/1 var(--nd-fd-display);cursor:pointer}
+.nd-command-close:hover{background:#fff;color:#111318}
+.nd-command-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:clamp(30px,5vw,62px) 0 34px}
+.nd-command-heading h2{max-width:700px;font:600 clamp(42px,8vw,94px)/.88 var(--nd-fd-display);letter-spacing:-.085em;color:#f5f4ef}
+.nd-command-heading h2 em{font-family:"Instrument Serif",Georgia,serif;font-weight:400;color:#9db5ff}
+.nd-command-heading p{max-width:210px;margin:0 0 5px;color:#aab5c7;font:11px/1.7 var(--nd-fd-mono)}
+.nd-command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--nd-fd-rule);border-left:1px solid var(--nd-fd-rule)}
+.nd-command-link{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 26px;align-items:start;gap:14px;min-height:150px;padding:clamp(18px,3vw,30px);border-right:1px solid var(--nd-fd-rule);border-bottom:1px solid var(--nd-fd-rule);color:#f5f4ef;transition:background .2s}
+.nd-command-link:hover{background:#ffffff0b}
+.nd-command-link::after{display:none}
+.nd-command-link-number{padding-top:5px;color:var(--world-accent,var(--nd-fd-blue));font:10px var(--nd-fd-mono)}
+.nd-command-link-copy strong{display:block;font:600 clamp(22px,3vw,34px)/1 var(--nd-fd-display);letter-spacing:-.055em}
+.nd-command-link-copy small{display:block;max-width:340px;margin-top:12px;color:#aab5c7;font:11px/1.65 "DM Sans",sans-serif}
+.nd-command-link-arrow{justify-self:end;color:var(--world-accent,var(--nd-fd-blue));font-size:19px;transition:transform .2s}
+.nd-command-link:hover .nd-command-link-arrow{transform:translate(3px,-3px)}
+.nd-command-link[data-world="hangar"]{--world-accent:#8da8ff}
+.nd-command-link[data-world="academy"]{--world-accent:#e3a071}
+.nd-command-link[data-world="maker"]{--world-accent:#c3c8ce}
+.nd-command-link[data-world="lab"]{--world-accent:#80a6a0}
+.nd-command-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:22px;color:#8794a8;font:9px var(--nd-fd-mono);letter-spacing:.1em}
+.nd-command-footer a{color:#dbe4ff;text-decoration:underline;text-underline-offset:4px}
+body.nd-command-open{overflow:hidden}
+.nd-scene-indicator{position:fixed;z-index:1200;right:clamp(12px,2vw,28px);bottom:20px;display:grid;grid-template-columns:auto minmax(95px,145px) 34px;align-items:center;gap:10px;min-height:48px;padding:8px 10px;border:1px solid #ffffff38;background:#111318ed;color:#f5f4ef;box-shadow:0 8px 30px #0002}
+.nd-scene-index{color:#9db5ff;font:11px var(--nd-fd-mono);font-variant-numeric:tabular-nums}
+.nd-scene-copy{display:grid;gap:4px;min-width:0}
+.nd-scene-label{overflow:hidden;color:#f5f4ef;font:8px var(--nd-fd-mono);letter-spacing:.1em;text-overflow:ellipsis;white-space:nowrap}
+.nd-scene-track{display:block;height:2px;background:#ffffff30}
+.nd-scene-track i{display:block;width:0;height:100%;background:#8da8ff;transition:width .25s ease}
+.nd-scene-next{display:grid;place-items:center;width:32px;height:32px;border:1px solid #ffffff45;color:#fff;font-size:16px}
+.nd-scene-next:hover{background:#f5f4ef;color:#111318}
+@media(max-width:760px){
+  .nd-command-toggle{width:42px;min-width:42px;padding:0}
+  .nd-command-toggle-label{display:none}
+  .nd-command-panel{padding:20px 16px}
+  .nd-command-heading{display:block;padding:30px 0 24px}
+  .nd-command-heading p{max-width:320px;margin-top:15px}
+  .nd-command-grid{grid-template-columns:1fr}
+  .nd-command-link{min-height:112px;padding:18px 14px;grid-template-columns:32px minmax(0,1fr) 22px}
+  .nd-command-link-copy strong{font-size:25px}
+  .nd-command-footer{align-items:flex-start;flex-direction:column}
+  .nd-scene-indicator{right:10px;bottom:10px;grid-template-columns:auto minmax(80px,110px) 32px;gap:8px;min-height:42px;padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .nd-command-overlay,.nd-command-toggle-mark i,.nd-command-link,.nd-command-link-arrow,
+  .nd-scene-track i{transition:none!important}
+}

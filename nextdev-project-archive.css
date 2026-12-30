@@ -1,0 +1,49 @@
+/* NEXTDEV / PROJECT ARCHIVE — quiet structure, useful interaction */
+.project-archive-tools{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:end;margin:34px 0 18px;padding:18px 0;border-top:1px solid var(--line,#deded8);border-bottom:1px solid var(--line,#deded8)}
+.project-telemetry{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.project-telemetry-item{display:flex;gap:8px;align-items:baseline;color:var(--muted,#777);font:500 10px/1.4 "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.project-telemetry-item strong{color:var(--ink,#111318);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.project-view-switch{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.project-view-switch button{border:1px solid var(--line,#deded8);background:transparent;color:var(--ink,#111318);padding:9px 12px;font:500 10px/1 "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.project-view-switch button[aria-pressed="true"]{background:var(--ink,#111318);border-color:var(--ink,#111318);color:#f5f4ef}
+.project-view-switch button:focus-visible,.project-archive-tools button:focus-visible{outline:2px solid #2457df;outline-offset:3px}
+.project-rail[data-view="grid"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;overflow:visible;scroll-snap-type:none}
+.project-rail[data-view="grid"] .project-slide{width:auto;min-width:0;flex:initial}
+.project-rail[data-view="grid"] .slide-art{min-height:250px}
+.project-rail[data-view="stack"]{display:flex;flex-direction:column;gap:0;overflow:visible;scroll-snap-type:none;padding:0 0 10px}
+.project-rail[data-view="stack"] .project-slide{width:100%;min-width:0;flex:initial;display:grid;grid-template-columns:minmax(170px,.65fr) minmax(0,1fr);align-items:center;gap:clamp(18px,4vw,52px);padding:18px 0;border-bottom:1px solid var(--line,#deded8)}
+.project-rail[data-view="stack"] .slide-top{grid-column:1/-1;margin:0}
+.project-rail[data-view="stack"] .slide-art{min-height:190px;grid-row:2}
+.project-rail[data-view="stack"] .slide-bottom{grid-row:2;align-self:center}
+.project-rail[data-view="stack"] .slide-bottom p{max-width:42ch}
+.project-rail[data-view="index"]{display:block;overflow:visible;scroll-snap-type:none}
+.project-rail[data-view="index"] .project-slide{width:100%;min-width:0;min-height:0;display:grid;grid-template-columns:52px minmax(0,1fr) minmax(120px,.45fr);gap:14px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line,#deded8);background:transparent}
+.project-rail[data-view="index"] .slide-top{display:contents}
+.project-rail[data-view="index"] .slide-top span:first-child{grid-column:1;grid-row:1;color:var(--muted,#777);font:10px "DM Mono",monospace}
+.project-rail[data-view="index"] .slide-top span:last-child{display:none}
+.project-rail[data-view="index"] .slide-art{display:none}
+.project-rail[data-view="index"] .slide-bottom{display:contents}
+.project-rail[data-view="index"] .slide-bottom>div{grid-column:2;grid-row:1}
+.project-rail[data-view="index"] .slide-bottom h3{margin:0 0 4px;font-size:clamp(17px,2vw,25px)}
+.project-rail[data-view="index"] .slide-bottom p{margin:0;font-size:12px}
+.project-rail[data-view="index"] .slide-status,.project-rail[data-view="index"] .slide-open{grid-column:3;grid-row:1;justify-self:end}
+.project-rail[data-view="index"] .slide-open{display:inline-grid;place-items:center;width:34px;height:34px;border:1px solid var(--line,#deded8);border-radius:50%}
+.project-rail[data-view="carousel"]{cursor:grab}
+.project-rail[data-view="carousel"].is-dragging{cursor:grabbing;scroll-behavior:auto;user-select:none}
+.project-rail[data-view="carousel"].is-dragging *{user-select:none}
+.project-archive-note{margin:12px 0 0;color:var(--muted,#777);font:10px/1.5 "DM Mono",monospace;letter-spacing:.07em;text-transform:uppercase}
+@media(max-width:760px){
+ .project-archive-tools{grid-template-columns:1fr;gap:14px}
+ .project-view-switch{justify-content:flex-start}
+ .project-view-switch button{padding:10px}
+ .project-rail[data-view="grid"]{grid-template-columns:1fr;gap:14px}
+ .project-rail[data-view="stack"] .project-slide{grid-template-columns:1fr;gap:12px}
+ .project-rail[data-view="stack"] .slide-top{grid-column:1}
+ .project-rail[data-view="stack"] .slide-art,.project-rail[data-view="stack"] .slide-bottom{grid-row:auto}
+ .project-rail[data-view="stack"] .slide-art{min-height:170px}
+ .project-rail[data-view="index"] .project-slide{grid-template-columns:38px minmax(0,1fr) auto;gap:9px}
+ .project-rail[data-view="index"] .slide-top span:first-child{font-size:8px}
+ .project-rail[data-view="index"] .slide-bottom p{max-width:36ch;font-size:11px}
+ .project-rail[data-view="index"] .slide-status{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.project-view-switch button{transition:none}}

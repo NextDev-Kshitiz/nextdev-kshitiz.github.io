@@ -1,0 +1,44 @@
+/* NEXTDEV / FIELD NOTES — aerospace learning interface */
+body.nd-learning-page{--paper:#080b12;--surface:#101722;--ink:#f2f5fa;--muted:#8d9aad;--line:#273244;--blue:#4778ff;background:var(--paper);color:var(--ink)}
+.nd-learning-page .topbar{background:#080b12;border-color:var(--line);backdrop-filter:none}
+.nd-learning-page .brand{color:#f2f5fa}.nd-learning-page .brand-mark{background:#f2f5fa;color:#080b12}.nd-learning-page .brand small{color:#8794a8}
+.nd-learning-page nav a{color:#a4afc0}.nd-learning-page nav a:hover,.nd-learning-page nav a[aria-current=page]{color:#91adff}
+.nd-learning-page main{max-width:1560px}
+.nd-learning-page .hero{position:relative;isolation:isolate;overflow:hidden;padding-top:clamp(88px,12vw,160px);border-color:var(--line)}
+.nd-learning-page .hero:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(115deg,#080b12 0%,#0b1322 62%,#101a2b 100%)}
+.nd-learning-page .hero:after{content:"";position:absolute;z-index:-1;right:-130px;top:8%;width:min(54vw,650px);aspect-ratio:1;border:1px solid #8da8ff35;border-radius:50%;background:repeating-conic-gradient(from 4deg,#ffffff0a 0deg 1deg,transparent 1deg 15deg),radial-gradient(circle at center,#8da8ff15 0 8%,transparent 8.5% 29%,#8da8ff12 29.5% 30%,transparent 30.5% 54%,#ffffff10 54.5% 55%,transparent 55.5%);box-shadow:inset 0 0 60px #4778ff12,0 0 100px #4778ff10;mask-image:radial-gradient(circle,#000 0 68%,transparent 69%);pointer-events:none}
+.nd-learning-page .hero-grid{position:relative;z-index:1;grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,80px)}
+.nd-learning-page .kicker,.nd-learning-page .eyebrow,.nd-learning-page .index,.nd-learning-page .tag,.nd-learning-page .meta{color:#91a5c5}
+.nd-learning-page .kicker:before{background:#7d9dff;box-shadow:0 0 12px #4778ff80}
+.nd-learning-page h1{color:#f5f7fb;font-size:clamp(60px,10.5vw,144px)}
+.nd-learning-page h1 em{color:#9db5ff}.nd-learning-page .hero-note{color:#b0bbca}
+.nd-learning-page .hero-meta{border-color:var(--line)}.nd-learning-page .hero-meta span{color:#9aa8bd}
+.nd-learning-page .section{border-color:var(--line)}.nd-learning-page .section-head h2{color:#f2f5fa}.nd-learning-page .section-head h2 em{color:#9db5ff}.nd-learning-page .section-head p{color:#9aa8bd}
+.nd-learning-page .track{background:linear-gradient(145deg,#121b29,#0d131d);border-color:#2b394d;position:relative;overflow:hidden}
+.nd-learning-page .track:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#4778ff,transparent 72%);opacity:.75}
+.nd-learning-page .track-top{border-color:#2b394d}.nd-learning-page .track h3{color:#f2f5fa}
+.nd-learning-page .track>p,.nd-learning-page .lesson-body{color:#aab6c7}.nd-learning-page .lesson{border-color:#2b394d}
+.nd-learning-page .lesson summary{color:#e9eef7}.nd-learning-page .lesson summary:after{color:#9db5ff}.nd-learning-page .lesson-body h4{color:#cbd8ef}
+.nd-learning-page pre{background:#070a10;border:1px solid #28364c;color:#b7c9ff}
+.nd-learning-page .note{background:#4778ff12;border-left-color:#7897ff;color:#c2ccdc}
+.nd-learning-page .practice article{background:#111a28;border-color:#2b394d}.nd-learning-page .practice b{color:#f2f5fa}
+.nd-learning-page .practice p,.nd-learning-page .method p{color:#aab6c7}.nd-learning-page .method{border-color:#2b394d}
+.nd-learning-page .method div{border-color:#2b394d}.nd-learning-page .method b{color:#f2f5fa}
+.nd-learning-page .footer{border-top:1px solid var(--line);color:#8e9bb0}.nd-learning-page .footer a{color:#f2f5fa}
+.nd-learning-page .nd-course-progress{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin:26px 0 0;padding:18px 20px;border:1px solid #2b394d;background:#0d1420}
+.nd-learning-page .nd-course-progress-label{font:9px var(--mono);letter-spacing:.13em;color:#a9b9d5}.nd-learning-page .nd-course-progress strong{font:600 14px var(--display);color:#f2f5fa}
+.nd-learning-page .nd-course-progress-track{grid-column:1/-1;height:3px;background:#ffffff20}.nd-learning-page .nd-course-progress-track span{display:block;width:0;height:100%;background:#8da8ff;transition:width .2s}
+.nd-learning-page .nd-course-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:0 0 18px}
+.nd-learning-page .nd-course-search{flex:1 1 240px;min-height:46px;padding:0 14px;border:1px solid #34435a;background:#0b111b;color:#f2f5fa;font:12px var(--mono);outline:none}
+.nd-learning-page .nd-course-search:focus{border-color:#8da8ff;box-shadow:0 0 0 2px #4778ff25}
+.nd-learning-page .nd-course-filters{display:flex;gap:7px;flex-wrap:wrap}
+.nd-learning-page .nd-course-filter{min-height:38px;padding:0 12px;border:1px solid #34435a;background:transparent;color:#aab6c7;font:9px var(--mono);letter-spacing:.08em;cursor:pointer}
+.nd-learning-page .nd-course-filter[aria-pressed=true]{background:#3157e8;border-color:#3157e8;color:white}
+.nd-learning-page .nd-lesson-done{display:inline-flex;align-items:center;gap:8px;margin:4px 0 0;padding:8px 10px;border:1px solid #34435a;background:transparent;color:#aab6c7;font:9px var(--mono);cursor:pointer}
+.nd-learning-page .nd-lesson-done:before{content:"";width:9px;height:9px;border:1px solid #8da8ff}
+.nd-learning-page .nd-lesson-done[aria-pressed=true]{border-color:#7897ff;color:#dce6ff;background:#4778ff14}
+.nd-learning-page .nd-lesson-done[aria-pressed=true]:before{background:#8da8ff;box-shadow:inset 0 0 0 2px #101722}
+.nd-learning-page .nd-empty-state{padding:25px;border:1px dashed #34435a;color:#aab6c7;font:11px var(--mono);text-align:center}
+@media(max-width:760px){.nd-learning-page .hero-grid{grid-template-columns:1fr}.nd-learning-page .hero:after{width:90vw;right:-48vw;top:27%;opacity:.65}.nd-learning-page .nd-course-tools{align-items:stretch}.nd-learning-page .nd-course-filters{width:100%}.nd-learning-page .nd-course-filter{flex:1}.nd-learning-page .nd-course-progress{padding:15px}.nd-learning-page .footer{flex-wrap:wrap}}
+@media(max-width:420px){.nd-learning-page h1{font-size:clamp(52px,15vw,72px)}.nd-learning-page .nd-course-filter{padding:0 8px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.nd-learning-page .nd-course-progress-track span{transition:none}}
