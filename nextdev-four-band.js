@@ -15,7 +15,7 @@
   // Restore the native system pointer. The previous custom crosshair is removed.
   document.querySelectorAll(".nd-cursor").forEach(node => node.remove());
 
-  // Recompose the existing content into four consecutive feature bands.
+  // Preserve the full editorial sequence inside one scroll-scrubbed composition.
   const shell = document.createElement("div");
   shell.className = "nd-four-band-shell";
   main.insertBefore(shell, hero);
