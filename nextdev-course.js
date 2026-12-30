@@ -18,7 +18,7 @@
   tools.className="nd-course-tools";
   tools.innerHTML='<input class="nd-course-search" type="search" placeholder="SEARCH FIELD NOTES…" aria-label="Search learning tracks"><div class="nd-course-filters" role="group" aria-label="Filter learning tracks"><button class="nd-course-filter" type="button" data-filter="all" aria-pressed="true">ALL</button><button class="nd-course-filter" type="button" data-filter="web" aria-pressed="false">WEB</button><button class="nd-course-filter" type="button" data-filter="logic" aria-pressed="false">LOGIC</button><button class="nd-course-filter" type="button" data-filter="ai" aria-pressed="false">AI</button><button class="nd-course-filter" type="button" data-filter="workflow" aria-pressed="false">TOOLS</button></div>';
   section.querySelector(".section-head").after(tools);
-  const count=progress.querySelector("[data-count]"),fill=progress.querySelector("[data-fill]"),bar=progress.querySelector('[role="progressbar]');
+  const count=progress.querySelector("[data-count]"),fill=progress.querySelector("[data-fill]"),bar=progress.querySelector('[role="progressbar"]');
   function save(){try{localStorage.setItem(storageKey,JSON.stringify(completed));}catch(_){}}
   function updateProgress(){
     const done=lessons.filter(item=>completed[item.id]).length;
