@@ -79,8 +79,46 @@
   `;
   shell.appendChild(speed);
 
+  // Four primary destinations sit above the preserved seven-project experiment reel.
+  const projectHeading = $(".projects-heading", projects);
+  const featureWrap = document.createElement("div");
+  featureWrap.className = "nd-feature-projects";
+  featureWrap.innerHTML = `
+    <div class="nd-feature-controls">
+      <button type="button" data-feature-prev aria-label="Previous featured projects">←</button>
+      <button type="button" data-feature-next aria-label="Next featured projects">→</button>
+    </div>
+    <div class="nd-feature-project-track" data-feature-track>
+      <a class="nd-feature-card" href="nexus.html"><small>01 / INTERACTIVE WORLD</small><span class="nd-feature-glyph">N/X</span><div class="nd-feature-bottom"><h3>NEXUS</h3><span>EXPLORE ↗</span></div></a>
+      <a class="nd-feature-card" href="NOS.html"><small>02 / SYSTEMS & SOFTWARE</small><span class="nd-feature-glyph">U.</span><div class="nd-feature-bottom"><h3>ULTRON</h3><span>EXPLORE ↗</span></div></a>
+      <a class="nd-feature-card" href="courses.html"><small>03 / LEARNING</small><span class="nd-feature-glyph">C/</span><div class="nd-feature-bottom"><h3>COURSES</h3><span>EXPLORE ↗</span></div></a>
+      <a class="nd-feature-card" href="liveclasses.html"><small>04 / LIVE LEARNING</small><span class="nd-feature-glyph">L.</span><div class="nd-feature-bottom"><h3>LIVE CLASSES</h3><span>EXPLORE ↗</span></div></a>
+    </div>
+  `;
+  if (projectHeading) projectHeading.after(featureWrap);
+  const moreLabel = document.createElement("p");
+  moreLabel.className = "nd-more-builds";
+  moreLabel.textContent = "MORE EXPERIMENTS / THE ORIGINAL NEXTDEV BUILDS";
+  const originalRail = $(".project-rail-wrap", projects);
+  if (originalRail) originalRail.before(moreLabel);
+  const featureTrack = $("[data-feature-track]", featureWrap);
+  let featureOffset = 0;
+  const featureStep = () => {
+    const card = $(".nd-feature-card", featureTrack);
+    return card ? card.getBoundingClientRect().width + 16 : 260;
+  };
+  const featureMax = () => Math.max(0, featureTrack.scrollWidth - featureWrap.clientWidth);
+  $("[data-feature-prev]", featureWrap).addEventListener("click", () => {
+    featureOffset = clamp(featureOffset - featureStep(), 0, featureMax());
+    featureTrack.style.transform = "translate3d(" + (-featureOffset) + "px,0,0)";
+  });
+  $("[data-feature-next]", featureWrap).addEventListener("click", () => {
+    featureOffset = clamp(featureOffset + featureStep(), 0, featureMax());
+    featureTrack.style.transform = "translate3d(" + (-featureOffset) + "px,0,0)";
+  });
+
   // Move the existing discover marquee after the four main bands; keep all its content.
-  if (marquee) main.insertBefore(marquee, main.children[main.children.length - 1]?.nextSibling || null);
+  if (marquee) main.insertBefore(marquee, shell.nextSibling);
 
   const car = $("#ndF1Car", speed);
   const revealRect = $("#ndBinaryRevealRect", speed);
@@ -91,8 +129,8 @@
   let flight = null;
   let flightStart = null;
   let flightEnd = null;
-  let current = { portrait: 0, car: 0 };
-  let target = { portrait: 0, car: 0 };
+  let current = { portrait: 0, car: 0, projects: 0 };
+  let target = { portrait: 0, car: 0, projects: 0 };
   let raf = 0, last = 0;
 
   if (heroFrame && founderImage && !reduce) {
@@ -122,6 +160,9 @@
     const start = speed.offsetTop - vh * .72;
     const end = speed.offsetTop + speed.offsetHeight * .72;
     target.car = smooth(clamp((y - start) / Math.max(1,end-start)));
+    const projectStart = projects.offsetTop - vh * .65;
+    const projectEnd = projects.offsetTop + projects.offsetHeight * .65;
+    target.projects = smooth(clamp((y - projectStart) / Math.max(1,projectEnd-projectStart)));
     if (!raf) raf = requestAnimationFrame(tick);
   }
   function paint() {
@@ -144,6 +185,9 @@
     if (car) car.setAttribute("transform","translate("+x.toFixed(2)+" 0)");
     const tail = x + 420;
     const width = clamp(1200-tail,0,1200);
+    const autoTravel = featureMax() * current.projects;
+    const combinedTravel = clamp(autoTravel + featureOffset, 0, featureMax());
+    if (featureTrack) featureTrack.style.transform = "translate3d(" + (-combinedTravel).toFixed(2) + "px,0,0)";
     if (revealRect) { revealRect.setAttribute("x",String(tail)); revealRect.setAttribute("width",String(width)); }
   }
   function tick(now) {
@@ -153,10 +197,12 @@
     const alpha = reduce ? 1 : 1-Math.exp(-dt/220);
     current.portrait += (target.portrait-current.portrait)*alpha;
     current.car += (target.car-current.car)*alpha;
+    current.projects += (target.projects-current.projects)*alpha;
     if (Math.abs(target.portrait-current.portrait)<.0005) current.portrait=target.portrait;
     if (Math.abs(target.car-current.car)<.0005) current.car=target.car;
+    if (Math.abs(target.projects-current.projects)<.0005) current.projects=target.projects;
     paint();
-    if (Math.abs(target.portrait-current.portrait)>.0005 || Math.abs(target.car-current.car)>.0005) raf=requestAnimationFrame(tick);
+    if (Math.abs(target.portrait-current.portrait)>.0005 || Math.abs(target.car-current.car)>.0005 || Math.abs(target.projects-current.projects)>.0005) raf=requestAnimationFrame(tick);
   }
   function refresh() { measurePortrait(); readScroll(); }
   if (reduce) {
