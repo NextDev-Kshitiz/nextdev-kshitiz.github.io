@@ -64,3 +64,11 @@ Create an original, high-end, technical and experimental digital experience for 
 - Check console/network errors and confirm all local image/font assets load.
 - Confirm performance on a low-memory device and verify reduced-motion behavior.
 - Review the GitHub Pages preview before merging. The redesign branch is intentionally not merged or deployed by this change.
+
+
+## Implementation continuation — 2026-12-30
+
+- Main-branch audit confirmed that `index.html` references the ND-003 engagement stylesheet and script, but those two assets are not present on `main`; the redesign work must restore them before preview.
+- Continue from the latest `main` snapshot on a dedicated redesign branch to avoid carrying the existing branch divergence into the release review.
+- Keep the existing lightweight CSS/JavaScript architecture, routes, AI integration, project content, and accessibility safeguards intact.
+- Do not describe the work as deployed or browser-verified until the preview has been checked at desktop and mobile sizes.
