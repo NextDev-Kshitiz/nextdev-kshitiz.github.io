@@ -37,6 +37,7 @@
 .nd-command-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--nd-fd-rule);border-left:1px solid var(--nd-fd-rule)}
 .nd-command-link{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 26px;align-items:start;gap:14px;min-height:150px;padding:clamp(18px,3vw,30px);border-right:1px solid var(--nd-fd-rule);border-bottom:1px solid var(--nd-fd-rule);color:#f5f4ef;transition:background .2s}
 .nd-command-link:hover{background:#ffffff0b}
+.nd-command-link::after{display:none}
 .nd-command-link-number{padding-top:5px;color:var(--world-accent,var(--nd-fd-blue));font:10px var(--nd-fd-mono)}
 .nd-command-link-copy strong{display:block;font:600 clamp(22px,3vw,34px)/1 var(--nd-fd-display);letter-spacing:-.055em}
 .nd-command-link-copy small{display:block;max-width:340px;margin-top:12px;color:#aab5c7;font:11px/1.65 "DM Sans",sans-serif}
