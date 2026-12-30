@@ -61,6 +61,8 @@
       const range = Math.max(1, flight.offsetHeight - innerHeight);
       const local = Math.min(1, Math.max(0, (scrollY - top) / range));
       root.style.setProperty("--nd-flight-progress", local.toFixed(4));
+      const flightValue = $("[data-flight-value]", flight);
+      if (flightValue) flightValue.textContent = String(Math.round(local * 100)).padStart(2, "0") + "%";
     }
     // Low-cost image-plane parallax in the project rail.
     $$(".project-card .card-art").forEach(art => {
