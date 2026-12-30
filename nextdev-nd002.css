@@ -51,3 +51,13 @@ html::after{
 }
 
 @media(min-width:901px){.nd-feature-controls{display:none!important}}
+
+/* Motorsport becomes its own dark instrument-bay chapter. */
+.nd-f1-band{background:#080b12!important;color:#f2f4f8!important;border-color:#ffffff22!important;isolation:isolate}
+.nd-f1-band::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.17;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,#000,transparent 92%)}
+.nd-f1-head,.nd-f1-stage,.nd-f1-footer{position:relative;z-index:1}
+.nd-f1-kicker{color:#9db5ff!important}
+.nd-f1-title{color:#f5f4ef!important}
+.nd-f1-title em{font-family:"Instrument Serif",Georgia,serif!important;font-style:italic!important;font-weight:400!important;letter-spacing:-.025em!important;color:#8da8ff!important}
+.nd-f1-meaning{color:#aab5c7!important}
+.nd-f1-footer{border-color:#ffffff26!important;color:#8995a8!important}
