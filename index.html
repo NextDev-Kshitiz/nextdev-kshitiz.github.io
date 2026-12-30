@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="nextdev-four-band.css">
 <link rel="stylesheet" href="nextdev-nd002.css">
 <link rel="stylesheet" href="nextdev-engagement.css">
+<link rel="stylesheet" href="nextdev-flightdeck.css">
 </head>
 <body>
 <div class="nd-preloader" role="status" aria-live="polite" aria-label="Initialising NextDev">
@@ -46,10 +47,29 @@
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="NextDev home"><img src="logo.png" alt=""><span>NextDev<small>INDEPENDENT TECH SPACE</small></span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fas fa-bars"></i></button>
+  <button class="nd-command-toggle" id="ndCommandToggle" type="button" aria-haspopup="dialog" aria-controls="ndCommand" aria-expanded="false"><span class="nd-command-toggle-label">COMMAND / MENU</span><span class="nd-command-toggle-mark" aria-hidden="true"><i></i><i></i></span></button>
   <nav id="mainNav" aria-label="Primary navigation">
     <a href="#discover">Discover</a><a href="#founder">The maker</a><a href="#projects">Projects</a><a href="#lab">The lab</a><a href="#approach">Approach</a><a href="courses.html">Learn</a><a href="nexus.html">NEXUS</a><a href="NOS.html">ULTRON</a>
   </nav>
 </header>
+<div class="nd-command-overlay" id="ndCommand" hidden>
+  <section class="nd-command-panel" role="dialog" aria-modal="true" aria-labelledby="ndCommandTitle" tabindex="-1">
+    <div class="nd-command-topline"><span>N/D — DESTINATION SELECTOR</span><button class="nd-command-close" type="button" data-command-close aria-label="Close command menu">×</button></div>
+    <div class="nd-command-heading"><h2 id="ndCommandTitle">Choose your<br><em>next frontier.</em></h2><p>FOUR WORLDS. ONE ENGINEERING UNIVERSE.</p></div>
+    <nav class="nd-command-grid" aria-label="NextDev worlds">
+      <a class="nd-command-link" data-command-link data-world="hangar" href="#projects"><span class="nd-command-link-number">01</span><span class="nd-command-link-copy"><strong>THE HANGAR</strong><small>Real projects, engineering decisions, build notes and working experiments.</small></span><span class="nd-command-link-arrow" aria-hidden="true">↗</span></a>
+      <a class="nd-command-link" data-command-link data-world="academy" href="courses.html"><span class="nd-command-link-number">02</span><span class="nd-command-link-copy"><strong>THE ACADEMY</strong><small>Free learning resources, structured paths and practical lessons.</small></span><span class="nd-command-link-arrow" aria-hidden="true">↗</span></a>
+      <a class="nd-command-link" data-command-link data-world="maker" href="#founder"><span class="nd-command-link-number">03</span><span class="nd-command-link-copy"><strong>THE MAKER</strong><small>The human story, engineering logbook and the vision behind NextDev.</small></span><span class="nd-command-link-arrow" aria-hidden="true">↗</span></a>
+      <a class="nd-command-link" data-command-link data-world="lab" href="#lab"><span class="nd-command-link-number">04</span><span class="nd-command-link-copy"><strong>THE LAB</strong><small>Interactive code, logic, simulations and experiments to explore.</small></span><span class="nd-command-link-arrow" aria-hidden="true">↗</span></a>
+    </nav>
+    <div class="nd-command-footer"><span>FLIGHT DECK / NAVIGATION SYSTEM 001</span><a href="#connect" data-command-link>GO TO FINAL TRANSMISSION ↗</a></div>
+  </section>
+</div>
+<aside class="nd-scene-indicator" aria-label="Current page scene">
+  <span class="nd-scene-index" data-scene-index>01</span>
+  <span class="nd-scene-copy"><span class="nd-scene-label" data-scene-label>FLIGHT DECK</span><span class="nd-scene-track"><i data-scene-progress></i></span></span>
+  <a class="nd-scene-next" data-scene-next href="#discover" aria-label="Next scene: Orientation">↘</a>
+</aside>
 <main id="main-content">
 <section class="hero" id="home">
   <div class="hero-noise" aria-hidden="true"></div><div class="hero-aperture-grid" aria-hidden="true"></div>
@@ -130,5 +150,6 @@
 <script src="nextdev-nd001.js" defer></script>
   <script src="nextdev-four-band.js" defer></script>
 <script src="nextdev-engagement.js" defer></script>
+<script src="nextdev-flightdeck.js" defer></script>
 </body>
 </html>
