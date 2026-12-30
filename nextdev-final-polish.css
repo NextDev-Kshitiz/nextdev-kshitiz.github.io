@@ -173,3 +173,16 @@ body.nd-learning-page,body.nd-live-page,body.nd-portfolio-page{--paper:var(--nd-
  .nd-home-page .headline-mask>span,.nd-home-page .hero-frame,.nd-home-page .hero-frame img{animation:none!important;transform:none!important;opacity:1!important;clip-path:none!important}
  .nd-home-page .project-slide,.nd-home-page .discover-card,.nd-home-page .button-light,.nd-home-page .button-outline{transition:none!important}
 }
+
+/* Archive layout modes must override the legacy horizontal rail's !important sizing. */
+.nd-home-page .project-rail[data-view="carousel"]{display:flex!important;flex-flow:row nowrap!important;overflow-x:auto!important;overflow-y:hidden!important}
+.nd-home-page .project-rail[data-view="grid"]{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;overflow:visible!important;scroll-snap-type:none!important}
+.nd-home-page .project-rail[data-view="grid"] .project-slide{flex:initial!important;width:auto!important;min-width:0!important}
+.nd-home-page .project-rail[data-view="stack"]{display:flex!important;flex-direction:column!important;overflow:visible!important;scroll-snap-type:none!important}
+.nd-home-page .project-rail[data-view="stack"] .project-slide{flex:initial!important;width:100%!important;min-width:0!important}
+.nd-home-page .project-rail[data-view="index"]{display:block!important;overflow:visible!important;scroll-snap-type:none!important}
+.nd-home-page .project-rail[data-view="index"] .project-slide{display:grid!important;flex:initial!important;width:100%!important;min-width:0!important}
+@media(max-width:760px){
+ .nd-home-page .project-rail[data-view="grid"]{grid-template-columns:1fr!important}
+ .nd-home-page .project-rail[data-view="carousel"] .project-slide{flex-basis:min(86vw,420px)!important;width:min(86vw,420px)!important}
+}
