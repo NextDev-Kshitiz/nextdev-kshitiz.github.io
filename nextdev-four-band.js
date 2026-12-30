@@ -189,6 +189,10 @@
     // Car translation is a pure function of scroll progress, with a short time-based scrub.
     const x = 760 - current.car * 720;
     if (car) car.setAttribute("transform","translate("+x.toFixed(2)+" 0)");
+    if (stage) {
+      stage.style.setProperty("--nd-f1-zoom", (1 + current.car * .18).toFixed(3));
+      stage.style.setProperty("--nd-f1-roll", (current.car * -1.2).toFixed(2) + "deg");
+    }
     const tail = x + 420;
     const width = clamp(1200-tail,0,1200);
     const autoTravel = featureMax() * current.projects;
