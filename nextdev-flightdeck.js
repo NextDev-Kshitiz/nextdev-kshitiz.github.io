@@ -7,12 +7,13 @@
   if (!toggle || !overlay || !panel || window.__ND_FLIGHT_DECK__) return;
   window.__ND_FLIGHT_DECK__ = true;
 
-  const closeButton = overlay.querySelector("[data-command-close]");
+  let closeTimer = 0;
   const commandLinks = Array.from(overlay.querySelectorAll("[data-command-link]"));
   let previousFocus = null;
 
   function openCommand() {
     previousFocus = document.activeElement;
+    window.clearTimeout(closeTimer);
     overlay.hidden = false;
     document.body.classList.add("nd-command-open");
     toggle.setAttribute("aria-expanded", "true");
@@ -28,7 +29,8 @@
     overlay.classList.remove("is-open");
     document.body.classList.remove("nd-command-open");
     toggle.setAttribute("aria-expanded", "false");
-    window.setTimeout(() => { overlay.hidden = true; }, 230);
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(() => { overlay.hidden = true; closeTimer = 0; }, 230);
     if (restoreFocus !== false && previousFocus && typeof previousFocus.focus === "function") {
       previousFocus.focus();
     }
@@ -38,7 +40,6 @@
     if (toggle.getAttribute("aria-expanded") === "true") closeCommand();
     else openCommand();
   });
-  closeButton.addEventListener("click", () => closeCommand());
   overlay.addEventListener("click", event => {
     if (event.target === overlay || event.target.hasAttribute("data-command-close")) closeCommand();
   });
