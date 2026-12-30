@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="nextdev-cinematic.css">
 <link rel="stylesheet" href="nextdev-art-direction.css">
 <link rel="stylesheet" href="nextdev-maze.css">
+<link rel="stylesheet" href="nextdev-atmosphere.css">
 <link rel="stylesheet" href="nextdev-maker-archive.css">
 <title>NextDev — Engineered to Be Different</title>
 </head>
@@ -138,7 +139,7 @@
         <div class="maker-project-main"><h3>A website you<br><em>navigate, not skim.</em></h3><p>An architectural route through NextDev's engineering, software and learning worlds.</p></div>
         <div class="maker-project-facts">
           <div><span>WHY</span><p>Give exploration a sense of place instead of another generic landing page.</p></div>
-          <div><span>INSIDE</span><p>Selective 3D, architectural geometry, guided camera movement and ambient sound.</p></div>
+          <div><span>INSIDE</span><p>Selective 3D, architectural geometry and guided camera movement — with silence by design.</p></div>
           <div><span>MY PART</span><p>Creative direction, interface design and front-end engineering.</p></div>
           <div><span>NOW</span><p>Direction established; the next pass is usability, responsive behaviour and visual QA.</p></div>
         </div>
@@ -149,7 +150,7 @@
       <ol class="maker-timeline">
         <li><span class="maker-timeline-date">2026 / PRODUCT ENGINEERING</span><div><h3>SPIDEY-DIVE reached a tested milestone</h3><p>181 of 181 tests passed in v0.2.0, followed by a v0.2.1 refinement pass.</p></div><span class="maker-timeline-mark">01</span></li>
         <li><span class="maker-timeline-date">2026 / BACKEND SYSTEMS</span><div><h3>NextDev AI endpoint verified</h3><p>The server-side Worker returned successful test responses; the front-end experience remains in progress.</p></div><span class="maker-timeline-mark">02</span></li>
-        <li><span class="maker-timeline-date">2026 / DIGITAL EXPERIENCE</span><div><h3>Architectural Maze direction defined</h3><p>Selective 3D, an architectural world, guided movement and optional ambient sound became the design constraints.</p></div><span class="maker-timeline-mark">03</span></li>
+        <li><span class="maker-timeline-date">2026 / DIGITAL EXPERIENCE</span><div><h3>Architectural Maze direction defined</h3><p>Selective 3D, an architectural world, guided movement and silent-by-design interaction became the design constraints.</p></div><span class="maker-timeline-mark">03</span></li>
       </ol>
       <a class="maker-log-link" href="https://github.com/NextDev-Kshitiz" target="_blank" rel="noopener noreferrer">FOLLOW THE PUBLIC BUILD RECORD ↗</a>
     </div>
@@ -182,7 +183,6 @@
         <p class="nd-lab-explain" id="ndLabExplain" aria-live="polite">Ready. Step through each value once.</p>
         <div class="nd-lab-actions"><button class="nd-lab-control primary" id="ndLabStep" type="button">STEP →</button><button class="nd-lab-control" id="ndLabReset" type="button">RESET ↺</button><span class="nd-lab-status" id="ndLabStatus" aria-live="polite">STEP 00 / 05</span></div>
         <label class="nd-lab-speed" for="ndLabSpeed"><span>SIMULATION SPEED</span><strong id="ndLabSpeedValue">1.0×</strong><input id="ndLabSpeed" type="range" min="0.5" max="2.5" step="0.1" value="1" /></label>
-        <button class="nd-audio-button" id="ndAudioToggle" type="button" aria-pressed="false"><i></i><span>SOUND OFF — OPTIONAL LAB FEEDBACK</span></button>
       </div>
       <div class="nd-lab-visual" aria-label="Animated engineering orbit visualization"><div class="nd-lab-orbit"><div class="nd-lab-core">N/D</div></div><div class="nd-lab-visual-label"><span>ORBITAL MODEL / CSS 3D</span><span>INTERACTION READY</span></div></div>
     </div>
@@ -211,5 +211,6 @@
 <script src="nextdev-archive.js" defer></script>
 <script src="nextdev-cinematic.js" defer></script>
 <script src="nextdev-maze.js" defer></script>
+<script src="nextdev-atmosphere.js" defer></script>
 </body>
 </html>
