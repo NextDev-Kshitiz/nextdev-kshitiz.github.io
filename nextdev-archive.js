@@ -3,7 +3,22 @@
 const track=document.getElementById("project-track");
 if(!track)return;
 const cards=[...track.querySelectorAll(".project-card")];
-const viewButtons=[...document.querySelectorAll("[data-view]")];
+const art=document.querySelector(".intro-art");
+if(art && !matchMedia("(prefers-reduced-motion: reduce)").matches && matchMedia("(hover: hover) and (pointer: fine)").matches){
+ const tilt=2.2;
+ art.addEventListener("pointermove",e=>{
+  const rect=art.getBoundingClientRect();
+  const x=(e.clientX-rect.left)/rect.width-.5;
+  const y=(e.clientY-rect.top)/rect.height-.5;
+  art.style.setProperty("--nd-tilt-x",(x*tilt).toFixed(2)+"deg");
+  art.style.setProperty("--nd-tilt-y",(-y*tilt).toFixed(2)+"deg");
+ });
+ art.addEventListener("pointerleave",()=>{
+  art.style.setProperty("--nd-tilt-x","0deg");
+  art.style.setProperty("--nd-tilt-y","0deg");
+ });
+}
+const viewButtons=[...document.querySelectorAll(".view-switch button[data-view]")];
 const assetCount=document.getElementById("asset-count");
 const sessionTime=document.getElementById("session-time");
 const interactionCount=document.getElementById("interaction-count");
