@@ -1,0 +1,107 @@
+/* NEXTDEV / ART DIRECTION PASS — clean focus + individual card motion */
+:root{
+  --art-paper:#f7f7f2;
+  --art-ink:#15171b;
+  --art-blue:#315cff;
+  --art-muted:#747985;
+  --art-ease:cubic-bezier(.2,.78,.2,1);
+}
+body{background:var(--art-paper);color:var(--art-ink)}
+.site-header{background:rgba(247,247,242,.94);color:var(--art-ink);border-bottom:1px solid rgba(21,23,27,.09)}
+.brand{gap:12px}
+.brand img{width:38px;height:38px;object-fit:contain;display:block}
+.brand>span{display:grid;gap:5px;font:700 16px/.95 var(--c-display);letter-spacing:-.045em;color:var(--art-ink)}
+.brand small{display:block;margin-top:0;color:#777c85;font:8px var(--c-mono);letter-spacing:.1em}
+.main-nav a,.header-status{color:#555b66}
+.header-status i{background:var(--art-blue);box-shadow:none}
+.nd-journey-stage{background:var(--art-ink)}
+.nd-journey-stage:before{opacity:.045;background-size:96px 96px}
+.nd-journey-stage:after{background:linear-gradient(90deg,rgba(8,10,14,.34),transparent 58%,rgba(8,10,14,.12))}
+.nd-hero-title{max-width:900px;letter-spacing:-.095em}
+.nd-hero-title .nd-blue{color:#9db1ff}
+.nd-hero-sub{color:#c4c8d0}
+.nd-overline{color:#aeb5c2}
+.nd-overline:before{background:#9db1ff}
+.nd-engine-wrap{width:min(36vw,490px);opacity:.78}
+.nd-engine-label{color:#aeb5c2}
+.nd-engine-label b{color:#f7f7f2}
+.nd-journey-bottom{color:#aeb5c2}
+.nd-journey-hint b{color:#f7f7f2}
+.nd-journey-progress span{background:#9db1ff}
+
+/* More editorial space; fewer visible containers and dashboard-like rails. */
+.work-section,.about-section,.academy-section,.closing-section{color:var(--art-ink)}
+.section-kicker{border-color:rgba(21,23,27,.12);color:#777d86}
+.work-heading{padding-top:clamp(42px,5vw,70px);padding-bottom:clamp(38px,4vw,58px);gap:8vw}
+.work-heading h2,.about-copy h2,.academy-grid h2,.closing-section h2{letter-spacing:-.105em}
+.work-lead{max-width:350px;color:#626873}
+.archive-bar{border-color:rgba(21,23,27,.12)}
+.telemetry span,.archive-hint{color:#737985}
+.view-switch button{border-color:transparent;background:transparent;color:#6c727c}
+.view-switch button[aria-pressed=true]{background:var(--art-ink);color:#fff}
+.project-track{gap:clamp(24px,3.5vw,54px);padding:18px 2px 42px;scrollbar-width:none}
+.project-card{
+  flex-basis:min(37%,455px);min-width:260px;padding:0;
+  border:0;background:transparent;overflow:visible;
+  box-shadow:none;transform-style:preserve-3d;
+}
+.project-card.nd-revealed{opacity:1}
+.project-card:after{display:none}
+.project-card .card-top{padding:0 2px 12px;color:#747985}
+.project-card .card-art{
+  height:clamp(250px,27vw,370px);overflow:hidden;
+  border:1px solid rgba(21,23,27,.07);
+  box-shadow:0 12px 34px rgba(21,23,27,.045);
+  transform:translate3d(var(--nd-drift-x,0px),calc(var(--nd-card-parallax,0px) + var(--nd-drift-y,0px)),0) rotate(var(--nd-drift-rotate,0deg));
+  transition:transform .65s var(--art-ease),box-shadow .45s var(--art-ease),filter .45s;
+}
+.project-card .card-info{padding:20px 2px 12px;align-items:flex-start}
+.project-card .card-info h3{font-size:clamp(20px,2vw,25px);letter-spacing:-.065em}
+.project-card .card-info p{max-width:290px;color:#6b717b;line-height:1.7}
+.project-card .status{color:#526fce}
+.project-card .card-meta{padding:13px 2px 0;border-top:1px solid rgba(21,23,27,.11);color:#7b818b}
+.project-card:hover .card-art{transform:translate3d(var(--nd-drift-x,0px),calc(var(--nd-card-parallax,0px) + var(--nd-drift-y,-5px)),0) rotate(var(--nd-drift-rotate,0deg)) scale(1.018);box-shadow:0 22px 46px rgba(21,23,27,.1)}
+.project-card:hover .card-info h3{color:var(--art-blue)}
+.archive-controls{border-color:rgba(21,23,27,.12)}
+.about-section,.academy-section{border-top-color:rgba(21,23,27,.1)}
+.about-section{background:#efefe9}
+.portrait-frame{background:#e6e6df}
+.nd-interest-strip span{border-color:rgba(21,23,27,.17)}
+.academy-links a{border-color:rgba(21,23,27,.12)}
+.closing-section{border-top-color:rgba(21,23,27,.1)}
+.site-footer{background:#15171b}
+
+/* Each card arrives from a different direction — varied, not noisy. */
+.project-card.nd-cine-reveal{opacity:0}
+.project-card.nd-cine-reveal.nd-revealed{opacity:1;animation-duration:880ms;animation-timing-function:var(--art-ease);animation-fill-mode:both}
+.project-card:nth-child(1).nd-revealed{animation-name:nd-arrive-one}
+.project-card:nth-child(2).nd-revealed{animation-name:nd-arrive-two}
+.project-card:nth-child(3).nd-revealed{animation-name:nd-arrive-three}
+.project-card:nth-child(4).nd-revealed{animation-name:nd-arrive-four}
+.project-card:nth-child(5).nd-revealed{animation-name:nd-arrive-five}
+.project-card:nth-child(6).nd-revealed{animation-name:nd-arrive-six}
+.project-card:nth-child(7).nd-revealed{animation-name:nd-arrive-seven}
+@keyframes nd-arrive-one{0%{opacity:0;transform:translate3d(-48px,18px,0) rotate(-3deg)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0)}}
+@keyframes nd-arrive-two{0%{opacity:0;transform:translate3d(0,58px,0) rotate(2.5deg)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0)}}
+@keyframes nd-arrive-three{0%{opacity:0;transform:translate3d(54px,12px,0) rotate(3deg)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0)}}
+@keyframes nd-arrive-four{0%{opacity:0;transform:translate3d(-22px,-42px,0) rotate(-2deg)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0)}}
+@keyframes nd-arrive-five{0%{opacity:0;transform:translate3d(38px,38px,0) rotate(2.5deg)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0)}}
+@keyframes nd-arrive-six{0%{opacity:0;transform:translate3d(46px,-18px,0) rotate(-3deg)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0)}}
+@keyframes nd-arrive-seven{0%{opacity:0;transform:translate3d(-30px,50px,0) rotate(2deg)}100%{opacity:1;transform:translate3d(0,0,0) rotate(0)}}
+@media(max-width:900px){
+  .project-card{flex-basis:58%}
+  .nd-engine-wrap{width:34vw}
+}
+@media(max-width:650px){
+  .brand img{width:34px;height:34px}
+  .brand>span{font-size:15px}
+  .nd-engine-wrap{width:52vw}
+  .project-card{flex-basis:84%}
+  .project-card .card-art{height:260px}
+  .project-card .card-info{padding-top:16px}
+  .nd-journey-stage:before{opacity:.025}
+}
+@media(prefers-reduced-motion:reduce){
+  .project-card.nd-cine-reveal.nd-revealed{animation:none;opacity:1;transform:none}
+  .project-card .card-art{transform:none!important}
+}
