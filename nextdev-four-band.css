@@ -102,3 +102,7 @@ a,button,[role="button"]{cursor:pointer}
 .nd-more-builds{margin:0 0 24px;font:9px "DM Mono",monospace;letter-spacing:.15em;color:#77736c}
 @media(max-width:900px){.nd-feature-project-track{grid-template-columns:repeat(4,minmax(220px,1fr));width:max-content}.nd-feature-projects{overflow:hidden}.nd-feature-card{min-height:290px;width:clamp(220px,42vw,310px)}}
 @media(max-width:600px){.nd-feature-project-track{grid-template-columns:repeat(4,78vw);gap:12px}.nd-feature-card{min-height:270px;width:78vw}.nd-feature-controls{justify-content:flex-start}}
+
+/* Keep the native browser pointer and the new four-band visual uncluttered. */
+.nd-thoughtline{display:none!important}
+.nd-portrait-flight{filter:grayscale(22%) contrast(1.04)}
