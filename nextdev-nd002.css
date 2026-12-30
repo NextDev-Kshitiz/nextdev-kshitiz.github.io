@@ -1,0 +1,46 @@
+/* ND / 002 — signal ambience + continuous route */
+:root{
+  --nd-rgb-hue:205;
+  --nd-rgb-power:.16;
+}
+
+/* One quiet RGB edge wash, driven by the same document scroll as the thoughtline. */
+html::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:1400;
+  pointer-events:none;
+  opacity:var(--nd-rgb-power,.16);
+  background:
+    radial-gradient(ellipse 34% 78% at 0% 50%,hsla(var(--nd-rgb-hue,205),100%,58%,.18),transparent 72%),
+    radial-gradient(ellipse 34% 78% at 100% 50%,hsla(calc(var(--nd-rgb-hue,205) + 112),100%,58%,.16),transparent 72%),
+    linear-gradient(90deg,hsla(var(--nd-rgb-hue,205),100%,58%,.55),transparent 2.5%,transparent 97.5%,hsla(calc(var(--nd-rgb-hue,205) + 112),100%,58%,.55));
+  box-shadow:
+    inset 0 0 44px hsla(var(--nd-rgb-hue,205),100%,54%,.10),
+    inset 0 0 110px hsla(calc(var(--nd-rgb-hue,205) + 112),100%,52%,.07);
+  mix-blend-mode:screen;
+  transition:opacity .18s linear;
+}
+
+/* The engineering route remains visible and traces every major section, including the F1 study. */
+.nd-thoughtline{
+  display:block!important;
+  opacity:.34!important;
+}
+.nd-thoughtline path{
+  stroke-width:1.6!important;
+  filter:drop-shadow(0 0 4px #477bff55)!important;
+}
+
+#mainNav a.nav-admin{color:#9db5ff!important}
+#mainNav a.nav-admin:hover{color:#fff!important}
+
+@media(max-width:760px){
+  html::after{opacity:calc(var(--nd-rgb-power,.16)*.58)}
+  .nd-thoughtline{opacity:.22!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html::after{opacity:.07!important;transition:none}
+  .nd-thoughtline{display:none!important}
+}
