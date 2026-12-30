@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: en-US
+tone_instructions: "Be precise, evidence-led, and security-conscious. Avoid speculative findings."
+reviews:
+  profile: assertive
+  security_risk_instructions: |
+    This repository is the public NextDev website hosted on GitHub Pages. Treat all shipped HTML, CSS, JavaScript, and assets as public. Never assume client-side values, hidden routes, or obfuscated code are secrets or access controls. Flag exposed credentials, unsafe DOM injection, insecure external navigation, unsafe URL handling, missing security headers where deployment supports them, and risky third-party script loading. Do not claim a control exists unless the repository proves it.
+  path_instructions:
+    - path: "**/*.html"
+      instructions: |
+        Review for XSS, unsafe inline scripts, unsafe URL construction, insecure forms, accidental exposure of credentials or private data, and accessibility regressions. Treat all browser-side checks as bypassable.
+    - path: "**/*.js"
+      instructions: |
+        Trace untrusted input to DOM and browser sinks. Check for innerHTML/document.write misuse, unsafe postMessage handling, open redirects, unsafe storage of secrets, and missing validation. Prefer safe DOM APIs and explicit allowlists.
+    - path: "**/*.json"
+      instructions: |
+        Check for accidentally committed tokens, keys, personal data, unsafe dependency versions, and overly broad permissions in configuration.
