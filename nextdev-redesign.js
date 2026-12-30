@@ -64,17 +64,15 @@
   }
 
   // The side light and the hero rotor share the exact document scroll timeline.
-  const rail = document.createElement("div");
-  rail.className = "nd-light-rail";
-  rail.setAttribute("aria-hidden", "true");
-  rail.innerHTML = '<span class="nd-light-fill"></span>';
-  body.appendChild(rail);
+  // RGB room-lighting is an ambient edge effect, not a second scrollbar.
   const scrollScenes = Array.from(document.querySelectorAll(".scene"));
   let queued = false;
   const updateScroll = () => {
     const max = Math.max(1, root.scrollHeight - window.innerHeight);
     const progress = Math.min(1, Math.max(0, window.scrollY / max));
     root.style.setProperty("--nd-scroll", progress.toFixed(4));
+    root.style.setProperty("--nd-rgb-hue", (progress * 360).toFixed(1));
+    root.style.setProperty("--nd-rgb-power", (0.34 + Math.sin(progress * Math.PI) * 0.28).toFixed(3));
     root.style.setProperty("--nd-rotation", (progress * 220).toFixed(2) + "deg");
     root.style.setProperty("--nd-shell-a", (progress * 35).toFixed(2) + "deg");
     root.style.setProperty("--nd-shell-b", (progress * -45).toFixed(2) + "deg");
@@ -99,8 +97,6 @@
       const local = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / (window.innerHeight + rect.height)));
       card.style.setProperty("--nd-depth", ((local - .5) * -3).toFixed(2) + "deg");
     });
-    const meter = document.querySelector(".scroll-meter");
-    if (meter) meter.setAttribute("aria-valuenow", String(Math.round(progress * 100)));
     queued = false;
   };
   const queueScroll = () => {
