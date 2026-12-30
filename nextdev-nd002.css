@@ -44,3 +44,5 @@ html::after{
   html::after{opacity:.07!important;transition:none}
   .nd-thoughtline{display:none!important}
 }
+
+@media(min-width:901px){.nd-feature-controls{display:none!important}}
