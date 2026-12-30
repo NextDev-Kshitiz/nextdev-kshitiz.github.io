@@ -6,7 +6,7 @@
   window.__ND_ARCHITECTURAL_MAZE__ = true;
 
   const $ = (selector, scope = document) => scope.querySelector(selector);
-  const $ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+  const $$ = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
   const root = document.documentElement;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const stage = $(".nd-journey-stage");
