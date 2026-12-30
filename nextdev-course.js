@@ -1,0 +1,1 @@
+/* NextDev Field Notes interactions */
