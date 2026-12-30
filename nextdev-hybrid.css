@@ -178,3 +178,17 @@ body.nd-leaving .nd-page-wipe{clip-path:inset(0 0 0 0)}
  .nd-cursor,.nd-page-wipe{display:none!important}
  .nd-progress-rail span{transform:scaleY(1)}
 }
+
+/* Final composition alignment and liquid fallback */
+.nd-flight-readout{position:absolute;top:clamp(20px,4vw,55px);right:clamp(20px,5vw,70px);z-index:4}
+.nd-flight-copy{grid-column:1;grid-row:1}
+.nd-flight-visual{grid-column:2;grid-row:1}
+.intro-art.nd-liquid-active .intro-art-core{filter:url(#nd-liquid)}
+.nd-flight-progress{z-index:5}
+.nd-lab-visual{perspective:900px}
+.nd-lab-orbit{transform-style:preserve-3d}
+@media(max-width:650px){
+ .nd-flight-readout{top:14px;right:18px}
+ .nd-flight-copy{grid-column:1;grid-row:1}
+ .nd-flight-visual{grid-column:1;grid-row:2}
+}
