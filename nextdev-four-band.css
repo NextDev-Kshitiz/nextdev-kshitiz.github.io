@@ -83,3 +83,22 @@ a,button,[role="button"]{cursor:pointer}
  .nd-f1-car{transform:none!important}
  .nd-f1-speedline{opacity:.4}
 }
+
+/* Four primary destinations, with the original seven-build reel retained below. */
+.nd-feature-projects{max-width:1500px;margin:0 auto 54px}
+.nd-feature-project-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;will-change:transform}
+.nd-feature-card{position:relative;min-height:330px;padding:22px;background:#fbfaf6;border:1px solid #d8d5cc;border-radius:3px;color:#111318;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),border-color .35s}
+.nd-feature-card:hover{transform:translateY(-5px);border-color:#2457df}
+.nd-feature-card:focus-visible{outline:2px solid #2457df;outline-offset:4px}
+.nd-feature-card small{font:9px "DM Mono",monospace;letter-spacing:.13em;color:#77736c}
+.nd-feature-glyph{font:700 clamp(44px,5vw,76px)/.9 "Space Grotesk",sans-serif;letter-spacing:-.09em;color:#2457df}
+.nd-feature-card:nth-child(2) .nd-feature-glyph{color:#111318}
+.nd-feature-card h3{margin:0;font:600 21px "Space Grotesk",sans-serif;letter-spacing:-.045em}
+.nd-feature-bottom{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #deded8;padding-top:15px}
+.nd-feature-bottom span{font:9px "DM Mono",monospace;color:#2457df}
+.nd-feature-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 12px}
+.nd-feature-controls button{width:40px;height:40px;border:1px solid #11131855;background:transparent;color:#111318;font-size:19px;cursor:pointer}
+.nd-feature-controls button:hover{background:#2457df;border-color:#2457df;color:white}
+.nd-more-builds{margin:0 0 24px;font:9px "DM Mono",monospace;letter-spacing:.15em;color:#77736c}
+@media(max-width:900px){.nd-feature-project-track{grid-template-columns:repeat(4,minmax(220px,1fr));width:max-content}.nd-feature-projects{overflow:hidden}.nd-feature-card{min-height:290px;width:clamp(220px,42vw,310px)}}
+@media(max-width:600px){.nd-feature-project-track{grid-template-columns:repeat(4,78vw);gap:12px}.nd-feature-card{min-height:270px;width:78vw}.nd-feature-controls{justify-content:flex-start}}
