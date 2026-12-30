@@ -35,7 +35,7 @@ body::before{content:"";position:fixed;inset:0;z-index:900;pointer-events:none;o
 .nd-preloader{animation:ndBootFailsafe 9.4s forwards}
 
 /* Header */
-.site-header{height:76px!important;position:sticky!important;top:0;z-index:1200!important;padding:0 clamp(20px,5.2vw,82px)!important;border-bottom:1px solid rgba(225,237,255,.12)!important;background:rgba(7,10,16,.82)!important;backdrop-filter:blur(18px) saturate(130%)!important}
+.site-header{height:76px!important;position:sticky!important;top:0;z-index:1200!important;padding:0 clamp(20px,5.2vw,82px)!important;border-bottom:1px solid rgba(225,237,255,.12)!important;background:rgba(7,10,16,.82)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .brand{color:var(--nd-white)!important;font:700 20px var(--nd-display)!important;letter-spacing:-1.2px!important}
 .brand img{width:34px!important;height:34px!important;filter:drop-shadow(0 0 10px rgba(71,120,255,.3))}
 .brand small{font:8px var(--nd-mono)!important;letter-spacing:.12em!important;color:#8492a8!important}
