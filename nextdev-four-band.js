@@ -35,7 +35,7 @@
     <div class="nd-f1-stage">
       <svg class="nd-f1-svg" viewBox="0 0 1200 270" role="img" aria-label="Top-down Formula One car moving from right to left with a NEXTDEV binary trail">
         <defs>
-          <clipPath id="ndBinaryReveal"><rect id="ndBinaryRevealRect" x="0" y="0" width="0" height="270"/></clipPath>
+          <clipPath id="ndBinaryReveal" clipPathUnits="userSpaceOnUse"><rect id="ndBinaryRevealRect" x="0" y="0" width="0" height="270"/></clipPath>
           <linearGradient id="ndCarBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6e91ff"/><stop offset=".48" stop-color="#2457df"/><stop offset="1" stop-color="#15368f"/></linearGradient>
         </defs>
         <g clip-path="url(#ndBinaryReveal)">
@@ -144,6 +144,7 @@
   }
 
   const clamp = (n, a=0, b=1) => Math.max(a, Math.min(b, n));
+  const documentTop = element => element.getBoundingClientRect().top + window.scrollY;
   const smooth = p => p*p*(3-2*p);
   function measurePortrait() {
     if (!flight || !heroFrame || !founderImage) return;
@@ -154,14 +155,16 @@
   }
   function readScroll() {
     const y = window.scrollY, vh = window.innerHeight;
-    const pStart = hero.offsetTop + hero.offsetHeight * .42;
-    const pEnd = about.offsetTop + about.offsetHeight * .52;
+    const pStart = documentTop(hero) + hero.offsetHeight * .42;
+    const pEnd = documentTop(about) + about.offsetHeight * .52;
     target.portrait = smooth(clamp((y - pStart) / Math.max(1,pEnd-pStart)));
-    const start = speed.offsetTop - vh * .72;
-    const end = speed.offsetTop + speed.offsetHeight * .72;
+    const speedTop = documentTop(speed);
+    const start = speedTop - vh * .72;
+    const end = speedTop + speed.offsetHeight * .72;
     target.car = smooth(clamp((y - start) / Math.max(1,end-start)));
-    const projectStart = projects.offsetTop - vh * .65;
-    const projectEnd = projects.offsetTop + projects.offsetHeight * .65;
+    const projectTop = documentTop(projects);
+    const projectStart = projectTop - vh * .65;
+    const projectEnd = projectTop + projects.offsetHeight * .65;
     target.projects = smooth(clamp((y - projectStart) / Math.max(1,projectEnd-projectStart)));
     if (!raf) raf = requestAnimationFrame(tick);
   }
