@@ -5,7 +5,7 @@ body,body *{cursor:auto}
 a,button,[role="button"]{cursor:pointer}
 .nd-cursor{display:none!important;visibility:hidden!important;pointer-events:none!important}
 .nd-four-band-shell{display:flex;flex-direction:column;gap:0;position:relative;isolation:isolate}
-.nd-four-band-shell>.hero,.nd-four-band-shell>.founder,.nd-four-band-shell>.projects,.nd-f1-band{width:100%;margin:0!important;scroll-margin-top:76px}
+.nd-four-band-shell>.hero,.nd-four-band-shell>.intro,.nd-four-band-shell>.founder,.nd-four-band-shell>.projects,.nd-f1-band{width:100%;margin:0!important;scroll-margin-top:76px}
 .nd-four-band-shell>.hero{min-height:min(850px,calc(100svh - 76px))!important;padding:clamp(100px,12vh,150px) clamp(24px,8vw,120px) 82px!important;background:#17191d!important;color:#f5f4ef!important;overflow:hidden!important}
 .nd-four-band-shell .hero-content{max-width:1400px!important;margin:0 auto!important}
 .nd-four-band-shell .hero-headline{max-width:900px!important;font-size:clamp(62px,10.5vw,150px)!important;letter-spacing:-.09em!important}
@@ -104,5 +104,4 @@ a,button,[role="button"]{cursor:pointer}
 @media(max-width:600px){.nd-feature-project-track{grid-template-columns:repeat(4,78vw);gap:12px}.nd-feature-card{min-height:270px;width:78vw}.nd-feature-controls{justify-content:flex-start}}
 
 /* Keep the native browser pointer and the new four-band visual uncluttered. */
-.nd-thoughtline{display:none!important}
 .nd-portrait-flight{filter:grayscale(22%) contrast(1.04)}

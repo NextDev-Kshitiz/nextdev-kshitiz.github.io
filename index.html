@@ -6,14 +6,18 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://nextdev-ai-api.jainkshitiz310312.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="theme-color" content="#080b12">
-<meta name="description" content="NextDev — an independent engineering and experimental technology studio. Learn, experiment and build.">
+<meta name="description" content="NextDev is a student-built engineering and learning lab for software, systems, experiments and original projects. Learn, explore and build.">
 <meta property="og:title" content="NextDev — Engineered to Be Different">
-<meta property="og:description" content="Curiosity, technology and things built from scratch.">
+<meta property="og:description" content="A student-built engineering and learning lab. Explore software, systems, experiments and original projects.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nextdevelopers.in/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nextdevelopers.in/">
 <title>NextDev — Engineered to Be Different</title>
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="nextdev-home.css">
@@ -21,6 +25,7 @@
 <link rel="stylesheet" href="nextdev-awwwards.css">
 <link rel="stylesheet" href="nextdev-nd001.css">
   <link rel="stylesheet" href="nextdev-four-band.css">
+<link rel="stylesheet" href="nextdev-nd002.css">
 </head>
 <body>
 <div class="nd-preloader" role="status" aria-live="polite" aria-label="Initialising NextDev">
@@ -40,19 +45,19 @@
 <header class="site-header">
   <a class="brand" href="index.html" aria-label="NextDev home"><img src="logo.png" alt=""><span>NextDev<small>INDEPENDENT TECH SPACE</small></span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fas fa-bars"></i></button>
-  <nav id="mainNav">
-    <a href="#discover">Discover</a><a href="#founder">The maker</a><a href="#projects">Projects</a><a href="#lab">The lab</a><a href="#approach">Approach</a><a href="courses.html">Learn</a><a href="nexus.html">NEXUS</a><a href="NOS.html">ULTRON</a>
+  <nav id="mainNav" aria-label="Primary navigation">
+    <a href="#discover">Discover</a><a href="#founder">The maker</a><a href="#projects">Projects</a><a href="#lab">The lab</a><a href="#approach">Approach</a><a href="courses.html">Learn</a><a href="nexus.html">NEXUS</a><a href="NOS.html">ULTRON</a><a class="nav-admin" href="admin.html">Admin</a>
   </nav>
 </header>
 <main id="main-content">
 <section class="hero" id="home">
   <div class="hero-noise" aria-hidden="true"></div><div class="hero-aperture-grid" aria-hidden="true"></div>
-  <div class="hero-topline"><span>✦ NEXTDEV / INDEPENDENT DIGITAL STUDIO</span><span>IDEAS INTO REALITY. <i>↗</i></span></div>
+  <div class="hero-topline"><span>✦ NEXTDEV / ENGINEERING & LEARNING LAB</span><span>ENGINEERING × LEARNING × EXPERIMENTS <i>↗</i></span></div>
   <div class="hero-content">
     <p class="eyebrow"><i></i> INDEPENDENT TECH. BUILT WITH CURIOSITY.</p>
     <h1 class="hero-headline"><span class="headline-mask"><span>Look closer.</span></span><span class="headline-mask"><span><em>Think bigger.</em></span></span></h1><div class="hero-frame"><img src="founder.png" alt="Kshitiz Jain, founder of NextDev" fetchpriority="high" decoding="async"></div><div class="hero-stamp" aria-label="KJ / NEXTDEV"><b>KJ</b><span>/ NEXTDEV</span></div>
     <div class="world-hud"><span>DESIGN + CODE</span><span>CURIOSITY: ALWAYS ON</span><span>STATUS: BUILDING</span></div>
-    <div class="hero-lower"><p>Learn new skills. Explore technology.<br>Craft ideas into real projects.<br>Your next idea starts with one decision.</p><div class="hero-actions"><a href="#projects" class="hero-primary">VIEW THE BUILDS <span>↗</span></a><a href="#discover" class="scroll-cue"><span>EXPLORE NEXTDEV</span><b>↓</b></a></div></div>
+    <div class="hero-lower"><p>Explore technology. Learn by doing.<br>Turn experiments into working projects.<br>Start with a question. Build the answer.</p><div class="hero-actions"><a href="#projects" class="hero-primary">VIEW THE BUILDS <span>↗</span></a><a href="#discover" class="scroll-cue"><span>EXPLORE NEXTDEV</span><b>↓</b></a></div></div>
   </div>
   <div class="hero-side-note">LEARN&nbsp; / &nbsp;EXPERIMENT&nbsp; / &nbsp;CREATE</div>
   <div class="hero-bottom"><span>Ｎ / Ｄ</span><span>SYSTEM ONLINE / NEXTDEV STUDIO</span><span>01 — 06</span></div>
@@ -90,7 +95,7 @@
 </div>
 </section>
 <section class="lab scene" id="lab">
-  <div class="scene-label reveal"><span>04 / EXPERIMENTATION</span><span>FOLLOW THE QUESTION</span></div>
+  <div class="scene-label reveal"><span>05 / EXPERIMENTATION</span><span>FOLLOW THE QUESTION</span></div>
   <div class="lab-layout"><div class="lab-heading reveal"><p class="eyebrow dark"><i></i> THE WORK NEVER STOPS</p><h2>Learn it.<br>Break it down.<br><em>Build it better.</em></h2></div><div class="lab-list"><a href="courses.html" class="lab-row reveal"><span>01</span><div><b>LEARNING</b><small>Build strong fundamentals and keep exploring.</small></div><i>↗</i></a><a href="liveclasses.html" class="lab-row reveal"><span>02</span><div><b>LIVE SESSIONS</b><small>Learn through explanation, questions and interaction.</small></div><i>↗</i></a><a href="NOS.html" class="lab-row reveal"><span>03</span><div><b>TECHNOLOGY LAB</b><small>Explore systems, software and engineering ideas.</small></div><i>↗</i></a><a href="nexus.html" class="lab-row reveal"><span>04</span><div><b>PLAY & DISCOVER</b><small>Make room for creative experiments.</small></div><i>↗</i></a></div></div>
   <div class="code-playground reveal" id="codePlayground" aria-labelledby="playgroundTitle">
     <div class="playground-top"><div><p class="playground-kicker"><i></i> INTERACTIVE LOGIC / 001</p><h3 class="playground-title" id="playgroundTitle">TRY HOW CODE THINKS</h3></div><span class="playground-index">5 VALUES / 1 IDEA AT A TIME</span></div>
@@ -110,13 +115,13 @@
   </div>
 </section>
 <section class="manifesto scene" id="approach">
-  <div class="manifesto-bg" data-parallax="0.08"></div><div class="scene-label reveal"><span>05 / THE NEXTDEV APPROACH</span><span>THREE SIMPLE PRINCIPLES</span></div>
+  <div class="manifesto-bg" data-parallax="0.08"></div><div class="scene-label reveal"><span>06 / THE NEXTDEV APPROACH</span><span>THREE SIMPLE PRINCIPLES</span></div>
   <p class="manifesto-overline reveal">THE PROCESS</p><h2 class="reveal">Understand.<br><em>Experiment.</em><br>Build.</h2><p class="manifesto-copy reveal">Don't chase the shortcut. Understand the foundation, test your ideas and create something you can make better tomorrow.</p>
   <div class="principles"><div class="principle reveal"><span>01</span><b>UNDERSTAND</b><p>Ask why. Learn the fundamentals.</p></div><div class="principle reveal"><span>02</span><b>EXPERIMENT</b><p>Test ideas. Learn from the result.</p></div><div class="principle reveal"><span>03</span><b>BUILD</b><p>Turn knowledge into something real.</p></div></div>
 </section>
-<section class="closing scene" id="connect"><div class="closing-mark" data-parallax="0.1">N<span>/</span>D</div><div class="scene-label reveal"><span>06 / THE NEXT STEP</span><span>YOUR TURN</span></div><div class="closing-content reveal"><p class="eyebrow"><i></i> THERE'S ALWAYS MORE TO EXPLORE</p><h2>What's your<br><em>next idea?</em></h2><p>Start with a question. Leave with something you made.</p><div class="closing-actions"><a href="courses.html" class="button-light">START EXPLORING <i>↗</i></a><a href="https://github.com/NextDev-Kshitiz" target="_blank" rel="noopener noreferrer" class="button-outline">FIND US ON GITHUB <i>↗</i></a></div></div></section>
+<section class="closing scene" id="connect"><div class="closing-mark" data-parallax="0.1">N<span>/</span>D</div><div class="scene-label reveal"><span>07 / THE NEXT STEP</span><span>YOUR TURN</span></div><div class="closing-content reveal"><p class="eyebrow"><i></i> THERE'S ALWAYS MORE TO EXPLORE</p><h2>What's your<br><em>next idea?</em></h2><p>Start with a question. Leave with something you made.</p><div class="closing-actions"><a href="courses.html" class="button-light">START EXPLORING <i>↗</i></a><a href="https://github.com/NextDev-Kshitiz" target="_blank" rel="noopener noreferrer" class="button-outline">FIND US ON GITHUB <i>↗</i></a></div></div></section>
 </main>
-<footer class="site-footer"><div class="footer-main"><div><a class="footer-logo" href="index.html">NextDev<span>.</span></a><p>A student-built technology and learning project. Made with curiosity, patience and a lot of experiments.</p></div><div class="footer-links"><div><b>EXPLORE</b><a href="courses.html">Learning</a><a href="liveclasses.html">Live classes</a><a href="#projects">Projects</a><a href="Portfolio.html">Founder</a></div><div><b>ELSEWHERE</b><a href="nexus.html">NEXUS</a><a href="NOS.html">ULTRON</a><a href="https://github.com/NextDev-Kshitiz" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.instagram.com/next_devofficial/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div></div><div class="footer-bottom"><span>© 2026 NEXTDEV</span><span>LEARN / BUILD / CREATE</span><a href="#home">BACK TO TOP ↑</a></div></footer>
+<footer class="site-footer"><div class="footer-main"><div><a class="footer-logo" href="index.html">NextDev<span>.</span></a><p>An independent, student-built engineering and learning lab. Made through experiments, curiosity and real projects.</p></div><div class="footer-links"><div><b>EXPLORE</b><a href="courses.html">Learning</a><a href="liveclasses.html">Live classes</a><a href="#projects">Projects</a><a href="Portfolio.html">Founder</a></div><div><b>ELSEWHERE</b><a href="nexus.html">NEXUS</a><a href="NOS.html">ULTRON</a><a href="https://github.com/NextDev-Kshitiz" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.instagram.com/next_devofficial/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div></div><div class="footer-bottom"><span>© 2026 NEXTDEV</span><span>LEARN / BUILD / CREATE</span><a href="#home">BACK TO TOP ↑</a></div></footer>
 <script src="nextdev-ai.js" defer></script>
 <script src="nextdev-home.js" defer></script>
 <script src="nextdev-redesign.js" defer></script>

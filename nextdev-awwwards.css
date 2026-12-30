@@ -191,7 +191,6 @@ body{overflow-x:clip!important}
 .scroll-cue b{border-color:#aaa79f!important;color:#eeece6!important}
 .hero-bottom{border-color:#ffffff30!important}
 .nd-background-mark{color:#ffffff0c!important}
-.nd-hero-engine{filter:drop-shadow(0 0 24px #315cff20)!important}
 .nd-engine-shell{border-color:#eeece67a!important;background:radial-gradient(circle,#315cff16,transparent 64%)!important;box-shadow:inset 0 0 50px #315cff12!important}
 .nd-engine-shell::before{border-color:#eeece64a!important}
 .nd-engine-shell::after{border-color:#315cff8a!important}

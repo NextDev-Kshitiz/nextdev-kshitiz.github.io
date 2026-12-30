@@ -1,0 +1,73 @@
+/* ND / 002 — signal ambience + continuous route */
+:root{
+  --nd-rgb-hue:205;
+  --nd-rgb-power:.16;
+}
+
+/* One quiet RGB edge wash, driven by the same document scroll as the thoughtline. */
+.site-header{
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  background:rgba(8,11,18,.97)!important;
+}
+html::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:1400;
+  pointer-events:none;
+  opacity:var(--nd-rgb-power,.16);
+  background:
+    radial-gradient(ellipse 34% 78% at 0% 50%,hsla(var(--nd-rgb-hue,205),100%,58%,.18),transparent 72%),
+    radial-gradient(ellipse 34% 78% at 100% 50%,hsla(calc(var(--nd-rgb-hue,205) + 150),100%,58%,.16),transparent 72%),
+    linear-gradient(90deg,hsla(var(--nd-rgb-hue,205),100%,58%,.55),transparent 2.5%,transparent 97.5%,hsla(calc(var(--nd-rgb-hue,205) + 150),100%,58%,.55));
+  box-shadow:
+    inset 0 0 44px hsla(var(--nd-rgb-hue,205),100%,54%,.10),
+    inset 0 0 110px hsla(calc(var(--nd-rgb-hue,205) + 150),100%,52%,.07);
+  mix-blend-mode:screen;
+  transition:opacity .18s linear;
+}
+
+/* The engineering route remains visible and traces every major section, including the F1 study. */
+.nd-thoughtline{
+  display:block!important;
+  opacity:.34!important;
+}
+.nd-thoughtline path{
+  stroke-width:1.6!important;
+}
+
+#mainNav a.nav-admin{color:#9db5ff!important}
+#mainNav a.nav-admin:hover{color:#fff!important}
+
+@media(max-width:760px){
+  html::after{opacity:calc(var(--nd-rgb-power,.16)*.58)}
+  .nd-thoughtline{opacity:.22!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html::after{opacity:.07!important;transition:none}
+  .nd-thoughtline{display:none!important}
+}
+
+@media(min-width:901px){.nd-feature-controls{display:none!important}}
+
+/* Motorsport becomes its own dark instrument-bay chapter. */
+.nd-f1-band{background:#080b12!important;color:#f2f4f8!important;border-color:#ffffff22!important;isolation:isolate}
+.nd-f1-band::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.17;background-image:linear-gradient(#ffffff0d 1px,transparent 1px),linear-gradient(90deg,#ffffff0d 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,#000,transparent 92%)}
+.nd-f1-head,.nd-f1-stage,.nd-f1-footer{position:relative;z-index:1}
+.nd-f1-kicker{color:#9db5ff!important}
+.nd-f1-title{color:#f5f4ef!important}
+.nd-f1-title em{font-family:"Instrument Serif",Georgia,serif!important;font-style:italic!important;font-weight:400!important;letter-spacing:-.025em!important;color:#8da8ff!important}
+.nd-f1-meaning{color:#aab5c7!important}
+.nd-f1-footer{border-color:#ffffff26!important;color:#8995a8!important}
+
+/* A single confident cobalt chapter breaks the paper / instrument palette. */
+.manifesto{background:#2457df!important;color:#fff!important}
+.manifesto .scene-label,.manifesto .scene-label span:first-child{color:#fff!important}
+.manifesto .scene-label span:last-child{color:#dbe4ff!important}
+.manifesto-overline,.manifesto .principle span{color:#dbe4ff!important}
+.manifesto h2{color:#fff!important}
+.manifesto h2 em{color:#dbe4ff!important;-webkit-text-stroke:0!important}
+.manifesto-copy,.manifesto .principle p{color:#eef2ff!important}
+.manifesto .principles,.manifesto .principle{border-color:#ffffff55!important}
+.manifesto-bg{opacity:.07!important}

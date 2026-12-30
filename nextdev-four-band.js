@@ -15,12 +15,16 @@
   // Restore the native system pointer. The previous custom crosshair is removed.
   document.querySelectorAll(".nd-cursor").forEach(node => node.remove());
 
-  // Recompose the existing content into four consecutive feature bands.
+  // Preserve the full editorial sequence inside one scroll-scrubbed composition.
   const shell = document.createElement("div");
   shell.className = "nd-four-band-shell";
   main.insertBefore(shell, hero);
   const marquee = $(".marquee", main);
-  shell.append(hero, about, projects);
+  const intro = $(".intro", main);
+  shell.append(hero);
+  if (marquee) shell.append(marquee);
+  if (intro) shell.append(intro);
+  shell.append(about, projects);
 
   const speed = document.createElement("section");
   speed.className = "nd-f1-band";
@@ -28,9 +32,9 @@
   speed.setAttribute("aria-labelledby", "ndF1Title");
   speed.innerHTML = `
     <div class="nd-f1-head">
-      <div><span class="nd-f1-kicker">04 / DIGITAL ENGINEERING IN MOTION</span>
-      <h2 class="nd-f1-title" id="ndF1Title">BUILT TO<br><em>MOVE FORWARD.</em></h2></div>
-      <p class="nd-f1-meaning">The binary trail spells NEXTDEV. A moving trace of the ideas, logic and code behind every build.</p>
+      <div><span class="nd-f1-kicker">04 / PERFORMANCE STUDY — AERO LAB</span>
+      <h2 class="nd-f1-title" id="ndF1Title">A study in<br><em>downforce.</em></h2></div>
+      <p class="nd-f1-meaning">A Formula-style machine. One precise line. Scroll to drive it forward; scroll back to trace the route in reverse.</p>
     </div>
     <div class="nd-f1-stage">
       <svg class="nd-f1-svg" viewBox="0 0 1200 270" role="img" aria-label="Top-down Formula One car moving from right to left with a NEXTDEV binary trail">
@@ -75,7 +79,7 @@
         </g>
       </svg>
     </div>
-    <div class="nd-f1-footer"><span>SCROLL TO DRIVE / REVERSE TO RETURN</span><span>01001110 01000100 — N/D</span><span>NO AUTOPLAY / 100% SCROLL CONTROL</span></div>
+    <div class="nd-f1-footer"><span>SCROLL TO DRIVE / REVERSE TO RETURN</span><span>AERO / 001 — N/D</span><span>NO AUTOPLAY / 100% SCROLL CONTROL</span></div>
   `;
   shell.appendChild(speed);
 
@@ -117,8 +121,7 @@
     featureTrack.style.transform = "translate3d(" + (-featureOffset) + "px,0,0)";
   });
 
-  // Move the existing discover marquee after the four main bands; keep all its content.
-  if (marquee) main.insertBefore(marquee, shell.nextSibling);
+  // The marquee and Discover section stay in their original narrative position.
 
   const car = $("#ndF1Car", speed);
   const revealRect = $("#ndBinaryRevealRect", speed);
