@@ -1,5 +1,5 @@
 /* NEXTDEV / ND-005 ARCHITECTURAL MAZE ENGINE
-   Guided spatial layer, accessible destination map, opt-in ambient sound. */
+   Guided spatial layer and accessible destination map. Silent by design. */
 (() => {
   "use strict";
   if (window.__ND_ARCHITECTURAL_MAZE__) return;
@@ -67,7 +67,7 @@
       <a href="nexus.html"><span>05</span> NEXUS ↗</a>
       <a href="NOS.html"><span>06</span> ULTRON ↗</a>
     </div>
-    <div class="nd-maze-panel-foot"><span>AMBIENT / OPT-IN</span><button class="nd-maze-audio" type="button" aria-pressed="false">SOUND OFF</button></div>`;
+    <div class="nd-maze-panel-foot"><span>NO AUDIO / VISUAL NAVIGATION</span><span>ND—005</span></div>`;
   document.body.append(panel);
 
   const readout = document.createElement("div");
@@ -77,7 +77,6 @@
   document.body.append(readout);
 
   const toggle = $(".nd-maze-toggle", nav);
-  const audioButton = $(".nd-maze-audio", panel);
   const mapLinks = Array.from($$(".nd-maze-links a", panel));
   function setPanel(open) {
     toggle.setAttribute("aria-expanded", String(open));
@@ -152,71 +151,4 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden) requestPaint(); });
   paintMaze();
 
-  /* Ambient bed is synthesised locally and only after explicit opt-in. */
-  let audioContext = null;
-  let audioNodes = null;
-  let soundOn = false;
-  function startAmbient() {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) {
-      audioButton.textContent = "AUDIO UNAVAILABLE";
-      audioButton.disabled = true;
-      return;
-    }
-    try {
-      audioContext = audioContext || new AudioContextClass();
-      if (audioContext.state === "suspended") audioContext.resume();
-      const master = audioContext.createGain();
-      const filter = audioContext.createBiquadFilter();
-      const low = audioContext.createOscillator();
-      const high = audioContext.createOscillator();
-      const lowGain = audioContext.createGain();
-      const highGain = audioContext.createGain();
-      const lfo = audioContext.createOscillator();
-      const lfoGain = audioContext.createGain();
-      filter.type = "lowpass";
-      filter.frequency.value = 310;
-      master.gain.value = 0.0001;
-      low.type = "sine"; low.frequency.value = 55;
-      high.type = "sine"; high.frequency.value = 82.41;
-      lowGain.gain.value = 0.56;
-      highGain.gain.value = 0.22;
-      lfo.type = "sine"; lfo.frequency.value = 0.075;
-      lfoGain.gain.value = 0.003;
-      low.connect(lowGain); high.connect(highGain);
-      lowGain.connect(filter); highGain.connect(filter);
-      filter.connect(master); master.connect(audioContext.destination);
-      lfo.connect(lfoGain); lfoGain.connect(master.gain);
-      low.start(); high.start(); lfo.start();
-      master.gain.setTargetAtTime(0.012, audioContext.currentTime, 1.2);
-      audioNodes = { master, low, high, lfo };
-      soundOn = true;
-      audioButton.textContent = "SOUND ON";
-      audioButton.setAttribute("aria-pressed", "true");
-    } catch (_) {
-      audioButton.textContent = "AUDIO UNAVAILABLE";
-      audioButton.disabled = true;
-    }
-  }
-  function stopAmbient() {
-    if (!audioContext || !audioNodes) return;
-    const nodes = audioNodes;
-    audioNodes = null;
-    soundOn = false;
-    nodes.master.gain.setTargetAtTime(0.0001, audioContext.currentTime, 0.18);
-    window.setTimeout(() => {
-      try { nodes.low.stop(); nodes.high.stop(); nodes.lfo.stop(); } catch (_) {}
-      try { nodes.master.disconnect(); } catch (_) {}
-    }, 900);
-    audioButton.textContent = "SOUND OFF";
-    audioButton.setAttribute("aria-pressed", "false");
-  }
-  audioButton.addEventListener("click", () => {
-    if (soundOn) stopAmbient();
-    else startAmbient();
-  });
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden && soundOn) stopAmbient();
-  });
-  window.addEventListener("pagehide", stopAmbient, { once: true });
 })();
