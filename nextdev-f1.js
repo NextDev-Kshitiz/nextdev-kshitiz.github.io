@@ -13,7 +13,7 @@ engine.addEventListener("ended",()=>label("ENGINE AUDIO / COMPLETE"));
 engine.addEventListener("error",()=>{failed=true;label("ENGINE AUDIO / SOURCE UNAVAILABLE");});
 if("IntersectionObserver"in window){new IntersectionObserver(entries=>entries.forEach(entry=>{inside=entry.isIntersecting;if(inside){if(armed&&engine.paused)play();}else if(!engine.paused){engine.pause();engine.currentTime=0;label(armed?"ENGINE AUDIO / ARMED":"ENGINE AUDIO / STANDBY");}}),{threshold:.28}).observe(section);}
 let queued=false;
-const update=()=>{const rect=section.getBoundingClientRect(),span=Math.max(1,rect.height-window.innerHeight),p=Math.max(0,Math.min(1,(window.innerHeight*.85-rect.top)/span));section.style.setProperty("--f1-progress",p.toFixed(4));queued=false;};
+const update=()=>{const rect=section.getBoundingClientRect(),span=Math.max(1,rect.height-window.innerHeight),p=Math.max(0,Math.min(1,(window.innerHeight*.85-rect.top)/span));section.style.setProperty("--f1-progress",p.toFixed(4));const compact=window.matchMedia("(max-width:700px)").matches;section.style.setProperty("--f1-x",(p*(compact?90:230)).toFixed(2)+"px");section.style.setProperty("--f1-y",(p*(compact?-30:-70)).toFixed(2)+"px");section.style.setProperty("--f1-rotation",(-12+p*38).toFixed(2)+"deg");queued=false;};
 const queue=()=>{if(queued)return;queued=true;requestAnimationFrame(update);};
 window.addEventListener("scroll",queue,{passive:true});window.addEventListener("resize",queue,{passive:true});update();
 })();
