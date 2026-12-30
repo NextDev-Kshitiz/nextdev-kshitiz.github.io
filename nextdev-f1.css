@@ -1,0 +1,33 @@
+/* NEXTDEV / F1 AERO STUDY */
+.f1-experience{--f1-progress:0;position:relative;overflow:hidden;padding:clamp(90px,10vw,150px) clamp(22px,6.3vw,100px)!important;background:#070a10!important;color:#f4f6fa!important;border-top:1px solid rgba(255,255,255,.12)}
+.f1-experience:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,black,transparent 90%)}
+.f1-topline{position:relative;display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(255,255,255,.18);padding-bottom:15px;color:#9aa6b8;font:9px "DM Mono",monospace;letter-spacing:.15em}
+.f1-intro{position:relative;display:grid;grid-template-columns:1fr minmax(220px,340px);align-items:end;gap:20px;max-width:1320px;margin:clamp(65px,9vw,120px) auto 35px}
+.f1-kicker{grid-column:1/-1;margin:0 0 6px;color:#a9b9d8;font:10px "DM Mono",monospace;letter-spacing:.18em}
+.f1-kicker i,.f1-live-dot{display:inline-block;width:7px;height:7px;margin-right:10px;border-radius:50%;background:#e04b42;box-shadow:0 0 12px rgba(224,75,66,.6)}
+.f1-intro h2{margin:0;color:#f5f6f8;font:600 clamp(64px,10vw,138px)/.84 "Space Grotesk",sans-serif;letter-spacing:-.095em}
+.f1-intro h2 em{color:#7898ff;font-family:"Instrument Serif",serif;font-weight:400;letter-spacing:-.04em}
+.f1-deck{max-width:330px;margin:0 0 5px;color:#aab4c4;font:14px/1.8 "DM Sans",sans-serif}
+.f1-stage{position:relative;max-width:1320px;height:clamp(410px,54vw,650px);margin:0 auto;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:radial-gradient(ellipse at 55% 50%,#14203a 0,#0a101c 48%,#080b12 80%)}
+.f1-stage:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 48%,rgba(107,140,220,.08) 49%,transparent 50%),repeating-linear-gradient(0deg,transparent 0 39px,rgba(255,255,255,.035) 40px),repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,255,255,.035) 40px)}
+.f1-track{position:absolute;inset:8% 12%;border:2px solid rgba(197,211,239,.65);border-left-color:rgba(197,211,239,.25);border-radius:46% 54% 42% 58%/36% 42% 58% 64%;transform:rotate(-18deg) scaleX(1.16);box-shadow:0 0 0 18px rgba(255,255,255,.025),0 0 0 19px rgba(255,255,255,.08),inset 0 0 0 18px rgba(255,255,255,.025)}
+.f1-track:after{content:"";position:absolute;inset:18px;border:1px dashed rgba(255,255,255,.18);border-radius:inherit}
+.f1-track-label{position:absolute;top:8%;left:5%;color:#92a6ce;font:8px "DM Mono",monospace;letter-spacing:.14em;transform:rotate(18deg)}
+.f1-track-label-b{top:auto;left:auto;right:4%;bottom:9%}
+.f1-car{position:absolute;left:50%;top:50%;width:88px;height:210px;transform:translate3d(calc(-50% + var(--f1-progress)*230px),calc(-50% - var(--f1-progress)*70px),0) rotate(calc(-12deg + var(--f1-progress)*38deg));transform-origin:center;will-change:transform;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55))}
+.f1-nose{position:absolute;left:34px;top:12px;width:20px;height:90px;background:linear-gradient(90deg,#b9c9ef,#f5f6fa 45%,#637fbf);clip-path:polygon(50% 0,100% 35%,75% 100%,25% 100%,0 35%)}
+.f1-cockpit{position:absolute;z-index:2;left:31px;top:69px;width:26px;height:58px;border-radius:48% 48% 38% 38%;background:linear-gradient(90deg,#0a111e,#243b67 50%,#080c14);border:1px solid #9aaed5}
+.f1-spine{position:absolute;left:40px;top:105px;width:8px;height:80px;background:linear-gradient(90deg,#536c9e,#dce5f7,#536c9e);border-radius:8px}
+.f1-front-wing,.f1-rear-wing{position:absolute;z-index:3;left:8px;width:72px;height:8px;background:linear-gradient(90deg,#d9e2f5,#536c9e 18%,#dfe6f4 50%,#536c9e 82%,#d9e2f5);border:1px solid #aebfe0}
+.f1-front-wing{top:18px;transform:skewY(-5deg)}.f1-rear-wing{top:178px;height:10px;transform:skewY(3deg)}
+.f1-wheel{position:absolute;z-index:1;width:13px;height:43px;border-radius:4px;background:linear-gradient(90deg,#020306,#202630,#020306);border:1px solid #566171}
+.wheel-a{left:7px;top:60px}.wheel-b{right:7px;top:60px}.wheel-c{left:7px;top:145px}.wheel-d{right:7px;top:145px}
+.f1-telemetry{position:absolute;left:22px;bottom:18px;display:flex;gap:26px;color:#8493aa;font:8px "DM Mono",monospace;letter-spacing:.12em}
+.f1-telemetry b{display:block;margin-top:7px;color:#e7edf8;font-weight:500}
+.f1-footerline{position:relative;max-width:1320px;margin:18px auto 0;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px}
+.f1-footerline>div{font:9px "DM Mono",monospace;letter-spacing:.12em;color:#b7c3d7}
+.f1-audio-arm{border:1px solid rgba(255,255,255,.55);background:transparent;color:#f5f6fa;padding:13px 17px;font:9px "DM Mono",monospace;letter-spacing:.1em;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.f1-audio-arm:hover,.f1-audio-arm[aria-pressed="true"]{background:#e9eef9;color:#080b12;border-color:#e9eef9}
+.f1-audio-arm span{margin-left:16px}.f1-footerline>p{grid-column:1/-1;margin:0;color:#7f8ba0;font:10px "DM Sans",sans-serif}
+@media(max-width:700px){.f1-topline{font-size:7px;letter-spacing:.08em}.f1-intro{grid-template-columns:1fr;gap:18px;margin-top:65px}.f1-intro h2{font-size:clamp(58px,15vw,92px)}.f1-deck{max-width:290px}.f1-stage{height:430px}.f1-track{inset:12% 4%;transform:rotate(-18deg) scaleX(1.25)}.f1-car{transform:translate3d(calc(-50% + var(--f1-progress)*90px),calc(-50% - var(--f1-progress)*30px),0) rotate(calc(-12deg + var(--f1-progress)*38deg))}.f1-telemetry{gap:12px;left:12px;font-size:7px}.f1-footerline{grid-template-columns:1fr;align-items:start}.f1-audio-arm{justify-self:start}.f1-footerline>p{grid-column:auto}}
+@media(prefers-reduced-motion:reduce){.f1-car{will-change:auto;transform:translate(-50%,-50%)!important;transition:none!important}}
