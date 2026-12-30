@@ -4,7 +4,7 @@ html{background:var(--nd-bg)!important;color-scheme:dark;scroll-behavior:auto;sc
 body{background:var(--nd-bg)!important;color:var(--nd-ink)!important;font-family:"Space Grotesk",Arial,sans-serif;overflow-x:clip}
 body::before{opacity:.14!important;background-image:linear-gradient(#8ea5d00b 1px,transparent 1px),linear-gradient(90deg,#8ea5d00b 1px,transparent 1px)!important;background-size:64px 64px!important}
 ::selection{background:var(--nd-blue);color:#fff}
-.site-header{height:82px!important;padding:0 clamp(20px,5vw,84px)!important;background:#080b12d9!important;border-bottom:1px solid var(--nd-line)!important;backdrop-filter:blur(18px)!important}
+.site-header{height:82px!important;padding:0 clamp(20px,5vw,84px)!important;background:#080b12d9!important;border-bottom:1px solid var(--nd-line)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .brand{color:var(--nd-ink)!important;gap:12px!important;font:19px "Space Grotesk",sans-serif!important;letter-spacing:-.06em}
 .brand img{width:32px!important;height:32px!important;object-fit:contain;filter:grayscale(1) brightness(2)}
 .brand small{color:var(--nd-muted)!important;font:9px "DM Mono",monospace!important;letter-spacing:.15em!important}
