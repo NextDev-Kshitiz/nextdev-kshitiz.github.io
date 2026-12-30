@@ -20,7 +20,11 @@
   shell.className = "nd-four-band-shell";
   main.insertBefore(shell, hero);
   const marquee = $(".marquee", main);
-  shell.append(hero, about, projects);
+  const intro = $(".intro", main);
+  shell.append(hero);
+  if (marquee) shell.append(marquee);
+  if (intro) shell.append(intro);
+  shell.append(about, projects);
 
   const speed = document.createElement("section");
   speed.className = "nd-f1-band";
@@ -117,8 +121,7 @@
     featureTrack.style.transform = "translate3d(" + (-featureOffset) + "px,0,0)";
   });
 
-  // Move the existing discover marquee after the four main bands; keep all its content.
-  if (marquee) main.insertBefore(marquee, shell.nextSibling);
+  // The marquee and Discover section stay in their original narrative position.
 
   const car = $("#ndF1Car", speed);
   const revealRect = $("#ndBinaryRevealRect", speed);
