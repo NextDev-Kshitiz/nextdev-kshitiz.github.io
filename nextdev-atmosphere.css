@@ -1,0 +1,130 @@
+/* NEXTDEV / ND-006 ATMOSPHERE LAYER
+   Architectural editorial art direction. No libraries, filters or audio. */
+:root{
+  --nd-stone:#e9e5dc;
+  --nd-paper:#f5f2eb;
+  --nd-ink:#171a1d;
+  --nd-cobalt:#315b73;
+  --nd-rust:#a65d43;
+  --nd-olive:#77765b;
+  --nd-rule:rgba(23,26,29,.18);
+}
+html{scroll-behavior:smooth}
+body{background:var(--nd-paper)}
+/* A quiet technical print texture, built from gradients rather than image noise. */
+body:before{
+  content:"";position:fixed;inset:0;z-index:20;pointer-events:none;opacity:.12;
+  background-image:repeating-linear-gradient(0deg,transparent 0 3px,rgba(35,32,26,.035) 4px);
+  mix-blend-mode:multiply;
+}
+.site-header{background:rgba(245,242,235,.92);border-bottom-color:var(--nd-rule)}
+.header-status i{background:var(--nd-olive);box-shadow:none}
+.nd-journey-stage{
+  background:
+    radial-gradient(ellipse at 74% 46%,rgba(166,93,67,.10),transparent 36%),
+    linear-gradient(112deg,#171a1d 0%,#242a2d 54%,#1b2428 100%);
+}
+.nd-journey-stage:after{
+  content:"N/D     ARCHITECTURAL STUDY / 005";position:absolute;right:clamp(20px,4vw,64px);top:50%;
+  writing-mode:vertical-rl;color:rgba(245,242,235,.34);font:10px "DM Mono",monospace;letter-spacing:.18em;
+  pointer-events:none;z-index:4;
+}
+.nd-journey-topline,.nd-journey-bottom{color:rgba(245,242,235,.66)}
+.nd-blue{color:#c27b5d!important}
+.nd-primary-link{background:#a65d43!important;color:#fff!important;border-color:#a65d43!important}
+.nd-secondary-link{border-color:rgba(245,242,235,.35)!important}
+.nd-engine{filter:none!important}
+.nd-engine-ring{border-color:rgba(190,170,145,.65)!important;box-shadow:none!important}
+.nd-engine-core{background:radial-gradient(circle at 35% 30%,#c9bda9,#6c7778 58%,#263239)!important;box-shadow:none!important}
+.nd-engine-blade{background:linear-gradient(120deg,#b8b1a3,#59656a 58%,#252e33)!important}
+.nd-tunnel{opacity:.58}
+.nd-tunnel-core{background:radial-gradient(ellipse,#a65d43 0%,rgba(166,93,67,.16) 26%,transparent 65%)!important}
+.nd-inner-window{border-color:rgba(233,229,220,.24)!important}
+.nd-window-cell{background:rgba(233,229,220,.035)!important;border-color:rgba(233,229,220,.2)!important}
+.nd-window-cell b{color:#e9e5dc!important}
+.nd-window-cell span{color:#c27b5d!important}
+.nd-scene-two-copy h2 span,.nd-scene-three-copy h2 em{color:#c27b5d!important}
+.nd-scene-three-mark{color:rgba(233,229,220,.08)!important}
+.nd-maze-architecture{opacity:.45;mix-blend-mode:screen}
+.nd-maze-architecture .maze-route{stroke:#c27b5d!important}
+.nd-maze-toggle{background:#e9e5dc!important;color:#171a1d!important;border-color:#c9c1b4!important}
+.nd-maze-panel{background:#e9e5dc!important;color:#171a1d!important}
+.nd-maze-panel a{color:#171a1d!important}
+.nd-maze-panel-foot{color:#77765b!important}
+.nd-maze-scene-readout{color:#77765b!important}
+/* Section labels become physical annotations, not decorative floating bubbles. */
+.work-section,.maker-log-section,.about-section,.academy-section,.nd-lab-section,.closing-section{position:relative;isolation:isolate}
+.work-section:before,.maker-log-section:before,.about-section:before,.academy-section:before,.nd-lab-section:before{
+  content:"FIELD NOTE   /   ND—005";position:absolute;right:clamp(18px,5vw,76px);top:34px;
+  color:rgba(23,26,29,.38);font:9px "DM Mono",monospace;letter-spacing:.17em;z-index:-1;
+}
+.work-section{background:linear-gradient(180deg,#f5f2eb,#e9e5dc)}
+.work-heading h2 em,.maker-log-intro h2 em,.about-copy h2 em,.academy-grid h2 em{color:#a65d43}
+.section-kicker,.eyebrow,.nd-lab-kicker{color:#77765b!important}
+.project-track{perspective:1200px;overflow-x:auto;overscroll-behavior-x:contain}
+.project-card{
+  --nd-side-drift:0px;--nd-rise:0px;
+  border-color:#c9c1b4!important;background:#f1eee6!important;
+  box-shadow:0 16px 38px rgba(31,34,34,.07);
+  transform:translate3d(var(--nd-side-drift),var(--nd-rise),0)!important;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .3s!important;
+}
+.project-card:nth-child(3n+1){--nd-card-tone:#315b73}
+.project-card:nth-child(3n+2){--nd-card-tone:#a65d43}
+.project-card:nth-child(3n){--nd-card-tone:#77765b}
+.project-card .card-top,.project-card .card-meta{color:#77765b!important}
+.project-card .card-art{
+  overflow:hidden;transform:translateZ(0) scale(var(--nd-art-zoom,1)) translateY(var(--nd-art-rise,0px));
+  transform-origin:center center;transition:transform .55s cubic-bezier(.2,.7,.2,1);
+}
+.project-card .card-art:after{
+  content:"";position:absolute;inset:0;pointer-events:none;border:1px solid rgba(255,255,255,.13);
+  background:linear-gradient(125deg,rgba(255,255,255,.09),transparent 34%,rgba(20,24,26,.08));
+}
+.project-card:nth-child(3n+1) .card-art{background-color:#536b72!important}
+.project-card:nth-child(3n+2) .card-art{background-color:#9c674f!important}
+.project-card:nth-child(3n) .card-art{background-color:#74765f!important}
+.project-card:hover{box-shadow:0 24px 48px rgba(31,34,34,.13);border-color:#8f887c!important}
+.project-card:hover .card-art{transform:translateY(-3px) scale(1.025)}
+.card-info h3{letter-spacing:-.045em}
+.status{color:#77765b!important}
+.archive-bar,.archive-hint,.archive-controls{border-color:#c9c1b4!important}
+.view-switch button[aria-pressed=true],.archive-controls button{background:#315b73!important;color:#fff!important;border-color:#315b73!important}
+.maker-log-section{background:#e9e5dc!important}
+.maker-project{border-color:#c9c1b4!important}
+.maker-project-index,.maker-project-facts span,.maker-timeline-date{color:#77765b!important}
+.maker-project-main h3 em,.maker-activity-head h2 em{color:#a65d43!important}
+.about-section{background:#f5f2eb!important}
+.portrait-frame{background:#d5d0c5!important;border-color:#c9c1b4!important}
+.academy-section{background:#dfe4e1!important}
+.academy-links a{border-color:rgba(23,26,29,.2)!important}
+.nd-lab-section{background:#20282b!important}
+.nd-lab-visual{background:linear-gradient(140deg,#35464b,#20282b)!important;border-color:rgba(233,229,220,.2)!important}
+.nd-lab-core{background:#a65d43!important;box-shadow:none!important}
+.nd-lab-orbit{border-color:rgba(233,229,220,.38)!important}
+.nd-lab-modes button[aria-pressed=true],.nd-lab-control.primary{background:#a65d43!important;border-color:#a65d43!important}
+.closing-section{background:#a65d43!important;color:#f5f2eb!important}
+.closing-section h2 em{color:#e7c7b7!important}
+.closing-link{border-color:rgba(245,242,235,.6)!important}
+.site-footer{background:#171a1d!important;color:#e9e5dc!important}
+.site-footer a{color:#e9e5dc!important}
+/* Motion is driven by real scroll position, with no scroll hijacking. */
+.nd-atmo-reveal{opacity:0;transform:translate3d(0,28px,0);transition:opacity .75s ease,transform .85s cubic-bezier(.2,.7,.2,1)}
+.nd-atmo-reveal.nd-atmo-visible{opacity:1;transform:translate3d(0,0,0)}
+.nd-atmo-marker{
+  position:absolute;z-index:2;pointer-events:none;color:rgba(23,26,29,.42);
+  font:9px "DM Mono",monospace;letter-spacing:.16em;text-transform:uppercase;
+}
+.nd-atmo-marker-one{left:4vw;top:24%;writing-mode:vertical-rl}
+.nd-atmo-marker-two{right:5vw;bottom:16%;color:rgba(23,26,29,.3)}
+@media(max-width:760px){
+  .nd-journey-stage:after{display:none}
+  .work-section:before,.maker-log-section:before,.about-section:before,.academy-section:before,.nd-lab-section:before{right:18px;top:20px;font-size:8px}
+  .project-card{--nd-side-drift:0px!important;transform:translate3d(0,var(--nd-rise),0)!important}
+  .nd-atmo-marker{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .nd-atmo-reveal{opacity:1;transform:none;transition:none}
+  .project-card,.project-card .card-art{transition:none!important;transform:none!important}
+}
