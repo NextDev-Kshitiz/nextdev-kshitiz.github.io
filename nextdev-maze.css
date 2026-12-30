@@ -38,8 +38,6 @@
 .nd-journey-stage .nd-scene-two{z-index:5}
 .nd-journey-stage .nd-scene-three{z-index:6}
 .nd-maze-architecture{z-index:3}
-.nd-journey-stage:before{z-index:12}
-.nd-journey-stage:after{z-index:13}
 
 /* Persistent orientation controls: one small control, one clear map. */
 .nd-maze-nav{
@@ -124,4 +122,10 @@
   .nd-maze-panel,.nd-maze-toggle,.nd-maze-links a{transition:none}
   .nd-maze-architecture .maze-frame,.nd-maze-architecture .maze-route-group{transform:none}
   .nd-maze-architecture .maze-route{stroke-dashoffset:0}
+}
+
+@media(max-width:650px){
+  .site-header .header-status{display:none}
+  .nd-maze-nav{margin-left:auto}
+  .nd-maze-toggle{min-width:64px;justify-content:center}
 }
