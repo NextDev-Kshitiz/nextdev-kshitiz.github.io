@@ -115,3 +115,23 @@ Only after review and explicit approval: merge the redesign branch and deploy. U
 ## Current implementation note
 
 The command menu and contextual scene indicator are the first implementation slice. Their presence does not imply that the full four-world product, every simulation, PWA mode, or secure NEXUS backend is complete.
+
+
+## Hybrid interaction direction — 2026-12-30
+
+The founder has now approved combining the supplied reference vocabulary into one coherent NextDev experience. Use these techniques selectively and purposefully:
+
+- Scroll zoom and pinning for a small number of cinematic story beats; preserve native vertical scrolling and never trap the visitor.
+- Kinetic typography and pointer-reactive variable-font tropism for the hero and section statements.
+- CSS 3D rotation and object interaction for project cards and engineering artifacts; do not introduce a heavy WebGL dependency for decorative depth.
+- Magnetic controls and pointer-following spotlight details on fine-pointer devices only.
+- Clip-path page wipes and lightweight image reveal/morph treatments between internal destinations.
+- Horizontal project rails and restrained parallax; touch scrolling must remain natural and keyboard-operable.
+- Opt-in Web Audio and functional mini-labs with visible controls and meaningful learning outcomes.
+- SVG displacement/liquid distortion only as a restrained enhancement, with a static fallback and reduced-motion handling.
+
+Visual synthesis: technical F1 telemetry and pit-wall instrumentation + aerospace/jet engineering + editorial agency craft + interactive product thinking. Keep the result original; do not imitate third-party brand layouts or assets. Retain the existing graphite/cobalt/warm-paper design language as the foundation, with restrained signal accents. Preserve all existing routes, project descriptions, founder links, AI integration and learning content. Optimize for low-memory devices and mobile browsers.
+
+## Execution authorization — 2026-12-30
+
+The founder has instructed implementation of the hybrid experience in the existing repository and authorized deployment after verification. Continue from the latest main snapshot on a fresh dedicated redesign branch; do not merge or deploy until implementation and available checks are complete. If browser-level visual QA cannot be performed in this environment, state that limitation and do not claim it passed.
