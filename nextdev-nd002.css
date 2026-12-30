@@ -35,7 +35,6 @@ html::after{
 }
 .nd-thoughtline path{
   stroke-width:1.6!important;
-  filter:drop-shadow(0 0 4px #477bff55)!important;
 }
 
 #mainNav a.nav-admin{color:#9db5ff!important}
@@ -61,3 +60,14 @@ html::after{
 .nd-f1-title em{font-family:"Instrument Serif",Georgia,serif!important;font-style:italic!important;font-weight:400!important;letter-spacing:-.025em!important;color:#8da8ff!important}
 .nd-f1-meaning{color:#aab5c7!important}
 .nd-f1-footer{border-color:#ffffff26!important;color:#8995a8!important}
+
+/* A single confident cobalt chapter breaks the paper / instrument palette. */
+.manifesto{background:#2457df!important;color:#fff!important}
+.manifesto .scene-label,.manifesto .scene-label span:first-child{color:#fff!important}
+.manifesto .scene-label span:last-child{color:#dbe4ff!important}
+.manifesto-overline,.manifesto .principle span{color:#dbe4ff!important}
+.manifesto h2{color:#fff!important}
+.manifesto h2 em{color:#dbe4ff!important;-webkit-text-stroke:0!important}
+.manifesto-copy,.manifesto .principle p{color:#eef2ff!important}
+.manifesto .principles,.manifesto .principle{border-color:#ffffff55!important}
+.manifesto-bg{opacity:.07!important}
