@@ -1,158 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://nextdev-ai-api.jainkshitiz310312.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';">
-<meta name="theme-color" content="#f5f4ef">
-<meta name="description" content="NextDev is a student-built engineering and learning lab exploring software, systems, aerospace ideas and original projects. Learn, experiment and build.">
-<meta property="og:title" content="NextDev — Engineered to Be Different">
-<meta property="og:description" content="A student-built engineering lab connecting software, systems thinking, aerospace curiosity and original projects.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta name="theme-color" content="#e9e8e2">
+<meta name="description" content="NextDev is an independent engineering and creative development lab by Kshitiz Jain. Explore original software, experiments, learning and systems.">
+<meta property="og:title" content="NextDev — Independent Engineering & Creative Development">
+<meta property="og:description" content="A working archive of experiments, software, systems and ideas in progress.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nextdevelopers.in/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://nextdevelopers.in/">
-<title>NextDev — Engineered to Be Different</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="nextdev-home.css">
-<link rel="stylesheet" href="nextdev-redesign.css">
-<link rel="stylesheet" href="nextdev-awwwards.css">
-<link rel="stylesheet" href="nextdev-nd001.css">
-  <link rel="stylesheet" href="nextdev-four-band.css">
-<link rel="stylesheet" href="nextdev-nd002.css">
-<link rel="stylesheet" href="nextdev-engagement.css">
-<link rel="stylesheet" href="nextdev-flightdeck.css">
-<link rel="stylesheet" href="nextdev-project-archive.css">
-  <link rel="stylesheet" href="nextdev-final-polish.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nextdev-archive.css">
+<title>NextDev — Independent Engineering & Creative Development</title>
 </head>
-<body class="nd-home-page">
-<div class="nd-preloader" role="status" aria-live="polite" aria-label="Initialising NextDev">
-  <div class="nd-boot-grid" aria-hidden="true"></div>
-  <div class="nd-boot-panel">
-    <div class="nd-boot-top"><div class="nd-boot-brand"><span class="nd-boot-mark">N/D</span><span class="nd-boot-word">NEXTDEV<small>AEROSPACE SYSTEM INITIALISATION</small></span></div><span>ND / 001</span></div>
-    <div class="nd-boot-core" aria-hidden="true"><span class="nd-boot-orbit"></span><span class="nd-boot-coremark">N/D</span></div>
-    <div class="nd-boot-status" data-boot-status>LOADING ASSETS</div>
-    <div class="nd-boot-track" role="progressbar" aria-label="Page resources loaded" aria-valuemin="0" aria-valuemax="100"><span class="nd-boot-fill"></span></div>
-    <div class="nd-boot-meta"><span>CORE SYSTEM / ONLINE CHECK</span><strong data-boot-percent>00%</strong></div>
-    <button class="nd-boot-skip" type="button" data-boot-skip>SKIP INTRO ↗</button>
-  </div>
-</div>
-<a class="skip-link" href="#main-content">SKIP TO CONTENT</a>
-<svg class="nd-thoughtline" id="ndThoughtline" aria-hidden="true" focusable="false"><defs><linearGradient id="ndLineGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2f4f8"/><stop offset="42%" stop-color="#477bff"/><stop offset="100%" stop-color="#a7baff"/></linearGradient></defs><path id="ndThoughtPath" pathLength="1"/></svg>
-<div class="scroll-meter" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="scrollProgress"></span></div>
+<body>
 <header class="site-header">
-  <a class="brand" href="index.html" aria-label="NextDev home"><img src="logo.png" alt=""><span>NextDev<small>INDEPENDENT TECH SPACE</small></span></a>
-  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><i class="fas fa-bars"></i></button>
-  <button class="nd-command-toggle" id="ndCommandToggle" type="button" aria-haspopup="dialog" aria-controls="ndCommand" aria-expanded="false"><span class="nd-command-toggle-label">COMMAND / MENU</span><span class="nd-command-toggle-mark" aria-hidden="true"><i></i><i></i></span></button>
-  <nav id="mainNav" aria-label="Primary navigation">
-    <a href="#discover">Discover</a><a href="#founder">The maker</a><a href="#projects">Projects</a><a href="#lab">The lab</a><a href="#approach">Approach</a><a href="courses.html">Learn</a><a href="nexus.html">NEXUS</a><a href="NOS.html">ULTRON</a>
-  </nav>
+  <a class="brand" href="#top" aria-label="NextDev home"><span class="brand-mark">N/D</span><span class="brand-name">NEXTDEV<small>INDEPENDENT DIGITAL WORKSHOP</small></span></a>
+  <nav class="main-nav" aria-label="Main navigation"><a href="#work">WORK <span>07</span></a><a href="#about">ABOUT</a><a href="courses.html">ACADEMY ↗</a><a href="liveclasses.html">SESSIONS ↗</a></nav>
+  <div class="header-status"><i></i><span>INDEPENDENT / BUILDING</span></div>
 </header>
-<div class="nd-command-overlay" id="ndCommand" hidden>
-  <section class="nd-command-panel" role="dialog" aria-modal="true" aria-labelledby="ndCommandTitle" tabindex="-1">
-    <div class="nd-command-topline"><span>N/D — DESTINATION SELECTOR</span><button class="nd-command-close" type="button" data-command-close aria-label="Close command menu">×</button></div>
-    <div class="nd-command-heading"><h2 id="ndCommandTitle">Choose your<br><em>next frontier.</em></h2><p>FOUR WORLDS. ONE ENGINEERING UNIVERSE.</p></div>
-    <nav class="nd-command-grid" aria-label="NextDev worlds">
-      <a class="nd-command-link" data-command-link data-world="hangar" href="#projects"><span class="nd-command-link-number">01</span><span class="nd-command-link-copy"><strong>THE HANGAR</strong><small>Real projects, engineering decisions, build notes and working experiments.</small></span><span class="nd-command-link-arrow" aria-hidden="true">↗</span></a>
-      <a class="nd-command-link" data-command-link data-world="academy" href="courses.html"><span class="nd-command-link-number">02</span><span class="nd-command-link-copy"><strong>THE ACADEMY</strong><small>Free learning resources, structured paths and practical lessons.</small></span><span class="nd-command-link-arrow" aria-hidden="true">↗</span></a>
-      <a class="nd-command-link" data-command-link data-world="maker" href="#founder"><span class="nd-command-link-number">03</span><span class="nd-command-link-copy"><strong>THE MAKER</strong><small>The human story, engineering logbook and the vision behind NextDev.</small></span><span class="nd-command-link-arrow" aria-hidden="true">↗</span></a>
-      <a class="nd-command-link" data-command-link data-world="lab" href="#lab"><span class="nd-command-link-number">04</span><span class="nd-command-link-copy"><strong>THE LAB</strong><small>Interactive code, logic, simulations and experiments to explore.</small></span><span class="nd-command-link-arrow" aria-hidden="true">↗</span></a>
-    </nav>
-    <div class="nd-command-footer"><span>FLIGHT DECK / NAVIGATION SYSTEM 001</span><a href="#connect" data-command-link>GO TO FINAL TRANSMISSION ↗</a></div>
+<main id="top">
+  <section class="intro" aria-labelledby="intro-title">
+    <div class="intro-top"><span>PORTFOLIO / N° 001 — 2026</span><span>ENGINEERING · SOFTWARE · CURIOSITY</span></div>
+    <div class="intro-grid">
+      <div class="intro-copy">
+        <p class="eyebrow">A SMALL WORKSHOP FOR BIG QUESTIONS</p>
+        <h1 id="intro-title">Ideas in<br>motion<span>.</span></h1>
+        <p class="intro-description">I'm Kshitiz — a student developer exploring software, systems and engineering. NextDev is my working archive: experiments made real, lessons learned and new questions worth chasing.</p>
+        <div class="intro-links"><a href="#work" class="text-link">EXPLORE SELECTED WORK <b>↘</b></a><a href="https://kshitizjain-developer.github.io/kj-portfolio/" target="_blank" rel="noopener noreferrer" class="text-link">ABOUT THE MAKER ↗</a></div>
+      </div>
+      <div class="intro-art" aria-label="NextDev typographic identity">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="intro-art-core"><span>N</span><span>/</span><span>D</span></div>
+        <div class="art-coordinate art-coordinate-a">28° 36' N<br>77° 06' E</div><div class="art-coordinate art-coordinate-b">ND—001<br>BUILD / 2026</div>
+        <div class="art-cross art-cross-a">+</div><div class="art-cross art-cross-b">+</div>
+      </div>
+    </div>
+    <div class="intro-bottom"><span>SCROLL TO EXPLORE <b>↓</b></span><span>DESIGNED TO THINK. BUILT TO TEST.</span><span>NEW DELHI / INDIA</span></div>
+  </section>
+
+  <section class="work-section" id="work" aria-labelledby="work-title">
+    <div class="section-kicker"><span>01 — SELECTED WORK</span><span>AN OPEN ARCHIVE OF EXPERIMENTS</span></div>
+    <div class="work-heading"><div><p class="eyebrow">THE WORKBENCH</p><h2 id="work-title">Things made<br><em>to work.</em></h2></div><p class="work-lead">A selection of desktop tools, web experiments and engineering ideas. Every project starts with a question, then earns its place through making.</p></div>
+    <div class="archive-bar">
+      <div class="telemetry" aria-label="Live archive telemetry">
+        <span>ASSETS <b id="asset-count">07 / 07</b></span><span>SESSION <b id="session-time">00:00</b></span><span>INTERACTIONS <b id="interaction-count">000</b></span>
+      </div>
+      <div class="view-switch" role="group" aria-label="Project layout">
+        <button type="button" data-view="carousel" aria-pressed="true">Carousel</button>
+        <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+        <button type="button" data-view="stack" aria-pressed="false">Stack</button>
+        <button type="button" data-view="index" aria-pressed="false">Index</button>
+      </div>
+    </div>
+    <div class="archive-hint"><span>DRAG TO BROWSE / SELECT A PROJECT FOR DETAILS</span><span id="view-label">VIEW 01 — CAROUSEL</span></div>
+    <div class="project-track" id="project-track" data-view="carousel" tabindex="0" aria-label="NextDev project archive">
+      <article class="project-card" data-number="01" data-category="DESKTOP / WINDOWS" data-title="SPIDEY NOTCH" data-role="PRODUCT DESIGN · DEVELOPMENT" data-status="PERSONAL PROJECT" data-description="A compact desktop experience inspired by the Dynamic Island idea. It brings media, system information and useful controls into one carefully considered interface." data-link="https://github.com/NextDev-Kshitiz">
+        <div class="card-top"><span>01 / DESKTOP EXPERIENCE</span><span>SP / 001</span></div><div class="card-art art-notch"><div class="notch-window"><div class="notch-pill"><i></i><b>SPIDEY NOTCH</b><span>•••</span></div><div class="notch-window-body"><span>DESKTOP / WINDOWS</span><strong>One interface.<br>Many possibilities.</strong><small>MEDIA · SYSTEM · NOTIFICATIONS</small></div></div><span class="art-index">ND—001</span></div><div class="card-info"><div><h3>SPIDEY NOTCH</h3><p>A custom desktop interface for useful things, kept close.</p></div><span class="status">PERSONAL PROJECT</span></div><div class="card-meta"><span>ROLE / DESIGN + CODE</span><button class="detail-button" type="button">DETAILS ↗</button></div>
+      </article>
+      <article class="project-card" data-number="02" data-category="LOCAL NETWORK / WEB" data-title="SPIDEY-MEDIA" data-role="SYSTEM DESIGN · DEVELOPMENT" data-status="BUILT" data-description="A local-network media streaming experiment designed for a personal setup. The project explores simple delivery, device-to-device access and a lightweight interface." data-link="https://github.com/NextDev-Kshitiz">
+        <div class="card-top"><span>02 / WEB EXPERIMENT</span><span>SP / 002</span></div><div class="card-art art-media"><div class="media-window"><span class="media-dot"></span><span class="media-dot"></span><span class="media-dot"></span><div class="media-play">▶</div><b>SPIDEY—MEDIA</b><small>YOUR MEDIA. YOUR NETWORK.</small></div><div class="media-wave"></div></div><div class="card-info"><div><h3>SPIDEY-MEDIA</h3><p>Your own media, moving across your own network.</p></div><span class="status">BUILT</span></div><div class="card-meta"><span>ROLE / SYSTEMS + CODE</span><button class="detail-button" type="button">DETAILS ↗</button></div>
+      </article>
+      <article class="project-card" data-number="03" data-category="ENGINEERING / SOFTWARE" data-title="ULTRON" data-role="SYSTEMS · SOFTWARE ENGINEERING" data-status="IN DEVELOPMENT" data-description="A technology project exploring software, systems and engineering ideas through practical tools and connected experiences." data-link="NOS.html">
+        <div class="card-top"><span>03 / ENGINEERING</span><span>SP / 003</span></div><div class="card-art art-ultron"><div class="ultron-mark"><div class="ultron-rings"><span></span></div><b>ULTRON</b><small>ENGINEERING / SOFTWARE</small></div><span class="art-coordinate">SYSTEM 003</span></div><div class="card-info"><div><h3>ULTRON</h3><p>Exploring the edges between software and systems.</p></div><span class="status">IN DEVELOPMENT</span></div><div class="card-meta"><span>ROLE / ENGINEERING</span><button class="detail-button" type="button">DETAILS ↗</button></div>
+      </article>
+      <article class="project-card" data-number="04" data-category="COMMUNITY / CONCEPT" data-title="NEXUS" data-role="PRODUCT CONCEPT · INTERFACE" data-status="CONCEPT STUDY" data-description="A developer-community concept for project journals, shared learning and collaboration. Public community features are not active while the secure backend is being developed." data-link="nexus.html">
+        <div class="card-top"><span>04 / COMMUNITY CONCEPT</span><span>SP / 004</span></div><div class="card-art art-nexus"><div class="nexus-symbol"><span></span><span></span><span></span><span></span></div><b>NEXUS</b><small>COMMUNITY / BUILD / SHARE</small><span class="art-coordinate">CONCEPT 004</span></div><div class="card-info"><div><h3>NEXUS</h3><p>A calmer space for builders to share work and progress.</p></div><span class="status">CONCEPT STUDY</span></div><div class="card-meta"><span>ROLE / PRODUCT + UI</span><button class="detail-button" type="button">DETAILS ↗</button></div>
+      </article>
+      <article class="project-card" data-number="05" data-category="DESKTOP / CUSTOMISATION" data-title="SPIDEY RAIN" data-role="VISUAL DESIGN · DESKTOP" data-status="EXPERIMENT" data-description="A desktop customisation experiment focused on atmosphere, ambient motion and a distinctive interface." data-link="">
+        <div class="card-top"><span>05 / DESKTOP CUSTOMISATION</span><span>SP / 005</span></div><div class="card-art art-rain"><div class="rain-lines"></div><div class="rain-title">SPIDEY<br><em>RAIN</em></div><span class="art-coordinate">ATMOSPHERE STUDY</span></div><div class="card-info"><div><h3>SPIDEY RAIN</h3><p>A small study in atmosphere and desktop identity.</p></div><span class="status">EXPERIMENT</span></div><div class="card-meta"><span>ROLE / VISUAL SYSTEM</span><button class="detail-button" type="button">DETAILS ↗</button></div>
+      </article>
+      <article class="project-card" data-number="06" data-category="UI / DESKTOP" data-title="SPIDEY GAME BAR" data-role="INTERFACE DESIGN · DEVELOPMENT" data-status="EXPERIMENT" data-description="A compact desktop control-strip concept for quick actions, system context and a focused gaming setup." data-link="">
+        <div class="card-top"><span>06 / UI EXPERIMENT</span><span>SP / 006</span></div><div class="card-art art-game"><div class="game-panel"><span>SP / CONTROL SURFACE</span><div class="game-controls"><i>◫</i><i>◉</i><i>⌁</i><i>↗</i></div><b>GAME BAR</b><small>QUICK CONTROL / 006</small></div></div><div class="card-info"><div><h3>SPIDEY GAME BAR</h3><p>A compact control surface for a more personal desktop.</p></div><span class="status">EXPERIMENT</span></div><div class="card-meta"><span>ROLE / UI + CODE</span><button class="detail-button" type="button">DETAILS ↗</button></div>
+      </article>
+      <article class="project-card" data-number="07" data-category="DESKTOP / COMPANION" data-title="SPIDEY PET" data-role="CONCEPT · INTERACTION" data-status="PLANNED" data-description="A planned desktop companion concept with a custom interface, small interactions and a personality of its own." data-link="">
+        <div class="card-top"><span>07 / DESKTOP COMPANION</span><span>SP / 007</span></div><div class="card-art art-pet"><div class="pet-orbit"><div class="pet-face"><i></i><i></i><b>⌣</b></div></div><b>SPIDEY PET</b><small>A COMPANION IN THE CORNER OF YOUR SCREEN</small></div><div class="card-info"><div><h3>SPIDEY PET</h3><p>A little companion for the desktop, still taking shape.</p></div><span class="status">PLANNED</span></div><div class="card-meta"><span>ROLE / CONCEPT</span><button class="detail-button" type="button">DETAILS ↗</button></div>
+      </article>
+    </div>
+    <div class="archive-controls"><span>01 — 07 / SELECTED BUILDS</span><div><button id="previous-project" type="button" aria-label="Previous project">←</button><button id="next-project" type="button" aria-label="Next project">→</button></div><span>END OF CURRENT ARCHIVE ↗</span></div>
+  </section>
+
+  <section class="about-section" id="about">
+    <div class="section-kicker"><span>02 — THE MAKER</span><span>PEOPLE BEFORE PIXELS</span></div>
+    <div class="about-grid"><div class="portrait-frame"><img src="founder.png" alt="Kshitiz Jain, founder of NextDev" loading="lazy"><span>PORTRAIT / KJ—001</span></div><div class="about-copy"><p class="eyebrow">STUDENT / DEVELOPER / BUILDER</p><h2>Curiosity is<br><em>a starting point.</em></h2><p>I'm Kshitiz. I like understanding how things work — from code and interfaces to the systems behind them. NextDev is a place to document that process, share what I learn and turn experiments into useful projects.</p><a class="text-link" href="https://kshitizjain-developer.github.io/kj-portfolio/" target="_blank" rel="noopener noreferrer">MORE ABOUT THE MAKER ↗</a></div></div>
+  </section>
+
+  <section class="academy-section" id="academy">
+    <div class="section-kicker"><span>03 — LEARNING / NOTES</span><span>KNOWLEDGE SHOULD MOVE</span></div>
+    <div class="academy-grid"><div><p class="eyebrow">THE ACADEMY</p><h2>Learn the<br><em>foundations.</em></h2></div><div><p>Short notes, clear explanations and practical learning paths for curious minds. Start simple, understand deeply, then build something of your own.</p><div class="academy-links"><a href="courses.html"><span>01 / FIELD NOTES</span><b>Explore learning notes ↗</b></a><a href="liveclasses.html"><span>02 / LIVE SESSIONS</span><b>View live classes ↗</b></a></div></div></div>
+  </section>
+
+  <section class="closing-section">
+    <div class="closing-top"><span>04 — KEEP EXPLORING</span><span>THE NEXT QUESTION IS YOURS</span></div>
+    <h2>Make something<br><em>that matters.</em></h2>
+    <p>One idea. One experiment. One better version.</p>
+    <a href="https://github.com/NextDev-Kshitiz" target="_blank" rel="noopener noreferrer" class="closing-link">FOLLOW THE WORK ON GITHUB ↗</a>
+  </section>
+</main>
+<footer class="site-footer"><a class="footer-brand" href="#top">NEXTDEV<span>.</span></a><span>INDEPENDENT / STUDENT-BUILT / ALWAYS LEARNING</span><div><a href="courses.html">ACADEMY</a><a href="nexus.html">NEXUS</a><a href="NOS.html">ULTRON</a></div><span>© 2026 NEXTDEV</span></footer>
+
+<div class="project-modal" id="project-modal" hidden aria-hidden="true">
+  <div class="modal-backdrop" data-modal-close></div>
+  <section class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" type="button" data-modal-close aria-label="Close project details">×</button>
+    <p class="eyebrow" id="modal-category">PROJECT / DETAILS</p>
+    <h2 id="modal-title">PROJECT</h2>
+    <p class="modal-description" id="modal-description"></p>
+    <dl class="modal-meta"><div><dt>ROLE</dt><dd id="modal-role"></dd></div><div><dt>STATUS</dt><dd id="modal-status"></dd></div></dl>
+    <a class="modal-link" id="modal-link" href="#" target="_blank" rel="noopener noreferrer">OPEN PROJECT ↗</a>
   </section>
 </div>
-<aside class="nd-scene-indicator" aria-label="Current page scene">
-  <span class="nd-scene-index" data-scene-index>01</span>
-  <span class="nd-scene-copy"><span class="nd-scene-label" data-scene-label>FLIGHT DECK</span><span class="nd-scene-track"><i data-scene-progress></i></span></span>
-  <a class="nd-scene-next" data-scene-next href="#discover" aria-label="Next scene: Orientation">↘</a>
-</aside>
-<main id="main-content">
-<section class="hero" id="home">
-  <div class="hero-noise" aria-hidden="true"></div><div class="hero-aperture-grid" aria-hidden="true"></div>
-  <div class="hero-topline"><span>✦ NEXTDEV / ENGINEERING & LEARNING LAB</span><span>ENGINEERING × LEARNING × EXPERIMENTS <i>↗</i></span></div>
-  <div class="hero-content">
-    <p class="eyebrow"><i></i> INDEPENDENT TECH. BUILT WITH CURIOSITY.</p>
-    <h1 class="hero-headline"><span class="headline-mask"><span>Look closer.</span></span><span class="headline-mask"><span><em>Think bigger.</em></span></span></h1><div class="hero-frame"><img src="founder.png" alt="Kshitiz Jain, founder of NextDev" fetchpriority="high" decoding="async"></div><div class="hero-stamp" aria-label="KJ / NEXTDEV"><b>KJ</b><span>/ NEXTDEV</span></div>
-    <div class="world-hud"><span>DESIGN + CODE</span><span>CURIOSITY: ALWAYS ON</span><span>STATUS: BUILDING</span></div>
-    <div class="hero-lower"><p>Explore technology. Learn by doing.<br>Turn experiments into working projects.<br>Start with a question. Build the answer.</p><div class="hero-actions"><a href="#projects" class="hero-primary">VIEW THE BUILDS <span>↗</span></a><a href="#discover" class="scroll-cue"><span>EXPLORE NEXTDEV</span><b>↓</b></a></div></div>
-  </div>
-  <div class="hero-side-note">LEARN&nbsp; / &nbsp;EXPERIMENT&nbsp; / &nbsp;CREATE</div>
-  <div class="hero-bottom"><span>Ｎ / Ｄ</span><span>SYSTEM ONLINE / NEXTDEV STUDIO</span><span>01 — 06</span></div>
-</section>
-<div class="marquee" aria-label="NextDev topics"><div class="marquee-track" id="mechanicalMarquee"><span>THINK DIFFERENTLY <i>✳</i> BUILD FEARLESSLY <i>✳</i> STAY CURIOUS <i>✳</i> MAKE IT REAL <i>✳</i> THINK DIFFERENTLY <i>✳</i> BUILD FEARLESSLY <i>✳</i> STAY CURIOUS <i>✳</i> MAKE IT REAL <i>✳</i></span></div></div>
-<section class="intro scene" id="discover">
-  <div class="scene-label reveal"><span>01 / DISCOVER NEXTDEV</span><span>SCROLL-LED THINKING</span></div>
-  <div class="discover-cards" aria-label="Ways to explore NextDev"><a class="discover-card" href="courses.html"><span class="discover-number">01</span><span class="discover-name">LEARN</span><span class="discover-arrow">↗</span><span class="discover-arrow discover-arrow-in">↗</span><i class="discover-wipe"></i></a><a class="discover-card" href="nexus.html"><span class="discover-number">02</span><span class="discover-name">CONNECT</span><span class="discover-arrow">↗</span><span class="discover-arrow discover-arrow-in">↗</span><i class="discover-wipe"></i></a><a class="discover-card" href="NOS.html"><span class="discover-number">03</span><span class="discover-name">DISCOVER</span><span class="discover-arrow">↗</span><span class="discover-arrow discover-arrow-in">↗</span><i class="discover-wipe"></i></a><a class="discover-card" href="Portfolio.html"><span class="discover-number">04</span><span class="discover-name">CREATE</span><span class="discover-arrow">↗</span><span class="discover-arrow discover-arrow-in">↗</span><i class="discover-wipe"></i></a></div><div class="intro-layout">
-    <h2 class="reveal">A little curiosity<br>can change <span>everything.</span></h2>
-    <div class="intro-aside reveal"><div class="asterisk">✳</div><p>NextDev is an independent space for exploring technology, learning how things work and turning ideas into real experiments.</p><a class="under-link" href="courses.html">FIND SOMETHING TO LEARN <i>↗</i></a></div>
-  </div>
-  <div class="intro-bottom reveal"><span>A SPACE TO THINK, TEST AND CREATE.</span><span>INDEPENDENT BY DESIGN.</span></div>
-</section>
-<section class="founder scene" id="founder">
-  <div class="scene-label reveal"><span>02 / THE MAKER</span><span>PEOPLE BEFORE PIXELS</span></div>
-  <div class="founder-layout">
-    <div class="founder-image-wrap reveal"><div class="image-index">PORTRAIT / KJ-001</div><img src="founder.png" alt="Kshitiz Jain, founder of NextDev" loading="lazy" decoding="async"><span class="image-stamp">MAKE<br>THINGS<br>MATTER.</span></div>
-    <div class="founder-copy reveal"><p class="eyebrow dark"><i></i> THE PERSON BEHIND NEXTDEV</p><h2>Ideas are easy.<br><em>Building is the fun part.</em></h2><p class="founder-description">I'm Kshitiz — a student developer exploring how software, systems and aerospace engineering fit together. NextDev is where that curiosity becomes real: one experiment, one project and one lesson at a time.</p><a href="https://kshitizjain-developer.github.io/kj-portfolio/" class="under-link" target="_blank" rel="noopener noreferrer">GET TO KNOW THE FOUNDER <i>↗</i></a><div class="founder-sign">KJ<span> / NEXTDEV</span></div></div>
-  </div>
-</section>
-<section class="projects scene" id="projects">
-  <div class="scene-label reveal"><span>03 / BUILT IN THE LAB</span><span>SELECTED EXPERIMENTS</span></div>
-  <div class="projects-heading reveal"><h2>Curiosity,<br>made <em>visible.</em></h2><p>A collection of personal builds, interfaces and experiments. Each one starts with a question: what if this could work?</p></div>
-  <div class="project-rail-wrap">
-    <div class="project-rail" id="projectRail" tabindex="0" role="region" aria-label="Featured NextDev projects">
-      <article class="project-slide slide-notch"><div class="slide-top"><span>01 / DESKTOP EXPERIENCE</span><span>SP / 001</span></div><div class="slide-art"><div class="notch-ui"><div class="notch-pill"><i></i><span>SPIDEY NOTCH</span><b>•••</b></div><div class="notch-info"><span>DESKTOP / WINDOWS</span><strong>One interface.<br>Many possibilities.</strong><small>MEDIA · SYSTEM · NOTIFICATIONS</small></div></div><div class="art-orbit"></div></div><div class="slide-bottom"><div><h3>SPIDEY NOTCH</h3><p>A custom Windows desktop experience inspired by the Dynamic Island idea.</p></div><span class="slide-status">PERSONAL PROJECT</span></div></article>
-      <article class="project-slide slide-media"><div class="slide-top"><span>02 / WEB EXPERIMENT</span><span>SP / 002</span></div><div class="slide-art"><div class="media-art"><i class="fas fa-play"></i><b>SPIDEY—MEDIA</b><small>YOUR MEDIA. YOUR NETWORK.</small></div><div class="media-lines"></div></div><div class="slide-bottom"><div><h3>SPIDEY-MEDIA</h3><p>A local-network media streaming experiment built for a personal setup.</p></div><span class="slide-status">BUILT</span></div></article>
-      <article class="project-slide slide-ultron"><div class="slide-top"><span>03 / ENGINEERING</span><span>SP / 003</span></div><div class="slide-art"><div class="ultron-art"><div class="ultron-rings"><i class="fas fa-microchip"></i></div><b>ULTRON</b><small>ENGINEERING / SOFTWARE</small></div></div><div class="slide-bottom"><div><h3 class="glyph-lock" data-glyph="ULTRON">ULTRON</h3><p>A technology project exploring software, systems and engineering.</p></div><a href="NOS.html" class="slide-open" aria-label="Explore ULTRON">↗</a></div></article>
-      <article class="project-slide slide-nexus"><div class="slide-top"><span>04 / COMMUNITY CONCEPT</span><span>SP / 004</span></div><div class="slide-art"><div class="nexus-art"><div class="nexus-rings"><i class="fas fa-users"></i></div><b>NEXUS</b><small>COMMUNITY / BUILD / SHARE</small></div></div><div class="slide-bottom"><div><h3 class="glyph-lock" data-glyph="NEXUS">NEXUS</h3><p>A developer-community concept for project journals, shared learning and collaboration.</p></div><a href="nexus.html" class="slide-open" aria-label="Explore NEXUS">↗</a></div></article>
-      <article class="project-slide slide-rain"><div class="slide-top"><span>05 / DESKTOP CUSTOMIZATION</span><span>SP / 005</span></div><div class="slide-art"><div class="rain-art"><i class="fas fa-cloud-rain"></i><b>SPIDEY RAIN</b><small>DESKTOP ATMOSPHERE</small></div></div><div class="slide-bottom"><div><h3>SPIDEY RAIN</h3><p>A desktop customization experiment focused on atmosphere and interface.</p></div><span class="slide-status">EXPERIMENT</span></div></article>
-      <article class="project-slide slide-gamebar"><div class="slide-top"><span>06 / UI EXPERIMENT</span><span>SP / 006</span></div><div class="slide-art"><div class="gamebar-art"><div class="gamebar-strip"><i></i><i></i><i></i><i></i></div><b>SPIDEY GAME BAR</b><small>A QUICK CONTROL SURFACE</small></div></div><div class="slide-bottom"><div><h3>SPIDEY GAME BAR</h3><p>A compact desktop control-strip concept with a bold visual identity.</p></div><span class="slide-status">EXPERIMENT</span></div></article>
-      <article class="project-slide slide-pet"><div class="slide-top"><span>07 / DESKTOP COMPANION</span><span>SP / 007</span></div><div class="slide-art"><div class="pet-art"><i class="fas fa-robot"></i><b>SPIDEY PET</b><small>A COMPANION IN THE CORNER OF YOUR SCREEN</small></div></div><div class="slide-bottom"><div><h3>SPIDEY PET</h3><p>A planned desktop companion concept with a custom interface and personality.</p></div><span class="slide-status planned">PLANNED</span></div></article>
-  </div>
-  <div class="rail-controls"><span>DRAG OR SCROLL SIDEWAYS TO EXPLORE</span><div class="rail-progress"><i id="railProgress"></i></div><span id="railCount" aria-live="polite">01 / 07</span><button id="railNext" aria-label="Next project">→</button></div>
-</div>
-</section>
-<section class="lab scene" id="lab">
-  <div class="scene-label reveal"><span>05 / EXPERIMENTATION</span><span>FOLLOW THE QUESTION</span></div>
-  <div class="lab-layout"><div class="lab-heading reveal"><p class="eyebrow dark"><i></i> THE WORK NEVER STOPS</p><h2>Learn it.<br>Break it down.<br><em>Build it better.</em></h2></div><div class="lab-list"><a href="courses.html" class="lab-row reveal"><span>01</span><div><b>LEARNING</b><small>Build strong fundamentals and keep exploring.</small></div><i>↗</i></a><a href="liveclasses.html" class="lab-row reveal"><span>02</span><div><b>LIVE SESSIONS</b><small>Learn through explanation, questions and interaction.</small></div><i>↗</i></a><a href="NOS.html" class="lab-row reveal"><span>03</span><div><b>TECHNOLOGY LAB</b><small>Explore systems, software and engineering ideas.</small></div><i>↗</i></a><a href="nexus.html" class="lab-row reveal"><span>04</span><div><b>COMMUNITY</b><small>Share work, document progress and learn together.</small></div><i>↗</i></a></div></div>
-  <div class="code-playground reveal" id="codePlayground" aria-labelledby="playgroundTitle">
-    <div class="playground-top"><div><p class="playground-kicker"><i></i> INTERACTIVE LOGIC / 001</p><h3 class="playground-title" id="playgroundTitle">TRY HOW CODE THINKS</h3></div><span class="playground-index">5 VALUES / 1 IDEA AT A TIME</span></div>
-    <div class="playground-tabs" role="group" aria-label="Choose a coding concept">
-      <button class="playground-tab" type="button" data-play-mode="loop" aria-pressed="true">Loop</button>
-      <button class="playground-tab" type="button" data-play-mode="condition" aria-pressed="false">Condition</button>
-      <button class="playground-tab" type="button" data-play-mode="sort" aria-pressed="false">Sort</button>
-    </div>
-    <div class="playground-stage">
-      <div><p class="playground-label">LIVE DATA / <span id="playModeLabel">LOOP</span></p>
-        <div class="playground-blocks" id="playBlocks" aria-label="Numbers: 4, 1, 5, 2, 3"><span class="playground-block" data-value="4">4</span><span class="playground-block" data-value="1">1</span><span class="playground-block" data-value="5">5</span><span class="playground-block" data-value="2">2</span><span class="playground-block" data-value="3">3</span></div>
-        <p class="playground-caption" id="playCaption" aria-live="polite">Ready. Step through the five values one at a time.</p>
-      </div>
-      <ol class="playground-explain" id="playExplanation" aria-label="How this algorithm works"><li class="is-current"><span>01</span><div>Start at the first block.</div></li><li><span>02</span><div>Visit one block at a time.</div></li><li><span>03</span><div>Stop after all five blocks.</div></li></ol>
-    </div>
-    <div class="playground-controls"><button class="playground-action primary" id="playStep" type="button">STEP →</button><button class="playground-action" id="playReset" type="button">RESET ↺</button><span class="playground-status" id="playStatus" aria-live="polite">READY / 00 OF 05</span></div>
-  </div>
-</section>
-<section class="manifesto scene" id="approach">
-  <div class="manifesto-bg" data-parallax="0.08"></div><div class="scene-label reveal"><span>06 / THE NEXTDEV APPROACH</span><span>THREE SIMPLE PRINCIPLES</span></div>
-  <p class="manifesto-overline reveal">THE PROCESS</p><h2 class="reveal">Understand.<br><em>Experiment.</em><br>Build.</h2><p class="manifesto-copy reveal">Don't chase the shortcut. Understand the foundation, test your ideas and create something you can make better tomorrow.</p>
-  <div class="principles"><div class="principle reveal"><span>01</span><b>UNDERSTAND</b><p>Ask why. Learn the fundamentals.</p></div><div class="principle reveal"><span>02</span><b>EXPERIMENT</b><p>Test ideas. Learn from the result.</p></div><div class="principle reveal"><span>03</span><b>BUILD</b><p>Turn knowledge into something real.</p></div></div>
-</section>
-<section class="closing scene" id="connect"><div class="closing-mark" data-parallax="0.1">N<span>/</span>D</div><div class="scene-label reveal"><span>07 / THE NEXT STEP</span><span>YOUR TURN</span></div><div class="closing-content reveal"><p class="eyebrow"><i></i> THERE'S ALWAYS MORE TO EXPLORE</p><h2>What's your<br><em>next idea?</em></h2><p>Start with a question. Leave with something you made.</p><div class="closing-actions"><a href="courses.html" class="button-light">START EXPLORING <i>↗</i></a><a href="https://github.com/NextDev-Kshitiz" target="_blank" rel="noopener noreferrer" class="button-outline">FIND US ON GITHUB <i>↗</i></a></div></div></section>
-</main>
-<footer class="site-footer"><div class="footer-main"><div><a class="footer-logo" href="index.html">NextDev<span>.</span></a><p>An independent, student-built engineering and learning lab. Made through experiments, curiosity and real projects.</p></div><div class="footer-links"><div><b>EXPLORE</b><a href="courses.html">Learning</a><a href="liveclasses.html">Live classes</a><a href="#projects">Projects</a><a href="Portfolio.html">Founder</a></div><div><b>ELSEWHERE</b><a href="nexus.html">NEXUS</a><a href="NOS.html">ULTRON</a><a href="https://github.com/NextDev-Kshitiz" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.instagram.com/next_devofficial/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div></div><div class="footer-bottom"><span>© 2026 NEXTDEV</span><span>LEARN / BUILD / CREATE</span><a href="#home">BACK TO TOP ↑</a></div></footer>
-<script src="nextdev-ai.js" defer></script>
-<script src="nextdev-home.js" defer></script>
-<script src="nextdev-redesign.js" defer></script>
-<script src="nextdev-awwwards.js" defer></script>
-<script src="nextdev-nd001.js" defer></script>
-  <script src="nextdev-four-band.js" defer></script>
-<script src="nextdev-engagement.js" defer></script>
-<script src="nextdev-flightdeck.js" defer></script>
-<script src="nextdev-project-archive.js" defer></script>
+<script src="nextdev-archive.js" defer></script>
 </body>
 </html>
