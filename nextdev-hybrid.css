@@ -9,7 +9,7 @@
 .nd-interest-strip span{padding:8px 10px;border:1px solid #17191d35;color:#555963;font:8px "DM Mono",monospace;letter-spacing:.08em}
 .nd-f1-band{position:relative;min-height:160vh;padding-top:clamp(54px,8vh,100px);overflow:visible}
 .nd-f1-head{padding-bottom:12px}
-.nd-f1-stage{position:sticky;top:21vh;height:56vh;max-height:540px;margin-top:18px;z-index:2;overflow:visible;transform:scale(var(--nd-f1-zoom,1));transform-origin:center}
+.nd-f1-stage{position:sticky;top:21vh;height:56vh;max-height:540px;margin-top:18px;z-index:2;overflow:visible;transform-origin:center}
 .nd-f1-svg{transform:scale(var(--nd-f1-zoom,1)) rotate(var(--nd-f1-roll,0deg));transform-origin:center;transition:none}
 .nd-f1-car{filter:drop-shadow(0 8px 12px #11131822)}
 .nd-f1-footer{margin-top:48vh;padding-bottom:20px}
@@ -45,3 +45,7 @@
  .hero-frame.nd-liquid-on img{filter:none;transform:none}
  .nd-interest-strip span,.nd-lab-addon button{transition:none!important}
 }
+
+.project-slide{position:relative;isolation:isolate}
+.project-slide::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:var(--nd-spot-opacity,0);background:radial-gradient(260px circle at var(--nd-spot-x,50%) var(--nd-spot-y,50%),#2457df20,transparent 72%);transition:opacity .2s}
+.project-slide>.slide-top,.project-slide>.slide-art,.project-slide>.slide-bottom{position:relative;z-index:1}
