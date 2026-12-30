@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://nextdev-ai-api.jainkshitiz310312.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com https://cdnjs.cloudflare.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com data:; img-src 'self' data:; media-src https://commons.wikimedia.org https://upload.wikimedia.org; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://cdnjs.cloudflare.com https://nextdev-ai-api.jainkshitiz310312.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';">
 <meta name="theme-color" content="#070a10">
 <meta name="description" content="NextDev — an independent engineering and experimental technology studio. Learn, experiment and build.">
 <meta property="og:title" content="NextDev — Engineered to Be Different">
@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="nextdev-home.css">
 <link rel="stylesheet" href="nextdev-redesign.css">
+<link rel="stylesheet" href="nextdev-f1.css">
 </head>
 <body>
 <div class="nd-preloader" role="status" aria-live="polite" aria-label="Initialising NextDev">
@@ -85,6 +86,17 @@
   <div class="rail-controls"><span>DRAG OR SCROLL SIDEWAYS TO EXPLORE</span><div class="rail-progress"><i id="railProgress"></i></div><span id="railCount" aria-live="polite">01 / 07</span><button id="railNext" aria-label="Next project">→</button></div>
 </div>
 </section>
+
+<section class="f1-experience scene" id="f1-experience" aria-labelledby="f1-title">
+<div class="f1-topline"><span>07 / PERFORMANCE STUDY</span><span>FORMULA / AERO LAB</span><span>SCROLL TO DEPLOY</span></div>
+<div class="f1-intro"><p class="f1-kicker"><i></i> ENGINEERED FOR THE LIMIT</p><h2 id="f1-title">A study in<br><em>downforce.</em></h2><p class="f1-deck">Every millimetre has a purpose. Follow the machine through a precision-built route — one scroll at a time.</p></div>
+<div class="f1-stage" aria-label="Top view illustration of an original formula racing car following a technical circuit">
+<div class="f1-track"><span class="f1-track-label">SECTOR 01 / AERODYNAMIC LINE</span><span class="f1-track-label f1-track-label-b">SECTOR 02 / EXIT</span></div>
+<div class="f1-car" aria-hidden="true"><span class="f1-wheel wheel-a"></span><span class="f1-wheel wheel-b"></span><span class="f1-wheel wheel-c"></span><span class="f1-wheel wheel-d"></span><span class="f1-front-wing"></span><span class="f1-rear-wing"></span><span class="f1-nose"></span><span class="f1-cockpit"></span><span class="f1-spine"></span></div>
+<div class="f1-telemetry"><span>CHASSIS <b>ND—01</b></span><span>AERO LOAD <b>OPTIMISED</b></span><span>ROUTE <b>SCROLL-LINKED</b></span></div></div>
+<div class="f1-footerline"><div><span class="f1-live-dot"></span><span id="f1-audio-status" aria-live="polite">ENGINE AUDIO / STANDBY</span></div><button class="f1-audio-arm" type="button" id="f1-audio-arm" aria-pressed="false">ARM ENGINE AUDIO <span>↗</span></button><p>Real aircraft turbine recording · plays only after you enable it and enter this section. Recording: <a href="https://commons.wikimedia.org/wiki/File:Jet_airliner_overhead.ogg" target="_blank" rel="noopener noreferrer">Jud McCranie / CC BY-SA 4.0</a>.</p></div>
+</section>
+
 <section class="lab scene" id="lab">
   <div class="scene-label reveal"><span>04 / EXPERIMENTATION</span><span>FOLLOW THE QUESTION</span></div>
   <div class="lab-layout"><div class="lab-heading reveal"><p class="eyebrow dark"><i></i> THE WORK NEVER STOPS</p><h2>Learn it.<br>Break it down.<br><em>Build it better.</em></h2></div><div class="lab-list"><a href="courses.html" class="lab-row reveal"><span>01</span><div><b>LEARNING</b><small>Build strong fundamentals and keep exploring.</small></div><i>↗</i></a><a href="liveclasses.html" class="lab-row reveal"><span>02</span><div><b>LIVE SESSIONS</b><small>Learn through explanation, questions and interaction.</small></div><i>↗</i></a><a href="NOS.html" class="lab-row reveal"><span>03</span><div><b>TECHNOLOGY LAB</b><small>Explore systems, software and engineering ideas.</small></div><i>↗</i></a><a href="nexus.html" class="lab-row reveal"><span>04</span><div><b>PLAY & DISCOVER</b><small>Make room for creative experiments.</small></div><i>↗</i></a></div></div>
@@ -116,5 +128,6 @@
 <script src="nextdev-ai.js" defer></script>
 <script src="nextdev-home.js" defer></script>
 <script src="nextdev-redesign.js" defer></script>
+<script src="nextdev-f1.js" defer></script>
 </body>
 </html>
