@@ -43,7 +43,7 @@ body::before{opacity:.045!important;mix-blend-mode:normal!important}
 .hero .world-hud span:not(:last-child)::after{color:#7896ff!important}
 
 /* 3D turbine assembly: machined layers, no WebGL or external runtime */
-.nd-hero-engine{right:clamp(25px,8vw,125px)!important;top:48%!important;width:min(40vw,560px)!important;perspective:1200px!important;transform:translateY(calc(-44% + var(--nd-engine-y,0px))) rotateX(-7deg)!important;filter:drop-shadow(0 35px 38px rgba(0,0,0,.55))!important;opacity:.72!important}
+.nd-hero-engine{right:clamp(25px,8vw,125px)!important;top:48%!important;width:min(40vw,560px)!important;perspective:1200px!important;transform:translate3d(var(--nd-engine-parallax,0px),calc(-44% + var(--nd-engine-y,0px)),0) rotateX(calc(-7deg + var(--nd-pointer-y,0deg))) rotateY(var(--nd-pointer-x,0deg))!important;filter:drop-shadow(0 35px 38px rgba(0,0,0,.55))!important;opacity:.72!important}
 .nd-engine-shell{inset:2%!important;border:2px solid rgba(223,231,244,.48)!important;border-radius:50%!important;background:radial-gradient(circle,#151d2c 0 35%,#080d15 64%,#05080d 70%)!important;box-shadow:inset 0 0 0 9px #222c3d,inset 0 0 0 12px #69768b,inset 0 0 0 22px #111a29,0 0 0 1px #fff5!important;transform:rotateY(-16deg) rotateX(9deg) translateZ(0)!important}
 .nd-engine-shell::before{inset:7%!important;border:7px double rgba(202,216,239,.52)!important;transform:rotateX(68deg) rotateZ(var(--nd-shell-a,0deg)) translateZ(12px)!important;box-shadow:0 0 0 5px rgba(255,255,255,.06)!important}
 .nd-engine-shell::after{inset:16%!important;border:3px solid #7286a8!important;transform:rotateY(68deg) rotateZ(var(--nd-shell-b,0deg)) translateZ(22px)!important}
